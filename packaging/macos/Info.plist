@@ -26,6 +26,83 @@
 	<string>public.app-category.medical</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>11.0</string>
+	<!-- What Finder and the Dock may hand SumMRIse (macos-integration): a drop on the Dock icon,
+	     "Open With". The open-documents Apple Event brings them (crates/platform-macos). -->
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<!-- A disc, mounted or copied to a folder. Alternate: Finder stays the app for folders. -->
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Folder or disc</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>public.folder</string>
+				<string>public.volume</string>
+			</array>
+		</dict>
+		<!-- DICOM files named .dcm or .dicom, or typed application/dicom (org.nema.dicom, which
+		     macOS declares). Alternate: in "Open With", without taking over a double click. -->
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>DICOM image</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>org.nema.dicom</string>
+			</array>
+		</dict>
+		<!-- DICOMDIR and the image files of a disc have no extension, and to macOS they are only
+		     data. None: they can be dropped on the Dock icon and chosen in "Open With > Other…",
+		     but SumMRIse is not offered or used for every file there is. -->
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>DICOMDIR or DICOM file</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>None</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>public.data</string>
+			</array>
+		</dict>
+	</array>
+	<!-- For macOS versions that do not declare the DICOM type themselves; where macOS does, its
+	     declaration wins. -->
+	<key>UTImportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>org.nema.dicom</string>
+			<key>UTTypeDescription</key>
+			<string>DICOM image</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.image</string>
+			</array>
+			<key>UTTypeReferenceURL</key>
+			<string>https://www.dicomstandard.org</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>dcm</string>
+					<string>dicom</string>
+				</array>
+				<key>public.mime-type</key>
+				<array>
+					<string>application/dicom</string>
+				</array>
+			</dict>
+		</dict>
+	</array>
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSSupportsAutomaticGraphicsSwitching</key>

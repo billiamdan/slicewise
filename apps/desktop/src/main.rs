@@ -3,6 +3,9 @@
 //! Usage: `summrise [FOLDER | DICOMDIR | FILE | ARCHIVE.zip | IMAGE.iso]`, or
 //! `summrise --version` (prints the version and exits; packaging checks use it).
 //!
+//! On macOS the app also takes what Finder and the Dock ask it to open (a
+//! drop on the Dock icon, "Open With"), and has a native menu bar (macos.rs).
+//!
 //! `SUMMRISE_TEST_CRASH=window` (or `background`) makes the program fail on
 //! purpose as the window opens (or in a background thread), to check the crash
 //! report and the message about it on a real system (`field-validation`).
@@ -16,6 +19,9 @@ use std::path::PathBuf;
 use eframe::egui;
 use summrise_core::crash;
 use summrise_ui::{APP_ID, APP_NAME, AppOptions, SumMRIseApp, system_languages};
+
+#[cfg(target_os = "macos")]
+mod macos;
 
 const ICON_PNG: &[u8] = include_bytes!("../../../packaging/icons/icon-256.png");
 
@@ -56,8 +62,13 @@ fn main() -> anyhow::Result<()> {
     let crash_report = crash_folder.as_deref().and_then(crash::report_of_last_run);
     let options = AppOptions { open, system_languages: system_languages(), crash_report };
     let test_crash = std::env::var("SUMMRISE_TEST_CRASH").unwrap_or_default();
+    // Before the event loop: on a cold launch from the Dock the request comes first.
+    #[cfg(target_os = "macos")]
+    let documents = macos::before_event_loop();
     let create = move |cc: &eframe::CreationContext<'_>| -> Result<Box<dyn eframe::App>, _> {
         let app = SumMRIseApp::new(cc, options);
+        #[cfg(target_os = "macos")]
+        let app = macos::connect(app, &documents);
         match test_crash.as_str() {
             "window" => panic!("crash test (SUMMRISE_TEST_CRASH=window)"),
             "background" => {

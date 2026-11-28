@@ -2,14 +2,15 @@
 //! drag & drop, global shortcuts, dialogs, notifications and persistence.
 
 use std::path::PathBuf;
-use std::sync::Arc;
+use std::sync::{Arc, mpsc};
 use std::time::{Duration, Instant};
 
-use egui::{Align2, Color32, Frame, Id, Key, KeyboardShortcut, Margin, Modifiers, RichText, Ui, vec2};
+use egui::{Align2, Color32, Frame, Id, Margin, RichText, Ui, vec2};
 use summrise_core::dicom::{DicomError, StudyIndex};
 use summrise_core::{Appearance, Job, MediaWatcher, RecentStudies, Session, Settings, Waker, recent_label};
 use summrise_i18n::{tr, tr_ctx, tr_n};
 
+use crate::commands::{self, Command, Inbox, MenuState, Request};
 use crate::crash_notice::{CrashNotice, When};
 use crate::display_check::{self, DisplayCheckScreen};
 use crate::language;
@@ -48,6 +49,10 @@ pub(crate) enum Action {
     CloseStudy,
     ShowSettings,
     ShowAbout,
+    ToggleBrowser,
+    ToggleInspector,
+    /// The annotations on the images (patient and study text, orientation, scale).
+    ToggleAnnotations,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -131,6 +136,9 @@ enum Screen {
     Viewer(Box<Viewer>),
 }
 
+/// See [`SumMRIseApp::set_menu_bar`].
+type MenuBarUpdate = Box<dyn FnMut(&MenuState)>;
+
 pub struct SumMRIseApp {
     settings: Settings,
     recent: RecentStudies,
@@ -151,6 +159,12 @@ pub struct SumMRIseApp {
     title: String,
     /// See [`AppOptions::system_languages`].
     system_languages: Vec<String>,
+    /// Requests from outside the window ([`Self::inbox`]).
+    inbox: Inbox,
+    requests: mpsc::Receiver<Request>,
+    /// Told what the window shows ([`Self::set_menu_bar`]), and what it was told last.
+    menu_bar: Option<MenuBarUpdate>,
+    menu_state: Option<MenuState>,
 }
 
 impl SumMRIseApp {
@@ -164,6 +178,7 @@ impl SumMRIseApp {
         if let Some(path) = options.open {
             pending.push(Action::Open(path));
         }
+        let (inbox, requests) = Inbox::new(cc.egui_ctx.clone());
         Self {
             media: MediaWatcher::spawn(Some(waker.clone())),
             settings,
@@ -180,6 +195,56 @@ impl SumMRIseApp {
             applied_appearance: None,
             title: String::new(),
             system_languages: options.system_languages,
+            inbox,
+            requests,
+            menu_bar: None,
+            menu_state: None,
+        }
+    }
+
+    /// Where the menu bar of the operating system and the documents the system
+    /// asks SumMRIse to open send their requests (macOS). Each request is carried
+    /// out as if the control in the window had been used; [`Request::Open`] takes
+    /// the path that [`AppOptions::open`] takes.
+    pub fn inbox(&self) -> Inbox {
+        self.inbox.clone()
+    }
+
+    /// What the window shows now, for the check marks of a menu bar.
+    pub fn menu_state(&self) -> MenuState {
+        MenuState {
+            study_open: matches!(self.screen, Screen::Viewer(_)),
+            browser: self.settings.show_browser,
+            inspector: self.settings.show_inspector,
+            annotations: self.settings.show_overlays,
+            language: summrise_i18n::active_language(),
+        }
+    }
+
+    /// Calls `update` with [`Self::menu_state`] at the end of the next frame
+    /// and of every frame that changes it, so that a menu bar of the operating
+    /// system (macOS) shows what the window shows, in its language.
+    pub fn set_menu_bar(&mut self, update: impl FnMut(&MenuState) + 'static) {
+        self.menu_bar = Some(Box::new(update));
+        self.menu_state = None;
+    }
+
+    fn update_menu_bar(&mut self) {
+        let state = self.menu_state();
+        if let Some(update) = &mut self.menu_bar
+            && self.menu_state != Some(state)
+        {
+            update(&state);
+            self.menu_state = Some(state);
+        }
+    }
+
+    fn take_requests(&mut self) {
+        for request in self.requests.try_iter() {
+            self.pending.push(match request {
+                Request::Command(command) => command.action(),
+                Request::Open(path) => Action::Open(path),
+            });
         }
     }
 
@@ -220,6 +285,9 @@ impl SumMRIseApp {
             Action::CloseStudy => self.screen = Screen::Welcome,
             Action::ShowSettings => self.show_settings = true,
             Action::ShowAbout => self.show_about = true,
+            Action::ToggleBrowser => self.settings.show_browser = !self.settings.show_browser,
+            Action::ToggleInspector => self.settings.show_inspector = !self.settings.show_inspector,
+            Action::ToggleAnnotations => self.settings.show_overlays = !self.settings.show_overlays,
         }
     }
 
@@ -286,23 +354,10 @@ impl SumMRIseApp {
         }
     }
 
+    /// The shortcuts of [`Command::shortcut`]. On macOS the menu bar takes them
+    /// first, and they arrive through the inbox instead.
     fn handle_shortcuts(&mut self, ctx: &egui::Context) {
-        let settings = KeyboardShortcut::new(Modifiers::COMMAND, Key::Comma);
-        let inspector = KeyboardShortcut::new(Modifiers::COMMAND, Key::I);
-        let browser = KeyboardShortcut::new(Modifiers::COMMAND, Key::B);
-        self.pending.extend(open_shortcut(ctx));
-        if ctx.input_mut(|i| i.consume_shortcut(&settings)) {
-            self.show_settings = true;
-        }
-        if ctx.input_mut(|i| i.consume_shortcut(&inspector)) {
-            self.settings.show_inspector = !self.settings.show_inspector;
-        }
-        if ctx.input_mut(|i| i.consume_shortcut(&browser)) {
-            self.settings.show_browser = !self.settings.show_browser;
-        }
-        if ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::F1)) {
-            self.show_about = true;
-        }
+        self.pending.extend(commands::pressed(ctx).into_iter().map(Command::action));
     }
 
     fn update_title(&mut self, ctx: &egui::Context) {
@@ -501,21 +556,6 @@ impl SumMRIseApp {
     }
 }
 
-/// The dialog a keyboard shortcut asks for: the folder dialog with Command+O
-/// (Ctrl+O), the dialog for archives and disc images with Shift added.
-fn open_shortcut(ctx: &egui::Context) -> Option<Action> {
-    let folder = KeyboardShortcut::new(Modifiers::COMMAND, Key::O);
-    let archive = KeyboardShortcut::new(Modifiers::COMMAND | Modifiers::SHIFT, Key::O);
-    // The longer shortcut first: with Shift held, the shorter one matches as well.
-    if ctx.input_mut(|i| i.consume_shortcut(&archive)) {
-        Some(Action::OpenArchiveDialog)
-    } else if ctx.input_mut(|i| i.consume_shortcut(&folder)) {
-        Some(Action::OpenDialog)
-    } else {
-        None
-    }
-}
-
 impl eframe::App for SumMRIseApp {
     fn ui(&mut self, ui: &mut Ui, _frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
@@ -523,6 +563,7 @@ impl eframe::App for SumMRIseApp {
         self.apply_appearance(&ctx);
         self.handle_dropped_files(&ctx);
         self.handle_shortcuts(&ctx);
+        self.take_requests();
         for action in std::mem::take(&mut self.pending) {
             self.handle_action(action);
         }
@@ -580,6 +621,7 @@ impl eframe::App for SumMRIseApp {
         self.toasts.show(&ctx);
         Self::drop_overlay(&ctx);
         self.update_title(&ctx);
+        self.update_menu_bar();
     }
 
     fn save(&mut self, storage: &mut dyn eframe::Storage) {
@@ -594,6 +636,7 @@ impl eframe::App for SumMRIseApp {
 
 #[cfg(test)]
 mod tests {
+    use egui::{Key, Modifiers};
     use egui_kittest::Harness;
     use egui_kittest::kittest::Queryable;
 
@@ -623,21 +666,113 @@ mod tests {
         assert!(harness.query_all_by_label_contains("Opening stopped unexpectedly.").next().is_some());
     }
 
-    /// The shortcut for archives is the one for folders with Shift: each asks
-    /// for its own dialog, and never for both.
-    #[test]
-    fn open_shortcuts_ask_for_one_dialog_each() {
+    fn app() -> Harness<'static, SumMRIseApp> {
         let mut harness =
-            Harness::new_ui_state(|ui, asked: &mut Vec<Action>| asked.extend(open_shortcut(ui.ctx())), Vec::new());
-        let mut asked_after = |modifiers: Modifiers| {
-            harness.state_mut().clear();
-            harness.key_press_modifiers(modifiers, Key::O);
-            harness.step();
-            harness.state().clone()
+            Harness::builder().with_size([960.0, 600.0]).build_eframe(|cc| SumMRIseApp::new(cc, AppOptions::default()));
+        harness.run_steps(2);
+        harness
+    }
+
+    /// A command of the menu bar does what its shortcut in the window does.
+    #[test]
+    fn menu_bar_commands_act_as_their_shortcuts() {
+        let mut harness = app();
+        let inbox = harness.state().inbox();
+        let shown = |h: &Harness<'_, SumMRIseApp>| {
+            let s = &h.state().settings;
+            (s.show_browser, s.show_inspector, s.show_overlays)
         };
-        assert_eq!(asked_after(Modifiers::COMMAND | Modifiers::SHIFT), [Action::OpenArchiveDialog]);
-        assert_eq!(asked_after(Modifiers::COMMAND), [Action::OpenDialog]);
-        assert_eq!(asked_after(Modifiers::NONE), []);
-        assert_eq!(asked_after(Modifiers::SHIFT), []);
+        let before = shown(&harness);
+
+        harness.key_press_modifiers(Modifiers::COMMAND, Key::B);
+        harness.step();
+        assert_eq!(shown(&harness), (!before.0, before.1, before.2), "Command+B");
+        inbox.send(Request::Command(Command::ToggleBrowser));
+        harness.step();
+        assert_eq!(shown(&harness), before, "View ▸ Series browser");
+
+        harness.key_press_modifiers(Modifiers::COMMAND, Key::I);
+        harness.step();
+        assert_eq!(shown(&harness), (before.0, !before.1, before.2), "Command+I");
+        inbox.send(Request::Command(Command::ToggleInspector));
+        harness.step();
+        assert_eq!(shown(&harness), before, "View ▸ Image information");
+
+        inbox.send(Request::Command(Command::ToggleAnnotations));
+        harness.step();
+        assert_eq!(shown(&harness), (before.0, before.1, !before.2), "View ▸ Annotations");
+
+        inbox.send(Request::Command(Command::Settings));
+        harness.step();
+        assert!(harness.state().show_settings, "Settings…");
+        harness.state_mut().show_settings = false;
+        harness.key_press_modifiers(Modifiers::COMMAND, Key::Comma);
+        harness.step();
+        assert!(harness.state().show_settings, "Command+,");
+
+        inbox.send(Request::Command(Command::About));
+        harness.step();
+        assert!(harness.state().show_about, "About SumMRIse");
+    }
+
+    /// What the window shows reaches the menu bar once per change, after the
+    /// frame that made it. (A change of language as well: tests/language.rs,
+    /// where changing the global language cannot disturb other tests.)
+    #[test]
+    fn the_menu_bar_is_told_what_the_window_shows() {
+        let mut harness = app();
+        let told = std::rc::Rc::new(std::cell::RefCell::new(Vec::<MenuState>::new()));
+        let record = told.clone();
+        harness.state_mut().set_menu_bar(move |state| record.borrow_mut().push(*state));
+        harness.run_steps(3);
+        let first = harness.state().menu_state();
+        assert_eq!(*told.borrow(), [first]);
+        assert!(!first.study_open, "the welcome screen");
+
+        harness.key_press_modifiers(Modifiers::COMMAND, Key::I);
+        harness.run_steps(3);
+        assert_eq!(*told.borrow(), [first, MenuState { inspector: !first.inspector, ..first }]);
+
+        harness.state_mut().settings.show_overlays = !first.annotations;
+        harness.run_steps(3);
+        assert_eq!(told.borrow().len(), 3);
+        assert_eq!(told.borrow().last().map(|s| s.annotations), Some(!first.annotations));
+    }
+
+    /// A disc the system asks SumMRIse to open while a study is open (Finder's
+    /// "Open With" for a DICOMDIR) is read and replaces the study.
+    #[test]
+    fn a_disc_sent_to_the_inbox_replaces_the_open_study() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let first = dir.path().join("first");
+        let second = summrise_testkit::write_phantom_study(
+            &dir.path().join("second"),
+            &summrise_testkit::PhantomOptions::small(),
+        )
+        .expect("fixture");
+        summrise_testkit::write_phantom_study(&first, &summrise_testkit::PhantomOptions::small()).expect("fixture");
+        let dicomdir = second.dicomdir.expect("the synthetic disc has a DICOMDIR");
+
+        let mut harness = Harness::builder()
+            .with_size([960.0, 600.0])
+            .build_eframe(move |cc| SumMRIseApp::new(cc, AppOptions { open: Some(first), ..AppOptions::default() }));
+        let opened = |h: &Harness<'_, SumMRIseApp>, path: &std::path::Path| {
+            matches!(h.state().screen, Screen::Viewer(_)) && h.state().recent.entries.iter().any(|e| e.path == path)
+        };
+        let wait = |harness: &mut Harness<'_, SumMRIseApp>, path: &std::path::Path| {
+            let start = Instant::now();
+            while !opened(harness, path) {
+                assert!(start.elapsed() < Duration::from_secs(60), "{} did not open", path.display());
+                harness.step();
+                std::thread::sleep(Duration::from_millis(5));
+            }
+        };
+        wait(&mut harness, &dir.path().join("first"));
+        assert!(harness.state().menu_state().study_open);
+
+        harness.state().inbox().send(Request::Open(dicomdir.clone()));
+        harness.step();
+        assert!(!opened(&harness, &dicomdir));
+        wait(&mut harness, &dicomdir);
     }
 }

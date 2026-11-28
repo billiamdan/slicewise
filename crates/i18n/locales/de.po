@@ -2832,6 +2832,7 @@ msgid "Light"
 msgstr "Hell"
 
 #: crates/ui/src/app.rs
+#: crates/ui/src/commands.rs
 msgid "Annotations"
 msgstr "Beschriftungen"
 
@@ -2886,6 +2887,7 @@ msgid "Memory limit"
 msgstr "Speicherlimit"
 
 #: crates/ui/src/app.rs
+#: crates/ui/src/commands.rs
 #: crates/ui/src/welcome.rs
 msgid "About SumMRIse"
 msgstr "Über SumMRIse"
@@ -3055,6 +3057,95 @@ msgstr "Hin und her: bis zum letzten Bild abspielen, dann zurück zum ersten"
 #: crates/ui/src/cine.rs
 msgid "Waiting for images to load"
 msgstr "Warten, bis die Bilder geladen sind"
+
+#: crates/ui/src/commands.rs
+#: crates/ui/src/welcome.rs
+msgid "Open folder or disc…"
+msgstr "Ordner oder Datenträger öffnen …"
+
+#: crates/ui/src/commands.rs
+#: crates/ui/src/welcome.rs
+msgid "Open archive or disc image…"
+msgstr "Archiv oder Disc-Image öffnen …"
+
+#: crates/ui/src/commands.rs
+#: crates/ui/src/viewer.rs
+msgid "Close study"
+msgstr "Untersuchung schließen"
+
+#: crates/ui/src/commands.rs
+msgid "Series browser"
+msgstr "Serienübersicht"
+
+#: crates/ui/src/commands.rs
+msgid "Image information"
+msgstr "Bildinformationen"
+
+#: crates/ui/src/commands.rs
+msgid "Settings…"
+msgstr "Einstellungen …"
+
+#. the items of the macOS menu bar; use the words of macOS in your language.
+#: crates/ui/src/commands.rs
+msgctxt "menu bar"
+msgid "Services"
+msgstr "Dienste"
+
+#: crates/ui/src/commands.rs
+msgctxt "menu bar"
+msgid "Hide SumMRIse"
+msgstr "SumMRIse ausblenden"
+
+#: crates/ui/src/commands.rs
+msgctxt "menu bar"
+msgid "Hide Others"
+msgstr "Andere ausblenden"
+
+#: crates/ui/src/commands.rs
+msgctxt "menu bar"
+msgid "Show All"
+msgstr "Alle einblenden"
+
+#: crates/ui/src/commands.rs
+msgctxt "menu bar"
+msgid "Quit SumMRIse"
+msgstr "SumMRIse beenden"
+
+#: crates/ui/src/commands.rs
+msgctxt "menu bar"
+msgid "Minimize"
+msgstr "Im Dock ablegen"
+
+#: crates/ui/src/commands.rs
+msgctxt "menu bar"
+msgid "Zoom"
+msgstr "Zoomen"
+
+#: crates/ui/src/commands.rs
+msgctxt "menu bar"
+msgid "Bring All to Front"
+msgstr "Alle nach vorne bringen"
+
+#. the menus of the macOS menu bar; use the words of macOS in your language.
+#: crates/ui/src/commands.rs
+msgctxt "menu bar"
+msgid "File"
+msgstr "Ablage"
+
+#: crates/ui/src/commands.rs
+msgctxt "menu bar"
+msgid "View"
+msgstr "Darstellung"
+
+#: crates/ui/src/commands.rs
+msgctxt "menu bar"
+msgid "Window"
+msgstr "Fenster"
+
+#: crates/ui/src/commands.rs
+msgctxt "menu bar"
+msgid "Help"
+msgstr "Hilfe"
 
 #. the link indicator of a viewport: it moves with the active viewport.
 #: crates/ui/src/compare.rs
@@ -4729,10 +4820,6 @@ msgid "Privacy: hide patient name, ID and birth date"
 msgstr "Datenschutz: Name, ID und Geburtsdatum des Patienten ausblenden"
 
 #: crates/ui/src/viewer.rs
-msgid "Close study"
-msgstr "Untersuchung schließen"
-
-#: crates/ui/src/viewer.rs
 #: crates/ui/src/welcome.rs
 msgid "Open"
 msgstr "Öffnen"
@@ -4807,14 +4894,6 @@ msgstr "Ziehen/Pfeiltasten: drehen · Umschalt+A/P/L/R/S/I: Ansichten · Umschal
 #: crates/ui/src/welcome.rs
 msgid "View the MRI and CT scans from your hospital CD, DVD or USB stick"
 msgstr "MRT- und CT-Aufnahmen von der CD, DVD oder dem USB-Stick Ihrer Klinik ansehen"
-
-#: crates/ui/src/welcome.rs
-msgid "Open folder or disc…"
-msgstr "Ordner oder Datenträger öffnen …"
-
-#: crates/ui/src/welcome.rs
-msgid "Open archive or disc image…"
-msgstr "Archiv oder Disc-Image öffnen …"
 
 #: crates/ui/src/welcome.rs
 msgid "Opens a ZIP archive or an ISO disc image without unpacking it ({shortcut})"
