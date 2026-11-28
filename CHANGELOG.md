@@ -11,14 +11,7 @@ must not be used for diagnosis.
 
 ## [Unreleased]
 
-### Changed
-
-- The project is now called Slicewise, after its repository. The application, its
-  packages, its identifier `com.slicewise.Viewer` (also the name of its settings folder),
-  its environment variables (`SLICEWISE_*`) and its crates (`slicewise-*`) carry the new
-  name.
-
-## [0.3.0] — 2026-11-10
+## [0.3.0] — 2026-11-28
 
 The first version with downloadable packages.
 
@@ -62,6 +55,10 @@ The first version with downloadable packages.
 
 ### Changed
 
+- The project is now called Slicewise, after its repository. The application, its
+  packages, its identifier `com.slicewise.Viewer` (also the name of its settings folder),
+  its environment variables (`SLICEWISE_*`) and its crates (`slicewise-*`) carry the new
+  name.
 - Files in a folder are indexed in the order of their names on every system, so a disc
   that holds two files with the same UID shows the same one everywhere.
 - On Windows, printing never looks for `lp` on the current drive; PDFs are saved and
@@ -76,6 +73,8 @@ The first version with downloadable packages.
 - The supply-chain check fails when one of the common HTTP, WebSocket or TLS client crates
   named in `deny.toml` enters the dependency graph (`cargo deny`): a guard against network
   access arriving with a dependency.
+- `url` 2.5.9, which fixes a stack overflow on nested `blob:` URLs (RUSTSEC-2026-0592).
+  Slicewise reaches `url` only through the code that opens its own links in the browser.
 
 ## [0.2.0] — 2026-11-05
 
