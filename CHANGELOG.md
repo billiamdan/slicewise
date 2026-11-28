@@ -11,6 +11,10 @@ must not be used for diagnosis.
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-11-28
+
+Slicewise on macOS gets a native menu bar and opens discs from Finder and the Dock.
+
 ### Added
 
 - **A native menu bar on macOS** — Slicewise, File, View, Window and Help — with the same
@@ -103,6 +107,7 @@ quality gates (`ci-quality-gates`). Not published as a download.
 
 The first prototype, before the rebuild.
 
-[Unreleased]: https://github.com/billiamdan/slicewise/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/billiamdan/slicewise/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/billiamdan/slicewise/releases/tag/v0.4.0
 [0.3.0]: https://github.com/billiamdan/slicewise/releases/tag/v0.3.0
 [0.2.0]: https://github.com/billiamdan/slicewise/tree/9d64f17
