@@ -11,10 +11,10 @@
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, OnceLock};
 
-use summrise_dicom::{
+use slicewise_dicom::{
     DecodedInstance, DicomError, FrameExtras, FrameInfo, FrameRef, SeriesPlan, Stacks, decode_warning,
 };
-use summrise_imaging::{
+use slicewise_imaging::{
     Frame, FramePixels, GraphicsPlane, Padding, VoiLut, Volume, VolumeError, VolumeGeometry, VoxelBuffer, Window,
     WindowPreset,
 };
@@ -22,7 +22,7 @@ use summrise_imaging::{
 /// Reason recorded for frames that a file announces in its header but does
 /// not contain.
 fn missing_frame() -> &'static str {
-    summrise_i18n::tr!("the file holds fewer frames than its header announces")
+    slicewise_i18n::tr!("the file holds fewer frames than its header announces")
 }
 
 /// What is known about one displayed image.
@@ -75,7 +75,7 @@ impl Slot {
         let FrameExtras { padding, graphics } = extras;
         match frame.pixels {
             FramePixels::Gray(data) => {
-                let range = summrise_imaging::padding::min_max(&data, padding);
+                let range = slicewise_imaging::padding::min_max(&data, padding);
                 Self::Gray { width: frame.width, height: frame.height, data: Arc::new(data), range, padding, graphics }
             }
             FramePixels::Rgb(data) => Self::Rgb { width: frame.width, height: frame.height, data, graphics },
@@ -498,7 +498,7 @@ impl SeriesData {
         let failed = (0..slots.len()).filter(|&i| !decoded(i)).count();
         let first_reason = slots.iter().find_map(|slot| match slot {
             Some(Slot::Failed(reason)) => Some(reason.as_str()),
-            None => Some(summrise_i18n::tr!("the image was not loaded")),
+            None => Some(slicewise_i18n::tr!("the image was not loaded")),
             Some(_) => None,
         });
 
@@ -552,7 +552,8 @@ impl SeriesData {
             log::warn!("{failed} of {} images failed to decode", slots.len());
         }
         let failure = (failed == slots.len()).then(|| {
-            DicomError::DecodeFailed(first_reason.unwrap_or(summrise_i18n::tr!("no pixel data")).to_owned()).to_string()
+            DicomError::DecodeFailed(first_reason.unwrap_or(slicewise_i18n::tr!("no pixel data")).to_owned())
+                .to_string()
         });
         let warnings = match first_reason {
             Some(reason) if failure.is_none() => vec![decode_warning(failed, reason)],
@@ -574,8 +575,8 @@ impl SeriesData {
 /// the background loader.
 #[cfg(test)]
 pub(crate) mod testing {
-    use summrise_dicom::{Media, Progress, Series, StudyIndex, decode_instance, plan_series, read_instance};
-    use summrise_testkit::{PhantomOptions, write_phantom_study};
+    use slicewise_dicom::{Media, Progress, Series, StudyIndex, decode_instance, plan_series, read_instance};
+    use slicewise_testkit::{PhantomOptions, write_phantom_study};
 
     use super::SeriesData;
 
@@ -583,7 +584,7 @@ pub(crate) mod testing {
     pub(crate) fn phantom(opts: &PhantomOptions) -> (tempfile::TempDir, StudyIndex) {
         let dir = tempfile::tempdir().expect("tempdir");
         write_phantom_study(dir.path(), opts).expect("fixture");
-        let index = summrise_dicom::scan(dir.path(), &Progress::new()).expect("scan");
+        let index = slicewise_dicom::scan(dir.path(), &Progress::new()).expect("scan");
         (dir, index)
     }
 
@@ -607,8 +608,8 @@ pub(crate) mod testing {
 
 #[cfg(test)]
 mod tests {
-    use summrise_dicom::{DecodedInstance, FrameInfo, SeriesPlan, plan_series};
-    use summrise_testkit::PhantomOptions;
+    use slicewise_dicom::{DecodedInstance, FrameInfo, SeriesPlan, plan_series};
+    use slicewise_testkit::PhantomOptions;
 
     use super::testing::{fill_from_disc, load, phantom};
     use super::*;

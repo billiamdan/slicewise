@@ -31,8 +31,8 @@ platform that stays responsive while large studies load from slow optical media.
 
 ## Impact
 
-- New crates `summrise-ui` and `summrise-core`; binary `apps/desktop`.
+- New crates `slicewise-ui` and `slicewise-core`; binary `apps/desktop`.
 - Settings are stored by eframe in the platform data directory
-  (`~/Library/Application Support/SumMRIse` on macOS).
+  (`~/Library/Application Support/Slicewise` on macOS).
 - Viewing behaviour itself is specified in `multiplanar-viewing`, `contrast-windowing`
   and `metadata-inspector`.

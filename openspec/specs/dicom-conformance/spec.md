@@ -1,7 +1,7 @@
 # dicom-conformance Specification
 
 ## Purpose
-The DICOM conformance statement kept with the code: which media, SOP classes, transfer syntaxes and attributes SumMRIse reads, checked against the code by a test.
+The DICOM conformance statement kept with the code: which media, SOP classes, transfer syntaxes and attributes Slicewise reads, checked against the code by a test.
 ## Requirements
 ### Requirement: Conformance statement
 The repository SHALL contain a DICOM conformance statement,
@@ -16,7 +16,7 @@ character sets, security, and the annexes that apply.
 
 #### Scenario: No networking
 - **WHEN** a reader looks up network services
-- **THEN** the statement says that SumMRIse supports no DICOM network service and opens no network connection
+- **THEN** the statement says that Slicewise supports no DICOM network service and opens no network connection
 
 ### Requirement: Transfer syntaxes in step with the code
 The statement's transfer-syntax table SHALL list every transfer syntax known to the DICOM

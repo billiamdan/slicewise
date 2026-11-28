@@ -42,7 +42,7 @@ window; `render.rs` turns a slot into a texture; badges on a picture are drawn w
 ### D2 — What `dicom-pixeldata` 0.10.1 does, and what is added (binding)
 Read from its source (`lib.rs`, `lut.rs`, `attribute.rs`, `overlay.rs`):
 
-| Topic | `dicom-pixeldata` 0.10.1 | SumMRIse |
+| Topic | `dicom-pixeldata` 0.10.1 | Slicewise |
 |---|---|---|
 | Decompression, planar configuration, YBR in JPEG | decodes every transfer syntax its codecs cover; colour output of codecs is RGB | used as before |
 | PALETTE COLOR | `decode_pixel_data` returns the indices with photometric `PaletteColor`; no conversion applies the palette | palette applied here (D11) |
@@ -137,7 +137,7 @@ Alternatives considered:
 - Replacing padding by the minimum value — rejected: it would be shown and read as a value.
 
 ### D6 — Scanner graphics: 1-bit planes composited at render time (binding)
-- Planes: `summrise_imaging::graphics::GraphicsPlane` (columns, rows, origin relative to the
+- Planes: `slicewise_imaging::graphics::GraphicsPlane` (columns, rows, origin relative to the
   image, bits in `u64` words). Each displayed image keeps the planes that apply to it in its
   slot, `Arc`-shared when one plane applies to several frames. They are never written into
   values.
@@ -148,7 +148,7 @@ Alternatives considered:
   Malformed planes are skipped, never fail the image. Overlay type G and R are both drawn.
 - Frames: a plane with Number of Frames in Overlay applies to image frames from Image Frame
   Origin on; a plane without it applies to every frame (as viewers such as dcmtk do).
-- Compositing: `summrise_imaging::graphics::composite(rgba, width, height, planes, colour)`
+- Compositing: `slicewise_imaging::graphics::composite(rgba, width, height, planes, colour)`
   sets the RGBA pixels under set bits; it is called from one line of `render_frame` (the
   PET fusion change adds its own colour layer in the same function). Colour: cyan
   (0x3D, 0xE0, 0xFF), which stands out on grey and differs from the yellow edge letters
@@ -201,7 +201,7 @@ whether annotations are on or off, in the warning colour on a dark backing, read
 assistive technology. Only "YES" triggers it; an absent attribute is not guessed at.
 
 ### D9 — Display check (binding)
-- Picture (`summrise_imaging::test_pattern::DisplayCheck::new(width, height)`), generated
+- Picture (`slicewise_imaging::test_pattern::DisplayCheck::new(width, height)`), generated
   for the physical pixel size of the area it fills, in memory, without patient data:
   50 % grey background; a two-pixel border (white outside, black inside); margin
   m = max(8, round(4 % of the shorter side)); 11 grey steps 0, 10 … 100 % across the top

@@ -14,8 +14,8 @@
 use dicom_core::Tag;
 use dicom_dictionary_std::tags;
 use dicom_object::InMemDicomObject;
-use summrise_i18n::{tr, tr_n};
-use summrise_imaging::{ImagePlane, VolumeError, VolumeGeometry};
+use slicewise_i18n::{tr, tr_n};
+use slicewise_imaging::{ImagePlane, VolumeError, VolumeGeometry};
 
 use crate::attrs;
 use crate::format::number;

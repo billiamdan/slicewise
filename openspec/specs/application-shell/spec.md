@@ -14,7 +14,7 @@ as the first command-line argument, or picked from the recent and detected-disc 
 - **THEN** a "Drop to open" overlay is shown while hovering and the folder is scanned after the drop
 
 #### Scenario: Command-line path
-- **WHEN** the app is launched as `summrise /Volumes/MRI_CD`
+- **WHEN** the app is launched as `slicewise /Volumes/MRI_CD`
 - **THEN** it starts scanning that path without showing the welcome screen first
 
 ### Requirement: Responsive loading with progress and cancel
@@ -100,7 +100,7 @@ unpacking it.
 - **THEN** the study opens with the same series as the unpacked folder, and the archive appears in the recent list with its path
 
 #### Scenario: Archive on the command line
-- **WHEN** the app is launched as `summrise "MRI download.zip"`
+- **WHEN** the app is launched as `slicewise "MRI download.zip"`
 - **THEN** it opens the study in the archive without showing the welcome screen first
 
 #### Scenario: Archive that cannot be opened
@@ -169,7 +169,7 @@ SHALL NOT go on waiting.
 
 #### Scenario: Fault on the window's thread
 - **WHEN** a panic on the main thread ends the event loop
-- **THEN** a message box titled "SumMRIse closed unexpectedly" names the path of the report, and the next start shows no notice once the user has closed it
+- **THEN** a message box titled "Slicewise closed unexpectedly" names the path of the report, and the next start shows no notice once the user has closed it
 
 #### Scenario: Fault on a background thread
 - **WHEN** a background task panics while the window is open
@@ -177,14 +177,14 @@ SHALL NOT go on waiting.
 
 #### Scenario: Message box not available
 - **WHEN** the message box after a crash could not be shown
-- **THEN** the next start shows "SumMRIse closed unexpectedly" with the path of the report, once
+- **THEN** the next start shows "Slicewise closed unexpectedly" with the path of the report, once
 
 #### Scenario: The scan stops
 - **WHEN** the thread that scans an opened folder ends without a result
 - **THEN** "Opening stopped unexpectedly." is shown and the welcome screen is back
 
 ### Requirement: Third-party licences
-The About dialog SHALL name SumMRIse's licence and offer "Third-party licences…", which
+The About dialog SHALL name Slicewise's licence and offer "Third-party licences…", which
 shows the text of `THIRD-PARTY-NOTICES.txt` from within the application in place of the
 dialog, with lines of at most 100 characters; it SHALL scroll with the mouse and with
 Page Up, Page Down, the arrow keys, Home and End, and Close and Escape SHALL close it.

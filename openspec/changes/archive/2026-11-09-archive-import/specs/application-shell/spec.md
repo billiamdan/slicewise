@@ -16,7 +16,7 @@ unpacking it.
 - **THEN** the study opens with the same series as the unpacked folder, and the archive appears in the recent list with its path
 
 #### Scenario: Archive on the command line
-- **WHEN** the app is launched as `summrise "MRI download.zip"`
+- **WHEN** the app is launched as `slicewise "MRI download.zip"`
 - **THEN** it opens the study in the archive without showing the welcome screen first
 
 #### Scenario: Archive that cannot be opened

@@ -95,8 +95,8 @@ impl Session {
 mod tests {
     use std::time::{Duration, Instant};
 
-    use summrise_dicom::{Progress, StudyIndex, scan};
-    use summrise_testkit::comparison::{self as phantom, ComparisonOptions, write_comparison_studies};
+    use slicewise_dicom::{Progress, StudyIndex, scan};
+    use slicewise_testkit::comparison::{self as phantom, ComparisonOptions, write_comparison_studies};
 
     use super::*;
     use crate::jobs::testing::SlowSource;

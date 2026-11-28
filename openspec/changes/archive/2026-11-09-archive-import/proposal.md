@@ -1,7 +1,7 @@
 ## Why
 
 Hospitals increasingly hand out a download — a ZIP archive of the disc — or a disc image
-instead of a physical disc. SumMRIse opens folders and single DICOM files only, so
+instead of a physical disc. Slicewise opens folders and single DICOM files only, so
 patients have to know how to unpack an archive or mount an image before they can look at
 their scans, and unpacking leaves a second copy of their data on disk.
 

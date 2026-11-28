@@ -1,14 +1,14 @@
-## 1. Acquisition parameters in the index (`summrise-dicom`)
+## 1. Acquisition parameters in the index (`slicewise-dicom`)
 
-- [x] 1.1 `Acquisition` (new `acquisition.rs`) read from the classic attributes and the Enhanced multi-frame functional groups (macro in the shared group, values flat in the shared group, macro of the first frame), with Scanning Sequence derived for Enhanced MR; unit tests with classic CT and MR, Enhanced MR, per-frame and flat values, and absent, empty and malformed values (`cargo test -p summrise-dicom acquisition`)
+- [x] 1.1 `Acquisition` (new `acquisition.rs`) read from the classic attributes and the Enhanced multi-frame functional groups (macro in the shared group, values flat in the shared group, macro of the first frame), with Scanning Sequence derived for Enhanced MR; unit tests with classic CT and MR, Enhanced MR, per-frame and flat values, and absent, empty and malformed values (`cargo test -p slicewise-dicom acquisition`)
 - [x] 1.2 `Series::acquisition`, filled by one added call in `index.rs::read_header`; the values of every synthetic series are checked (`index_keeps_acquisition_parameters_of_each_series`)
 - [x] 1.3 Summary rows carry a stable key, the DICOM keyword of the attribute they show (`Matrix` and `FieldOfView` for the two rows that combine attributes) (`summary_rows_carry_stable_keys`, `row_keys_are_dictionary_keywords`)
 - [x] 1.4 Testkit: the CT phantom records a contrast agent and the MR phantom a protocol name; the existing tests pass unchanged
 
-## 2. Guide logic (`summrise-core::guide`)
+## 2. Guide logic (`slicewise-core::guide`)
 
 - [x] 2.1 Kind of series by the rules of D3: CT, MR, localizer by image type and by name, dose report, secondary capture, PET, nuclear medicine, ultrasound, X-ray, mammogram, fluoroscopy, unrecognised modality; whole words only (`localizers_and_stored_pictures_are_recognised`, `other_modalities_are_named_and_unknown_ones_are_not_guessed`)
-- [x] 2.2 MR weighting by the rules of D4 with concrete values: spin echo TR 500 / TE 12 ms → likely T1; TR 4000 / TE 100 → likely T2; TR 2500 / TE 20 → likely proton density; TR 9000 / TE 120 / TI 2500 → likely T2 FLAIR; TR 4000 / TE 40 / TI 150 → likely STIR; b-value 1000 → diffusion-weighted; gradient echo TE 20 ms / flip 20° → likely T2*; "t1_mprage_sag" → T1 as named; contradictory or missing values → cannot tell (`cargo test -p summrise-core guide`)
+- [x] 2.2 MR weighting by the rules of D4 with concrete values: spin echo TR 500 / TE 12 ms → likely T1; TR 4000 / TE 100 → likely T2; TR 2500 / TE 20 → likely proton density; TR 9000 / TE 120 / TI 2500 → likely T2 FLAIR; TR 4000 / TE 40 / TI 150 → likely STIR; b-value 1000 → diffusion-weighted; gradient echo TE 20 ms / flip 20° → likely T2*; "t1_mprage_sag" → T1 as named; contradictory or missing values → cannot tell (`cargo test -p slicewise-core guide`)
 - [x] 2.3 Description with a basis for every statement (kind, plane, weighting, MR 2D or 3D, slice thickness, CT kernel, contrast agent); CT with a kernel, 1.25 mm slices and a contrast agent; the four synthetic series (CT chest, MR sagittal, localizer, dose report) get sensible descriptions (`ct_series_states_thickness_kernel_and_contrast_agent`, `mr_acquisition_type_says_slice_by_slice_or_block`, `synthetic_series_are_described_sensibly`)
 - [x] 2.4 Parameter explanations looked up by key; every key of the synthetic overviews that should be explained is, and no patient row is (`every_parameter_explanation_is_short_and_plain`, `overview_rows_of_the_synthetic_images_are_explained`)
 - [x] 2.5 Preset explanations by source and by width and level; every built-in CT window has its own (`every_preset_says_what_the_window_is_for`)
@@ -17,7 +17,7 @@
 - [x] 2.8 Scanned block from the indexed headers and the placement of an image in it (`scanned_block_and_placement_come_from_the_headers`)
 - [x] 2.9 Every explanation and statement is non-empty, has at most two sentences and contains no word of the interpretive list (`every_statement_about_a_kind_a_weighting_or_a_plane_is_plain`, `fixed_texts_and_direction_sentences_are_plain`)
 
-## 3. Interface (`summrise-ui`)
+## 3. Interface (`slicewise-ui`)
 
 - [x] 3.1 One line under each series title in the browser (`chest_ct_is_described_in_the_browser_the_card_and_the_figure`; snapshot `guide-1-chest-ct.png`)
 - [x] 3.2 "About this series" card: headline, statements with their basis, the fixed line, the footnote where settings are used (same test; snapshots `guide-1-chest-ct.png`, `guide-1-chest-ct-light.png`, `guide-6-stored-picture.png`, `guide-7-sagittal-mr.png`)

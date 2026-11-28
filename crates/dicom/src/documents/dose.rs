@@ -103,7 +103,7 @@ pub(super) fn read(obj: &InMemDicomObject) -> DoseReport {
 mod tests {
     use dicom_dictionary_std::uids;
     use dicom_object::OpenFileOptions;
-    use summrise_testkit::reports::{
+    use slicewise_testkit::reports::{
         DOSE_EVENTS, DOSE_REPORT_TITLE, ReportNode, ReportSpec, dose_content, write_structured_report,
     };
 

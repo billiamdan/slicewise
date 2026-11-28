@@ -2,7 +2,7 @@ schema: spec-driven
 
 # Project context — injected into every OpenSpec artifact instruction.
 context: |
-  Product: SumMRIse — a native desktop viewer for MRI and CT studies that hospitals
+  Product: Slicewise — a native desktop viewer for MRI and CT studies that hospitals
   hand to patients on CDs/DVDs/USB sticks (DICOM PS3.10 media with a DICOMDIR).
   Users are patients, relatives and students, not radiologists. It is NOT a medical
   device and must never present itself as diagnostic. All processing is local.
@@ -19,7 +19,7 @@ context: |
                         view state, settings, removable-media detection
       crates/ui       – egui 0.37 / eframe (wgpu → Metal/DX12/Vulkan) user interface
       crates/testkit  – synthetic, PHI-free DICOM fixtures
-      apps/desktop    – `summrise` binary (window setup, logging, CLI path argument)
+      apps/desktop    – `slicewise` binary (window setup, logging, CLI path argument)
       xtask           – build automation (icons, macOS .app/.dmg, fixtures, ci)
       packaging/      – per-platform metadata (Info.plist, .desktop, AppStream, .ico)
   - Layering: imaging ← dicom ← core ← ui ← apps/desktop. Lower layers never depend on

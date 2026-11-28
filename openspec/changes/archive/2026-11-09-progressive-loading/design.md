@@ -1,6 +1,6 @@
 ## Context
 
-`summrise_dicom::load_series` decodes all instances of a series in parallel and returns
+`slicewise_dicom::load_series` decodes all instances of a series in parallel and returns
 a complete `LoadedSeries` (frames or volume, display order, value range, initial
 window). `Session` runs it as one background job and the viewer shows a spinner until it
 finishes. The index already holds, per frame, the image plane and the instance number

@@ -1,4 +1,4 @@
-//! Pure image maths for SumMRIse.
+//! Pure image maths for Slicewise.
 //!
 //! This crate has no I/O and no UI dependencies so that the clinically
 //! relevant computations — patient geometry, orientation labelling,

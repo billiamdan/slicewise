@@ -2,7 +2,7 @@
 //! and the CT phantom of the testkit.
 
 use glam::{DQuat, DVec3};
-use summrise_testkit::{CT_BONE_AXIS_MM, CT_VESSEL_AXIS_MM, CtPhantom, PhantomOptions};
+use slicewise_testkit::{CT_BONE_AXIS_MM, CT_VESSEL_AXIS_MM, CtPhantom, PhantomOptions};
 
 use super::*;
 use crate::volume::{Volume, VolumeGeometry, VoxelBuffer};
@@ -619,7 +619,7 @@ fn the_renderer_samples_as_the_volume_does() {
 }
 
 // ---------------------------------------------------------------------------
-// Timing (run by hand: `cargo test --release -p summrise-imaging --lib timing -- --ignored --nocapture`)
+// Timing (run by hand: `cargo test --release -p slicewise-imaging --lib timing -- --ignored --nocapture`)
 
 /// Samples through the generic `Volume::sample`, for comparison with the fast path.
 struct ViaVolume<'a>(&'a Volume);

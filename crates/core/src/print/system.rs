@@ -15,12 +15,12 @@ use std::io::Write as _;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
-use summrise_i18n::tr;
+use slicewise_i18n::tr;
 
 use super::Paper;
 
 /// The title of every job: print queues are logged.
-pub const JOB_TITLE: &str = "SumMRIse";
+pub const JOB_TITLE: &str = "Slicewise";
 
 /// The programs printing goes through.
 #[derive(Debug, Clone)]
@@ -228,7 +228,7 @@ mod tests {
     #[test]
     fn nothing_but_the_job_is_passed_to_lp() {
         let job = PrintJob { printer: None, copies: 0, paper: Paper::Letter };
-        assert_eq!(job.arguments(), ["-n", "1", "-t", "SumMRIse", "-o", "media=Letter"]);
+        assert_eq!(job.arguments(), ["-n", "1", "-t", "Slicewise", "-o", "media=Letter"]);
     }
 
     #[test]
@@ -379,7 +379,7 @@ pub(crate) mod fake {
                 .expect("temp")
                 .filter_map(Result::ok)
                 .map(|entry| entry.file_name().to_string_lossy().into_owned())
-                .filter(|name| name.ends_with(".pdf") || name.contains("SumMRIse"))
+                .filter(|name| name.ends_with(".pdf") || name.contains("Slicewise"))
                 .collect();
             names.sort();
             names
@@ -394,7 +394,7 @@ pub(crate) mod fake {
         let arguments = std::fs::read_to_string(fake.record("args")).expect("arguments");
         assert_eq!(
             arguments.lines().collect::<Vec<_>>(),
-            ["-d", "Home", "-n", "2", "-t", "SumMRIse", "-o", "media=A4"]
+            ["-d", "Home", "-n", "2", "-t", "Slicewise", "-o", "media=A4"]
         );
         // Only what the fake itself wrote is there.
         let mut recorded: Vec<_> = std::fs::read_dir(fake.dir.path().join("record"))
@@ -419,7 +419,7 @@ pub(crate) mod fake {
     #[test]
     fn a_saved_pdf_is_opened_with_the_default_application() {
         let fake = Fake::new(ACCEPTING);
-        let file = fake.dir.path().join("SumMRIse-CT-S1.pdf");
+        let file = fake.dir.path().join("Slicewise-CT-S1.pdf");
         fake.system().open(&file).expect("opened");
         assert_eq!(std::fs::read_to_string(fake.record("opened")).expect("record").trim(), file.display().to_string());
     }

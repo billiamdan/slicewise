@@ -1,5 +1,5 @@
 [package]
-name = "summrise-testkit"
+name = "slicewise-testkit"
 description = "Synthetic, PHI-free DICOM fixtures (CT/MR phantoms, DICOMDIR) for tests and manual QA."
 version.workspace = true
 edition.workspace = true

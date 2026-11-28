@@ -29,8 +29,8 @@
 
 use dicom_dictionary_std::tags;
 use dicom_object::InMemDicomObject;
-use summrise_i18n::tr;
-use summrise_imaging::{FramePixels, Padding, VoxelBuffer, Window};
+use slicewise_i18n::tr;
+use slicewise_imaging::{FramePixels, Padding, VoxelBuffer, Window};
 
 use crate::attrs;
 use crate::decode::DecodedInstance;
@@ -455,7 +455,7 @@ fn datetime_seconds(datetime: &str) -> Option<f64> {
 mod tests {
     use dicom_core::value::DataSetSequence;
     use dicom_core::{DataElement, Length, PrimitiveValue, Tag, VR};
-    use summrise_imaging::{Frame, PresetSource, WindowPreset};
+    use slicewise_imaging::{Frame, PresetSource, WindowPreset};
 
     use super::*;
 
@@ -613,7 +613,7 @@ mod tests {
 
     #[test]
     fn padding_is_scaled_with_the_pixels_and_contrast_tables_are_dropped() {
-        use summrise_imaging::{LookupTable, VoiLut};
+        use slicewise_imaging::{LookupTable, VoiLut};
         let scale = suv_bw(&fdg()).expect("scale");
         let mut decoded = decoded_with(vec![-100.0, 13_214.3]);
         let padding = Some(Padding::new(-100.0, -100.0));

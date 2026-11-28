@@ -1,9 +1,9 @@
 //! Third-party notices: `cargo xtask notices [--check]`.
 //!
 //! Lists every crate compiled into the release application, with the licence
-//! SumMRIse uses it under, followed by the licence texts that apply, each text
+//! Slicewise uses it under, followed by the licence texts that apply, each text
 //! once. "Compiled into the release application" means the normal (not build,
-//! not dev) dependencies of `summrise` with the release features, on any of the
+//! not dev) dependencies of `slicewise` with the release features, on any of the
 //! four targets of the release packages. The list is a superset for each single
 //! package, so one file serves all of them.
 //!
@@ -32,7 +32,7 @@ const TARGETS: &[&str] =
 /// The features the release packages are built with.
 pub(crate) const RELEASE_FEATURES: &str = "jpeg-ls";
 
-/// Licences in the order SumMRIse prefers them where a crate offers a choice.
+/// Licences in the order Slicewise prefers them where a crate offers a choice.
 const PREFERENCE: &[&str] = &[
     "MIT",
     "Apache-2.0",
@@ -112,7 +112,7 @@ const CLARIFICATIONS: &[Clarification] = &[
         note: "contains the Wayland protocol definitions of KDE Plasma, from which code is generated for \
                Linux; some of them, among them the one winit uses for blurred window backgrounds (blur.xml, \
                Copyright 2015 Martin Gräßlin and Marco Martin), are licensed under LGPL-2.1-or-later, whose \
-               text is given; the source code of SumMRIse is public, so the application can be rebuilt with \
+               text is given; the source code of Slicewise is public, so the application can be rebuilt with \
                a changed version of them",
         contains: &["LGPL-2.1-or-later"],
         standard_texts: &[],
@@ -218,11 +218,11 @@ fn generate(root: &Path) -> Result<String> {
     }
 
     let mut out = String::new();
-    out.push_str("SumMRIse third-party notices\n============================\n\n");
+    out.push_str("Slicewise third-party notices\n============================\n\n");
     out.push_str(&wrap(
-        "SumMRIse is licensed under the MIT licence (the file LICENSE). Its release packages for macOS, \
+        "Slicewise is licensed under the MIT licence (the file LICENSE). Its release packages for macOS, \
          Windows and Linux contain the third-party software listed below. Each component is named with \
-         the licence under which SumMRIse uses it (where a component offers a choice of licences, the one \
+         the licence under which Slicewise uses it (where a component offers a choice of licences, the one \
          chosen, followed by the licences of what it contains) and the numbers of the licence texts that \
          apply to it, which follow the list. Copyright belongs to the authors named in those texts and in \
          each component.",
@@ -233,8 +233,8 @@ fn generate(root: &Path) -> Result<String> {
     out.push_str("This software is based in part on the work of the Independent JPEG Group.\n\n");
     out.push_str(&wrap(
         "The Linux AppImage begins with the AppImage type 2 runtime (github.com/AppImage/type2-runtime, \
-         Copyright (c) 2004-23 probonopd, MIT licence), a separate program that starts SumMRIse; it is not \
-         part of SumMRIse and comes with its own licences.",
+         Copyright (c) 2004-23 probonopd, MIT licence), a separate program that starts Slicewise; it is not \
+         part of Slicewise and comes with its own licences.",
         0,
     ));
     out.push('\n');
@@ -274,14 +274,14 @@ fn standard_library() -> Result<Component> {
 }
 
 /// The crates of the release application by name: the normal dependencies of
-/// `summrise` on each release target, with the release features.
+/// `slicewise` on each release target, with the release features.
 fn release_crates(root: &Path) -> Result<BTreeMap<String, Crate>> {
     let mut crates: BTreeMap<String, Crate> = BTreeMap::new();
     for target in TARGETS {
         let output = Command::new(env!("CARGO"))
             .current_dir(root)
             .args(["metadata", "--format-version", "1", "--locked", "--filter-platform", target, "--features"])
-            .arg(format!("summrise/{RELEASE_FEATURES}"))
+            .arg(format!("slicewise/{RELEASE_FEATURES}"))
             .output()
             .context("cannot run cargo metadata")?;
         ensure!(output.status.success(), "cargo metadata failed: {}", String::from_utf8_lossy(&output.stderr));
@@ -292,9 +292,9 @@ fn release_crates(root: &Path) -> Result<BTreeMap<String, Crate>> {
             array(&metadata["resolve"]["nodes"])?.iter().filter_map(|n| Some((n["id"].as_str()?, n))).collect();
         let start = packages
             .values()
-            .find(|p| p["name"] == "summrise" && p["source"].is_null())
+            .find(|p| p["name"] == "slicewise" && p["source"].is_null())
             .and_then(|p| p["id"].as_str())
-            .context("the package summrise is not in the workspace")?;
+            .context("the package slicewise is not in the workspace")?;
         let mut seen = BTreeSet::new();
         let mut stack = vec![start];
         while let Some(id) = stack.pop() {
@@ -311,7 +311,7 @@ fn release_crates(root: &Path) -> Result<BTreeMap<String, Crate>> {
         }
         for id in seen {
             let package = packages.get(id).with_context(|| format!("{id} has no package"))?;
-            // The crates of this repository are SumMRIse itself.
+            // The crates of this repository are Slicewise itself.
             if package["source"].is_null() {
                 continue;
             }
@@ -337,7 +337,7 @@ fn array(value: &Value) -> Result<&Vec<Value>> {
     value.as_array().context("unexpected cargo metadata output")
 }
 
-/// The licences SumMRIse uses a crate under, the texts that apply and a note.
+/// The licences Slicewise uses a crate under, the texts that apply and a note.
 fn texts_of(name: &str, krate: &Crate) -> Result<Component> {
     let mut top: Vec<(String, Text)> = Vec::new();
     let mut nested: Vec<(String, Text)> = Vec::new();
@@ -592,7 +592,7 @@ fn parse_one(tokens: &[String], position: &mut usize, text: &str) -> Result<Expr
 }
 
 /// The licences to use a crate under: all parts of AND; of OR, the option whose
-/// texts the crate publishes, then the one SumMRIse prefers.
+/// texts the crate publishes, then the one Slicewise prefers.
 fn choose(expression: &Expression, with_file: &BTreeSet<&str>) -> Vec<String> {
     match expression {
         Expression::Licence(licence) => vec![licence.clone()],

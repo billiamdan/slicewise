@@ -3,10 +3,10 @@
 //! and what a viewport without a picture does.
 
 use egui::{Id, Rect, Ui};
-use summrise_core::dicom::format::number;
-use summrise_core::workspace::matching_series;
-use summrise_core::{Layout, OverBudget, SeriesKey, Tiles, ViewKind};
-use summrise_i18n::tr;
+use slicewise_core::dicom::format::number;
+use slicewise_core::workspace::matching_series;
+use slicewise_core::{Layout, OverBudget, SeriesKey, Tiles, ViewKind};
+use slicewise_i18n::tr;
 
 use super::Viewer;
 use crate::app::Toasts;

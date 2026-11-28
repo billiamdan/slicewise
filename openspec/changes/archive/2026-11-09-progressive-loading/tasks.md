@@ -1,10 +1,10 @@
-## 1. Planning from headers (`summrise-dicom`)
+## 1. Planning from headers (`slicewise-dicom`)
 
 - [x] 1.1 `plan_series`: display order and volume-geometry verdict from indexed frame planes and instance numbers; unit tests give today's order for the synthetic CT, MR, localizer and colour series
 - [x] 1.2 Per-file decode function (all frames of one file) with the existing panic isolation
 - [x] 1.3 Value-range estimate from Bits Stored, Pixel Representation and rescale values
 
-## 2. Incremental store and loader (`summrise-core`)
+## 2. Incremental store and loader (`slicewise-core`)
 
 - [x] 2.1 Write-once slot store shared by loader and UI; failed images recorded with their reason
 - [x] 2.2 Coordinator with the displayed index, runs of consecutive images, a single file reader and parallel decoding

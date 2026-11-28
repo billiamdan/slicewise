@@ -2,9 +2,9 @@
 
 - **The LGPL protocol definition stays, and is declared.** `wayland-protocols-plasma` is
   MIT, but code generated from KDE's `blur.xml` (LGPL-2.1-or-later) is linked into every
-  winit application on Linux. The notices name it and give the text; SumMRIse's source is
+  winit application on Linux. The notices name it and give the text; Slicewise's source is
   public, so the application can be rebuilt with a changed version. *Rejected:* patching
-  winit to drop KDE blur — a fork to maintain for a feature SumMRIse does not call.
+  winit to drop KDE blur — a fork to maintain for a feature Slicewise does not call.
 - **Recognise licences by their own words.** MIT by "obtaining a copy of this software and
   associated documentation files", Apache by the heading of its terms; a file that only
   mentions a licence is a notice and is always kept. *Rejected:* trusting file names alone —

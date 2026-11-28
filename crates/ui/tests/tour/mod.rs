@@ -3,7 +3,7 @@
 //! by the glyph test (every language, nothing saved) and the snapshot helper
 //! for translators (one language, saved as PNGs). Labels are looked up with
 //! the macros of the application, so the tour finds them in any language.
-//! The active language is global: callers hold `summrise_i18n::with_catalogue`.
+//! The active language is global: callers hold `slicewise_i18n::with_catalogue`.
 
 #![allow(dead_code)]
 
@@ -14,13 +14,13 @@ use egui::accesskit::Role;
 use egui::{Key, Modifiers, Rect};
 use egui_kittest::Harness;
 use egui_kittest::kittest::{NodeT, Queryable, by};
-use summrise_i18n::{tr, tr_ctx};
-use summrise_testkit::comparison::{self, ComparisonOptions, write_comparison_studies};
-use summrise_testkit::pet::{PetStudyOptions, write_pet_study};
-use summrise_testkit::{PhantomOptions, write_phantom_study};
-use summrise_ui::{AppOptions, SumMRIseApp};
+use slicewise_i18n::{tr, tr_ctx};
+use slicewise_testkit::comparison::{self, ComparisonOptions, write_comparison_studies};
+use slicewise_testkit::pet::{PetStudyOptions, write_pet_study};
+use slicewise_testkit::{PhantomOptions, write_phantom_study};
+use slicewise_ui::{AppOptions, SlicewiseApp};
 
-pub(crate) type App = Harness<'static, SumMRIseApp>;
+pub(crate) type App = Harness<'static, SlicewiseApp>;
 
 /// The CT of the phantom and of the PET study.
 pub(crate) const CT: &str = "CT CHEST 2.5mm (synthetic)";
@@ -35,8 +35,8 @@ pub(crate) fn app(language: &str, open: Option<PathBuf>, size: [f32; 2], render:
         builder = builder.wgpu();
     }
     let system_languages = vec![language.to_owned()];
-    let mut app =
-        builder.build_eframe(move |cc| SumMRIseApp::new(cc, AppOptions { open, system_languages, crash_report: None }));
+    let mut app = builder
+        .build_eframe(move |cc| SlicewiseApp::new(cc, AppOptions { open, system_languages, crash_report: None }));
     // The first frame installs the language.
     app.step();
     app
@@ -288,7 +288,7 @@ impl Tour {
         }
 
         let udf = self.data.path().join("dvd.iso");
-        std::fs::write(&udf, summrise_testkit::archive::udf_only_image()).expect("write");
+        std::fs::write(&udf, slicewise_testkit::archive::udf_only_image()).expect("write");
         let mut app = self.app(Some(udf), [1280.0, 800.0]);
         // The welcome screen is back, with the notification that says why.
         wait_for(&mut app, tr!("Open folder or disc…"));
@@ -296,7 +296,7 @@ impl Tour {
         self.save(&mut app, "10-archive-error");
 
         let stacks = self.study("stacks", |dir| {
-            summrise_testkit::stacks::write_stacks_study(dir).expect("fixture");
+            slicewise_testkit::stacks::write_stacks_study(dir).expect("fixture");
         });
         let mut app = self.app(Some(stacks), [1440.0, 900.0]);
         wait_for(&mut app, DYNAMIC);
@@ -415,7 +415,7 @@ impl Tour {
 
     /// The documents of a disc: the list and the view of each kind of document.
     fn documents_screens(&mut self) {
-        use summrise_testkit::reports;
+        use slicewise_testkit::reports;
         let cd = self.study("reports", |dir| {
             reports::write_reports_cd(dir, &PhantomOptions::small()).map(drop).expect("fixture");
         });

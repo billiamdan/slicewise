@@ -7,7 +7,7 @@
 
 use std::path::{Path, PathBuf};
 
-use summrise_i18n::{po, tooling, translated_languages};
+use slicewise_i18n::{po, tooling, translated_languages};
 
 /// The languages whose translation is complete. A translation adds its
 /// language here when every message of its PO file is translated.
@@ -88,6 +88,10 @@ fn po_files_are_as_cargo_xtask_i18n_writes_them() {
         assert!(updated == text, "{} is not as `cargo xtask i18n` writes it: run it", path.display());
         let again = tooling::update(&messages, &po::parse(&updated).expect("reads"), language);
         assert_eq!(po::write(&again), updated, "updating twice changes nothing");
-        assert_eq!(summrise_i18n::compiled_po(language.code), Some(text.as_str()), "the application compiles the file");
+        assert_eq!(
+            slicewise_i18n::compiled_po(language.code),
+            Some(text.as_str()),
+            "the application compiles the file"
+        );
     }
 }

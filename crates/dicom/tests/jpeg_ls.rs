@@ -7,14 +7,14 @@
 
 use std::path::Path;
 
-use summrise_dicom::format::{lossy_family, transfer_syntax_name, transfer_syntax_supported};
-use summrise_dicom::{LoadedSeries, Progress, SeriesImages, decode_instance, load_series, read_instance, scan};
-use summrise_testkit::transcode::{JPEG_LS_LOSSLESS, JPEG_LS_NEAR_LOSSLESS, transcode_series};
-use summrise_testkit::{PhantomOptions, write_phantom_study};
+use slicewise_dicom::format::{lossy_family, transfer_syntax_name, transfer_syntax_supported};
+use slicewise_dicom::{LoadedSeries, Progress, SeriesImages, decode_instance, load_series, read_instance, scan};
+use slicewise_testkit::transcode::{JPEG_LS_LOSSLESS, JPEG_LS_NEAR_LOSSLESS, transcode_series};
+use slicewise_testkit::{PhantomOptions, write_phantom_study};
 
 /// Every grey value of a decoded series, image by image.
 fn values(series: &LoadedSeries) -> Vec<Vec<f32>> {
-    let volume_values = |volume: &summrise_imaging::Volume| -> Vec<Vec<f32>> {
+    let volume_values = |volume: &slicewise_imaging::Volume| -> Vec<Vec<f32>> {
         volume.slices.iter().map(|slice| (0..slice.len()).map(|i| slice.get(i)).collect()).collect()
     };
     match &series.images {
@@ -23,8 +23,8 @@ fn values(series: &LoadedSeries) -> Vec<Vec<f32>> {
         SeriesImages::Frames(frames) => frames
             .iter()
             .map(|frame| match &frame.pixels {
-                summrise_imaging::FramePixels::Gray(buffer) => (0..buffer.len()).map(|i| buffer.get(i)).collect(),
-                summrise_imaging::FramePixels::Rgb(bytes) => bytes.iter().map(|&b| f32::from(b)).collect(),
+                slicewise_imaging::FramePixels::Gray(buffer) => (0..buffer.len()).map(|i| buffer.get(i)).collect(),
+                slicewise_imaging::FramePixels::Rgb(bytes) => bytes.iter().map(|&b| f32::from(b)).collect(),
             })
             .collect(),
     }

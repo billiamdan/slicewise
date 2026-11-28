@@ -10,17 +10,17 @@ edition = "2024"
 rust-version = "1.95"
 license = "MIT"
 authors = ["billiamdan"]
-repository = "https://github.com/billiamdan/sumMRIse"
+repository = "https://github.com/billiamdan/slicewise"
 publish = false
 
 [workspace.dependencies]
 # Internal crates
-summrise-core = { path = "crates/core" }
-summrise-dicom = { path = "crates/dicom" }
-summrise-i18n = { path = "crates/i18n" }
-summrise-imaging = { path = "crates/imaging" }
-summrise-testkit = { path = "crates/testkit" }
-summrise-ui = { path = "crates/ui" }
+slicewise-core = { path = "crates/core" }
+slicewise-dicom = { path = "crates/dicom" }
+slicewise-i18n = { path = "crates/i18n" }
+slicewise-imaging = { path = "crates/imaging" }
+slicewise-testkit = { path = "crates/testkit" }
+slicewise-ui = { path = "crates/ui" }
 
 # DICOM (pure Rust: dicom-rs)
 dicom-core = "0.10.1"

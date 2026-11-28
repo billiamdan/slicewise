@@ -6,7 +6,7 @@ Moved from `image-decoding-and-volumes` 4.2. dicom-rs exposes JPEG-LS through th
 
 ## Decisions
 
-- **Feature-gated, on for releases.** `summrise` gets a `jpeg-ls` feature; xtask and the
+- **Feature-gated, on for releases.** `slicewise` gets a `jpeg-ls` feature; xtask and the
   CI package job enable it. Contributors without CMake can still build and test.
 - **CharLS over a pure-Rust port for now** — it is the reference implementation used by
   DCMTK and GDCM; revisit when a pure-Rust decoder passes the CharLS conformance images.

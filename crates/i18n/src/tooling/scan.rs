@@ -620,7 +620,7 @@ mod tests {
             /// Also `tr!("Not one either")`.
             fn f() {
                 let a = tr!("Open folder…");
-                let b = summrise_i18n::tr!("Image {index} / {count}", index = i + 1, count = n);
+                let b = slicewise_i18n::tr!("Image {index} / {count}", index = i + 1, count = n);
                 let c = tr_n!("{n} image", "{n} images", files.len(), );
                 let d = tr_ctx!("contrast control", "Window");
                 let e = tr_ctx!("window level", "L {value}", value = 40);

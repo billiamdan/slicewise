@@ -1,6 +1,6 @@
 use std::path::PathBuf;
 
-use summrise_i18n::tr;
+use slicewise_i18n::tr;
 
 use crate::media::ArchiveProblem;
 

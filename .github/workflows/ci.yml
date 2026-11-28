@@ -45,13 +45,13 @@ jobs:
       # With the features of the release packages: JPEG-LS builds CharLS (C++) with CMake,
       # which every runner image has.
       - name: Clippy
-        run: cargo clippy --workspace --all-targets --locked --features summrise/jpeg-ls -- -D warnings
+        run: cargo clippy --workspace --all-targets --locked --features slicewise/jpeg-ls -- -D warnings
       - name: Tests
         # All failures in one run: a platform-specific failure should not hide the next one.
-        run: cargo test --workspace --locked --no-fail-fast --features summrise/jpeg-ls
+        run: cargo test --workspace --locked --no-fail-fast --features slicewise/jpeg-ls
         env:
           # Tools the archive tests use that this runner has: missing, they fail instead of skipping.
-          SUMMRISE_REQUIRE_TOOLS: ${{ runner.os == 'Linux' && 'mkisofs,zip' || runner.os == 'macOS' && 'ditto,hdiutil,zip' || '' }}
+          SLICEWISE_REQUIRE_TOOLS: ${{ runner.os == 'Linux' && 'mkisofs,zip' || runner.os == 'macOS' && 'ditto,hdiutil,zip' || '' }}
 
   supply-chain:
     name: Licences & advisories

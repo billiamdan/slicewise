@@ -1,7 +1,7 @@
 ## 1. Bundle
 
 - [x] 1.1 Info.plist template, entitlements (hardened runtime, no exceptions), PkgInfo
-- [x] 1.2 Icon generator (`cargo xtask icons`) → PNG set, `AppIcon.icns` (iconutil), `summrise.ico`
+- [x] 1.2 Icon generator (`cargo xtask icons`) → PNG set, `AppIcon.icns` (iconutil), `slicewise.ico`
 - [x] 1.3 `bundle-macos`: release build per target, `lipo` universal merge, deployment target 11.0
 - [x] 1.4 Ad-hoc signing + strict verification; Developer ID path with timestamp
 - [x] 1.5 DMG with Applications link (`diskutil image`, `hdiutil` fallback, LZFSE)

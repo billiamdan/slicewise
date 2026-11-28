@@ -2,7 +2,7 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- Hardened runtime with no exceptions: SumMRIse needs no JIT, no
+	<!-- Hardened runtime with no exceptions: Slicewise needs no JIT, no
 	     unsigned memory and no network access. Kept explicit for review. -->
 </dict>
 </plist>

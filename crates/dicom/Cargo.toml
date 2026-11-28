@@ -1,6 +1,6 @@
 [package]
-name = "summrise-dicom"
-description = "DICOM media import for SumMRIse: DICOMDIR/folder discovery, header indexing, pixel decoding and metadata."
+name = "slicewise-dicom"
+description = "DICOM media import for Slicewise: DICOMDIR/folder discovery, header indexing, pixel decoding and metadata."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -27,14 +27,14 @@ encoding_rs.workspace = true
 glam.workspace = true
 log.workspace = true
 rayon.workspace = true
-summrise-i18n.workspace = true
-summrise-imaging.workspace = true
+slicewise-i18n.workspace = true
+slicewise-imaging.workspace = true
 thiserror.workspace = true
 walkdir.workspace = true
 zip.workspace = true
 
 [dev-dependencies]
-summrise-testkit.workspace = true
+slicewise-testkit.workspace = true
 tempfile.workspace = true
 
 [lints]

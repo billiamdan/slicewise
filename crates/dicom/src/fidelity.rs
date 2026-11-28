@@ -6,7 +6,7 @@
 
 use dicom_dictionary_std::tags;
 use dicom_object::InMemDicomObject;
-use summrise_i18n::tr;
+use slicewise_i18n::tr;
 
 use crate::attrs;
 use crate::format;

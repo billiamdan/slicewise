@@ -17,7 +17,7 @@ use dicom_object::FileMetaTable;
 use dicom_parser::dataset::DataToken;
 use dicom_parser::dataset::read::DataSetReader;
 use dicom_transfer_syntax_registry::TransferSyntaxRegistry;
-use summrise_i18n::tr;
+use slicewise_i18n::tr;
 
 /// Deepest nesting of sequences accepted: far beyond real files and far below
 /// what overflows the stack of any thread that parses.
@@ -73,7 +73,7 @@ pub(crate) fn check(source: impl Read, read_until: Option<Tag>) -> Result<(), St
 #[cfg(test)]
 mod tests {
     use dicom_dictionary_std::tags;
-    use summrise_testkit::reports::deeply_nested_report;
+    use slicewise_testkit::reports::deeply_nested_report;
 
     use super::*;
 

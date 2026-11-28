@@ -16,4 +16,4 @@ system's print system without a temporary file of the application's own.
 
 #### Scenario: Printing
 - **WHEN** the user prints a series
-- **THEN** the application writes no file; the system's print system holds the job under the neutral title `SumMRIse`
+- **THEN** the application writes no file; the system's print system holds the job under the neutral title `Slicewise`

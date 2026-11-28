@@ -1,8 +1,8 @@
 //! Saving, copying and exporting in the viewer, driven offscreen with a fake file
-//! chooser. Set `SUMMRISE_SNAPSHOT_DIR` to keep renderings of the windows and the
+//! chooser. Set `SLICEWISE_SNAPSHOT_DIR` to keep renderings of the windows and the
 //! files that come out, for review.
 //!
-//! The data is the export study of the testkit (`summrise_testkit::export`).
+//! The data is the export study of the testkit (`slicewise_testkit::export`).
 
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -13,15 +13,15 @@ use egui::accesskit::{Role, Toggled};
 use egui::{Event, Key, Modifiers, OutputCommand, Theme};
 use egui_kittest::Harness;
 use egui_kittest::kittest::{NodeT, Queryable, by};
-use summrise_core::dicom::{DecodedInstance, DicomError, InstanceHeader, Media, Progress, scan};
-use summrise_core::imaging::MprAxis;
-use summrise_core::{
+use slicewise_core::dicom::{DecodedInstance, DicomError, InstanceHeader, Media, Progress, scan};
+use slicewise_core::imaging::MprAxis;
+use slicewise_core::{
     DicomFiles, ImageSource, Layout, SeriesData, SeriesKey, Session, Settings, ViewKind, ViewState, Waker,
 };
-use summrise_testkit::export::{
+use slicewise_testkit::export::{
     self as fx, LUNG_BANDS_HU, LUNG_FOV_MM, LUNG_SIZE, lung_band_column, sixty_hu, write_export_study,
 };
-use summrise_testkit::{PATIENT_ID, PhantomOptions};
+use slicewise_testkit::{PATIENT_ID, PhantomOptions};
 
 use super::Viewer;
 use crate::app::{Action, Toasts};
@@ -71,7 +71,7 @@ pub(super) struct Fixture {
 }
 
 pub(super) fn snapshot_dir() -> Option<PathBuf> {
-    std::env::var_os("SUMMRISE_SNAPSHOT_DIR").map(PathBuf::from)
+    std::env::var_os("SLICEWISE_SNAPSHOT_DIR").map(PathBuf::from)
 }
 
 /// The study `write` makes, with its series `series` fully loaded, in `layout`
@@ -264,7 +264,7 @@ fn an_image_only_png_has_the_lung_window_grey_values() {
     let mut f = open(fx::LUNG_CT);
     assert_eq!((f.view().window.width, f.view().window.center), (1500.0, -600.0), "the Lung window");
     let name = f.save_with_defaults();
-    assert_eq!(name, "SumMRIse-CT-S61-002.png", "the neutral name of the image on screen, its number 2 of 2");
+    assert_eq!(name, "Slicewise-CT-S61-002.png", "the neutral name of the image on screen, its number 2 of 2");
     assert_eq!(*f.chooser.suggested.lock().expect("lock"), std::slice::from_ref(&name));
 
     let image = decode(f.out.path(), &name);
@@ -406,7 +406,7 @@ fn with_annotations_is_the_view_as_displayed_without_patient_details() {
 
     if let Some(dir) = snapshot_dir() {
         std::fs::create_dir_all(&dir).expect("snapshot dir");
-        let bytes = summrise_core::export::encode(&picture, summrise_core::export::ImageFormat::Png).expect("png");
+        let bytes = slicewise_core::export::encode(&picture, slicewise_core::export::ImageFormat::Png).expect("png");
         std::fs::write(dir.join("export-annotated-zoomed.png"), bytes).expect("write");
     }
 }
@@ -471,7 +471,7 @@ fn an_export_writes_exactly_one_file_in_the_chosen_place() {
     let study_before = tree(f.study.path());
     let temp = std::env::temp_dir();
     let ours_in_temp = |temp: &Path| {
-        listing(temp).into_iter().filter(|name| name.starts_with("SumMRIse") || name.ends_with(".png")).count()
+        listing(temp).into_iter().filter(|name| name.starts_with("Slicewise") || name.ends_with(".png")).count()
     };
     let temp_before = ours_in_temp(&temp);
 
@@ -510,8 +510,8 @@ fn an_image_can_be_saved_as_jpeg() {
     f.harness.run_steps(3);
     f.click("JPEG");
     f.click("Save…");
-    assert_eq!(f.exported(), ["SumMRIse-CT-S61-002.jpg"]);
-    let image = decode(f.out.path(), "SumMRIse-CT-S61-002.jpg");
+    assert_eq!(f.exported(), ["Slicewise-CT-S61-002.jpg"]);
+    let image = decode(f.out.path(), "Slicewise-CT-S61-002.jpg");
     assert_eq!((image.width(), image.height(), image.color()), (LUNG_SIZE, LUNG_SIZE, image::ColorType::L8));
     let at = |band: usize| i32::from(image.to_luma8().get_pixel(lung_band_column(band) as u32, 200).0[0]);
     assert!(at(1) < 6 && at(3) > 250 && (at(2) - 127).abs() < 6, "{} {} {}", at(1), at(2), at(3));
@@ -534,7 +534,7 @@ fn a_scanned_page_warns_before_it_is_exported() {
     f.keys(Modifiers::COMMAND, Key::S);
     f.click("Save…");
     f.click("Export anyway");
-    assert_eq!(f.exported(), ["SumMRIse-OT-S64-001.png"]);
+    assert_eq!(f.exported(), ["Slicewise-OT-S64-001.png"]);
     assert!(!f.window_open());
 }
 
@@ -542,8 +542,8 @@ fn a_scanned_page_warns_before_it_is_exported() {
 /// whole series, and for the clipboard; nothing is copied before the answer.
 #[test]
 fn burned_in_text_warns_before_a_series_export_and_a_copy() {
-    let write = |dir: &Path| drop(summrise_testkit::fidelity::write_fidelity_study(dir).expect("fixture"));
-    let mut f = open_study(write, summrise_testkit::fidelity::BURNED_IN, Layout::Single, [1280.0, 800.0], Theme::Dark);
+    let write = |dir: &Path| drop(slicewise_testkit::fidelity::write_fidelity_study(dir).expect("fixture"));
+    let mut f = open_study(write, slicewise_testkit::fidelity::BURNED_IN, Layout::Single, [1280.0, 800.0], Theme::Dark);
     f.keys(Modifiers::COMMAND | Modifiers::SHIFT, Key::S);
     f.click("Choose folder…");
     assert!(f.shows("The picture itself may show personal details"));
@@ -726,8 +726,8 @@ fn a_sixty_image_series_is_exported_in_display_order() {
     f.run_until("the export", |f| !f.window_open());
     let names = f.exported();
     assert_eq!(names.len(), 60);
-    assert_eq!(names[0], "SumMRIse-CT-S63-001.png");
-    assert_eq!(names[59], "SumMRIse-CT-S63-060.png");
+    assert_eq!(names[0], "Slicewise-CT-S63-001.png");
+    assert_eq!(names[59], "Slicewise-CT-S63-060.png");
     assert!(f.toasts().iter().any(|t| t.starts_with("60 images exported")), "{:?}", f.toasts());
 
     // Each file holds the image at that place of the series, through the window on screen.
@@ -748,8 +748,8 @@ fn a_sixty_image_series_is_exported_in_display_order() {
 /// on screen stays where it is.
 #[test]
 fn a_series_with_several_image_sets_is_exported_whole() {
-    let write = |dir: &Path| drop(summrise_testkit::stacks::write_stacks_study(dir).expect("fixture"));
-    let mut f = open_study(write, summrise_testkit::stacks::DYNAMIC, Layout::Single, [1280.0, 800.0], Theme::Dark);
+    let write = |dir: &Path| drop(slicewise_testkit::stacks::write_stacks_study(dir).expect("fixture"));
+    let mut f = open_study(write, slicewise_testkit::stacks::DYNAMIC, Layout::Single, [1280.0, 800.0], Theme::Dark);
     let total = f.series().len();
     assert!(total > f.series().stack_len(), "several image sets");
     f.keys(Modifiers::COMMAND | Modifiers::SHIFT, Key::S);
@@ -763,7 +763,7 @@ fn a_series_with_several_image_sets_is_exported_whole() {
 #[test]
 fn existing_files_are_only_replaced_after_asking() {
     let mut f = open(fx::SIXTY);
-    let mine = f.out.path().join("SumMRIse-CT-S63-007.png");
+    let mine = f.out.path().join("Slicewise-CT-S63-007.png");
     std::fs::write(&mine, b"my own file").expect("write");
 
     f.keys(Modifiers::COMMAND | Modifiers::SHIFT, Key::S);
@@ -858,10 +858,10 @@ fn a_series_export_needs_the_whole_series() {
 /// text; on screen they are drawn.
 #[test]
 fn image_only_leaves_out_scanner_graphics() {
-    use summrise_core::imaging::graphics::GRAPHICS_COLOR;
+    use slicewise_core::imaging::graphics::GRAPHICS_COLOR;
 
-    let write = |dir: &Path| drop(summrise_testkit::fidelity::write_fidelity_study(dir).expect("fixture"));
-    let f = open_study(write, summrise_testkit::fidelity::OVERLAY, Layout::Single, [1280.0, 800.0], Theme::Dark);
+    let write = |dir: &Path| drop(slicewise_testkit::fidelity::write_fidelity_study(dir).expect("fixture"));
+    let f = open_study(write, slicewise_testkit::fidelity::OVERLAY, Layout::Single, [1280.0, 800.0], Theme::Dark);
     let (screen, _) = crate::render::render_frame(&f.series(), f.view(), None).expect("an image");
     let screen = screen.expect("decoded");
     let colour = egui::Color32::from_rgb(GRAPHICS_COLOR[0], GRAPHICS_COLOR[1], GRAPHICS_COLOR[2]);
@@ -877,8 +877,8 @@ fn image_only_leaves_out_scanner_graphics() {
 /// Binding decision 2: the colour map and a PET overlay shown are part of the picture.
 #[test]
 fn image_only_keeps_the_colour_map_and_the_pet_overlay() {
-    use summrise_core::Fusion;
-    use summrise_testkit::pet::{self as pet, PetStudyOptions, write_pet_study};
+    use slicewise_core::Fusion;
+    use slicewise_testkit::pet::{self as pet, PetStudyOptions, write_pet_study};
 
     let write = |dir: &Path| {
         let ct = PhantomOptions { ct_size: 96, ct_slices: 48, ..PhantomOptions::small() };
@@ -904,7 +904,7 @@ fn image_only_keeps_the_colour_map_and_the_pet_overlay() {
     let hot_slice = (0..series.stack_len())
         .min_by_key(|i| {
             let z = series.frames()[*i].plane.expect("plane").position.z;
-            ((z - summrise_testkit::MARKER_POSITION[2]).abs() * 100.0) as i64
+            ((z - slicewise_testkit::MARKER_POSITION[2]).abs() * 100.0) as i64
         })
         .expect("a slice");
     f.view_mut().set_slice(ViewKind::Stack, &series, hot_slice);
@@ -936,7 +936,7 @@ fn a_reformat_is_saved_with_its_own_name_and_size() {
     f.keys(Modifiers::COMMAND, Key::S);
     f.click("Save…");
     let name = f.exported().pop().expect("a file");
-    assert!(name.starts_with("SumMRIse-CT-S63-MPR-"), "{name}");
+    assert!(name.starts_with("Slicewise-CT-S63-MPR-"), "{name}");
 }
 
 /// Binding decision 2: the 3D view always carries its "Illustration" caption,
@@ -955,7 +955,7 @@ fn the_3d_picture_always_carries_its_caption() {
     f.save_window("export-save-3d");
     f.click("Save…");
     let name = f.exported().pop().expect("a file");
-    assert_eq!(name, "SumMRIse-CT-S63-3D.png");
+    assert_eq!(name, "Slicewise-CT-S63-3D.png");
     f.keep_file(&name, "export-3d-image-only.png");
     let file = decode(f.out.path(), &name).to_rgb8();
     assert_eq!(file.width() as usize, shown.width);
@@ -995,7 +995,7 @@ fn with_annotations_shows_the_tile_grid_and_image_only_the_current_image() {
         f.harness.run_steps(3);
     }
     let selected = f.selected();
-    assert_eq!(selected.tiles, summrise_core::Tiles::ALL[2], "3 × 3");
+    assert_eq!(selected.tiles, slicewise_core::Tiles::ALL[2], "3 × 3");
     let ctx = f.harness.ctx.clone();
     let settings = f.harness.state().settings.clone();
     let (_, texts) = annotated::pass(&ctx, &selected, &settings, false, egui::vec2(900.0, 900.0)).expect("a picture");

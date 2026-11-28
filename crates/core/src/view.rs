@@ -11,11 +11,11 @@ use std::borrow::Cow;
 use std::collections::HashMap;
 
 use serde::{Deserialize, Serialize};
-use summrise_dicom::FrameRef;
-use summrise_i18n::{tr, tr_ctx};
-use summrise_imaging::render3d::Look;
-use summrise_imaging::window::subsample;
-use summrise_imaging::{
+use slicewise_dicom::FrameRef;
+use slicewise_i18n::{tr, tr_ctx};
+use slicewise_imaging::render3d::Look;
+use slicewise_imaging::window::subsample;
+use slicewise_imaging::{
     CT_PRESETS, Colormap, DQuat, DVec3, MprAxis, MprExtent, PresetSource, Slab, SlabMode, VolumeGeometry, Window,
     WindowPreset, auto_window,
 };
@@ -449,7 +449,7 @@ fn auto_for(series: &SeriesData, stack: usize) -> Window {
         .flat_map(|(index, f)| match f {
             // Padding is left out (display-fidelity D5).
             FrameRef::Gray { data, .. } => subsample(data.len(), 32_768, |i| {
-                summrise_imaging::padding::visible(data.get(i), series.padding(*index))
+                slicewise_imaging::padding::visible(data.get(i), series.padding(*index))
             }),
             FrameRef::Rgb { .. } => Vec::new(),
         })
@@ -459,8 +459,8 @@ fn auto_for(series: &SeriesData, stack: usize) -> Window {
 
 #[cfg(test)]
 mod tests {
-    use summrise_dicom::plan_series;
-    use summrise_testkit::PhantomOptions;
+    use slicewise_dicom::plan_series;
+    use slicewise_testkit::PhantomOptions;
 
     use super::*;
     use crate::series::testing::{fill_from_disc, load, phantom};

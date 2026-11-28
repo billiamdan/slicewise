@@ -7,14 +7,14 @@ use dicom_core::{DataElement, VR};
 use dicom_dictionary_std::{tags, uids};
 use dicom_object::InMemDicomObject;
 use dicom_object::meta::FileMetaTableBuilder;
-use summrise_dicom::documents::ReportContent;
-use summrise_dicom::{
+use slicewise_dicom::documents::ReportContent;
+use slicewise_dicom::{
     DicomError, DiscoverySource, DocumentContent, DocumentKind, DocumentRef, Media, Progress, StudyIndex, index_files,
     read_document, scan,
 };
-use summrise_testkit::PhantomOptions;
-use summrise_testkit::archive::{IsoNames, iso_image, zip_folder};
-use summrise_testkit::reports::{
+use slicewise_testkit::PhantomOptions;
+use slicewise_testkit::archive::{IsoNames, iso_image, zip_folder};
+use slicewise_testkit::reports::{
     self, MR_REPORT_TITLE, RTF_CYRILLIC_TEXT, ReportSpec, deeply_nested_report, write_reports_cd,
     write_structured_report,
 };
@@ -247,7 +247,7 @@ fn a_report_that_nests_deeply_is_read_as_far_as_it_is_followed() {
     match read_document(&index.media, deep).expect("read") {
         DocumentContent::Report(report) => {
             assert!(report.cut_short);
-            let text = |item: &summrise_dicom::documents::ReportItem| matches!(&item.content, ReportContent::Paragraph { text, .. } if text == "Deep down");
+            let text = |item: &slicewise_dicom::documents::ReportItem| matches!(&item.content, ReportContent::Paragraph { text, .. } if text == "Deep down");
             assert!(!report.items.iter().any(text));
         }
         other => panic!("{other:?}"),
@@ -321,7 +321,7 @@ fn the_character_set_of_the_object_decodes_the_report() {
         ..ReportSpec::new(
             uids::BASIC_TEXT_SR_STORAGE,
             MR_REPORT_TITLE,
-            vec![summrise_testkit::reports::ReportNode::text("Note", written)],
+            vec![slicewise_testkit::reports::ReportNode::text("Note", written)],
         )
     };
     write_structured_report(&dir.path().join("SR1"), &spec).expect("report");

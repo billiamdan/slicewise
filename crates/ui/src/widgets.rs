@@ -5,7 +5,7 @@ use egui::{
     Stroke, Ui, Vec2, pos2, vec2,
 };
 use egui_material_icons::MaterialIcon;
-use summrise_i18n::tr_ctx;
+use slicewise_i18n::tr_ctx;
 
 use crate::theme;
 
@@ -162,7 +162,7 @@ pub(crate) fn overlay_block(painter: &Painter, corner: Pos2, anchor: Align2, lin
     }
 }
 
-/// The SumMRIse mark (an axial head slice with a scan line), drawn with
+/// The Slicewise mark (an axial head slice with a scan line), drawn with
 /// vector shapes so it is crisp at any size. Matches the app icon.
 pub(crate) fn paint_logo(painter: &Painter, rect: Rect) {
     let s = rect.width().min(rect.height());

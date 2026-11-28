@@ -5,10 +5,10 @@
 use std::collections::HashMap;
 
 use egui::{ColorImage, Context, TextureHandle, TextureOptions, Vec2, vec2};
-use summrise_core::dicom::FrameRef;
-use summrise_core::imaging::window::{gray_to_rgba, rgb_to_rgba};
-use summrise_core::imaging::{DVec3, ImagePlane, MprAxis, MprImage, PlaneBasis, SlabMode, VoiFunction, reslice_plane};
-use summrise_core::{ImageSlot, SeriesData, SeriesKey, ViewKind, ViewState};
+use slicewise_core::dicom::FrameRef;
+use slicewise_core::imaging::window::{gray_to_rgba, rgb_to_rgba};
+use slicewise_core::imaging::{DVec3, ImagePlane, MprAxis, MprImage, PlaneBasis, SlabMode, VoiFunction, reslice_plane};
+use slicewise_core::{ImageSlot, SeriesData, SeriesKey, ViewKind, ViewState};
 
 use crate::fidelity;
 

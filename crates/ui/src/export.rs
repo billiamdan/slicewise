@@ -20,11 +20,11 @@ use egui::{
 };
 use egui_material_icons::MaterialIcon;
 use egui_material_icons::icons::{ICON_CONTENT_COPY, ICON_IOS_SHARE, ICON_PHOTO_LIBRARY, ICON_PRINT, ICON_SAVE};
-use summrise_core::dicom::{Series, Study};
-use summrise_core::export::{self, ImageFormat, Picture, SeriesExported};
-use summrise_core::print::PrintSystem;
-use summrise_core::{Job, OverlayStatus, SeriesData, SeriesKey, Session, Settings, Tiles, ViewKind, ViewState, Waker};
-use summrise_i18n::{tr, tr_n};
+use slicewise_core::dicom::{Series, Study};
+use slicewise_core::export::{self, ImageFormat, Picture, SeriesExported};
+use slicewise_core::print::PrintSystem;
+use slicewise_core::{Job, OverlayStatus, SeriesData, SeriesKey, Session, Settings, Tiles, ViewKind, ViewState, Waker};
+use slicewise_i18n::{tr, tr_n};
 
 use crate::app::Toasts;
 use crate::print::{self, PrintDefaults, PrintWindow};
@@ -744,7 +744,7 @@ pub(crate) fn personal_details_warning(
         ui.add_space(4.0);
         ui.add(
             Label::new(tr!(
-                "Names or other personal details can be part of this picture, as in a scanned page or an ultrasound image. SumMRIse cannot remove them."
+                "Names or other personal details can be part of this picture, as in a scanned page or an ultrasound image. Slicewise cannot remove them."
             ))
             .wrap(),
         );
@@ -894,7 +894,7 @@ mod tests {
 
     use egui_kittest::Harness;
     use egui_kittest::kittest::Queryable;
-    use summrise_core::Job;
+    use slicewise_core::Job;
 
     use super::*;
 

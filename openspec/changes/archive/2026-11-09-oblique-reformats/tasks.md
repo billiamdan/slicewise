@@ -1,17 +1,17 @@
-## 1. Planes on an explicit basis (`summrise-imaging`)
+## 1. Planes on an explicit basis (`slicewise-imaging`)
 
 - [x] 1.1 `PlaneBasis` (standard, whole rotation, tilted without twist, line of intersection, tilt angle) and `AnatomicalPlane::nearest`; unit tests: the identity gives the standard basis exactly, tilted planes stay orthonormal and mutually orthogonal, a view does not spin about its own normal
 - [x] 1.2 `MprExtent::of_plane` and `reslice_plane`; `MprExtent::of` and `reslice` delegate to them; the existing tests are untouched and pass
 - [x] 1.3 Test: for all three axes the output with the identity rotation is bit-identical to a frozen copy of the previous implementation (thin slice and three slab modes; axial, sagittal, gantry-tilted and anisotropic volumes; two output sizes)
 - [x] 1.4 Tests with the marker phantom (sphere at L6 A6 S6): where it appears after 45° about the superior axis and after a double-oblique rotation; pixel↔patient round trip on oblique images; slab MIP along a rotated normal; a gantry-tilted (sheared) volume
 
-## 2. View state (`summrise-core`)
+## 2. View state (`slicewise-core`)
 
 - [x] 2.1 `ViewState` holds the plane rotation: `plane_basis`, `tilt_planes`, `reset_planes`, `plane_tilt`, `plane_line`; slice count, index, position and scrolling follow the tilted normal; reset and `is_pristine` include it
 - [x] 2.2 Tests: tilting keeps the crosshair fixed and on all three planes; the view tilted in keeps its basis; reset restores the identity; scrolling a tilted view moves the crosshair along the tilted normal by the slice step
 - [x] 2.3 `DisplayOrientation` (mirror and quarter turns) in `ViewTransform` with turn, flip and fit; tests over the eight orientations (composition, mapping round trip, screen axes, pan carried along); turning and flipping count in `is_pristine` and are undone by reset
 
-## 3. Viewport and toolbar (`summrise-ui`)
+## 3. Viewport and toolbar (`slicewise-ui`)
 
 - [x] 3.1 `Placement`: the picture drawn turned and mirrored; pointer mapping, zoom anchor and scale in all eight orientations (test: screen↔pixel round trip with non-square pixels)
 - [x] 3.2 Edge letters and scale bar follow the display orientation (test: the letters of an axial image in each orientation)

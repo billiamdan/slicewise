@@ -2,7 +2,7 @@
 //! match (`openspec/changes/series-comparison/design.md`, D6). The headers
 //! decide; nothing is registered or compared in the images.
 
-use summrise_dicom::{Patient, Series, Study};
+use slicewise_dicom::{Patient, Series, Study};
 
 use crate::session::SeriesKey;
 

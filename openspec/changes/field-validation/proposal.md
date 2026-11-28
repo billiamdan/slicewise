@@ -12,7 +12,7 @@ compromising anyone's privacy.
 - Build a consented, de-identified validation set of patient discs from several vendors
   (at least Siemens, GE, Philips, Canon and one PACS export), including Enhanced MR/CT
   multi-frame and JPEG 2000 studies, stored outside the repository.
-- Compare SumMRIse with the viewer shipped on each disc: series list and image counts,
+- Compare Slicewise with the viewer shipped on each disc: series list and image counts,
   orientation letters, ordering, CT values at reference points, reformat availability.
 - Screen-reader walkthroughs (VoiceOver, Narrator, Orca) of the core flows.
 - Usability sessions with non-expert participants.

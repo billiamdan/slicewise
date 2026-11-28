@@ -77,11 +77,11 @@ fn ui_symbols_render_with_bundled_fonts_only() {
 /// fonts alone, whatever the system has.
 #[test]
 fn translations_and_language_names_render_with_bundled_fonts_only() {
-    let mut characters: BTreeSet<char> = summrise_i18n::LANGUAGES.iter().flat_map(|l| l.name.chars()).collect();
+    let mut characters: BTreeSet<char> = slicewise_i18n::LANGUAGES.iter().flat_map(|l| l.name.chars()).collect();
     assert!(characters.contains(&'у') && characters.contains(&'ç') && characters.contains(&'ñ'));
-    for language in summrise_i18n::translated_languages() {
-        let po = summrise_i18n::compiled_po(language.code).expect("compiled catalogue");
-        let file = summrise_i18n::po::parse(po).expect("the catalogue reads");
+    for language in slicewise_i18n::translated_languages() {
+        let po = slicewise_i18n::compiled_po(language.code).expect("compiled catalogue");
+        let file = slicewise_i18n::po::parse(po).expect("the catalogue reads");
         for entry in &file.entries {
             characters.extend(entry.translations.iter().flat_map(|t| t.chars()).filter(|c| !c.is_control()));
         }
@@ -102,11 +102,11 @@ mod tour;
 /// filled, every language.
 #[test]
 fn main_screens_render_in_every_language() {
-    summrise_i18n::with_catalogue(None, || {
-        for language in summrise_i18n::LANGUAGES {
+    slicewise_i18n::with_catalogue(None, || {
+        for language in slicewise_i18n::LANGUAGES {
             let mut tour = tour::Tour::new(language.code, None);
             tour.main_screens();
-            assert_eq!(summrise_i18n::active_language(), language.code);
+            assert_eq!(slicewise_i18n::active_language(), language.code);
             assert!(tour.problems.is_empty(), "{}: {:?}", language.code, tour.problems);
         }
     });

@@ -10,8 +10,8 @@ use egui::{
     Modifiers, Order, Rect, RichText, Role, Sense, TextureHandle, TextureOptions, Ui, UiBuilder, WidgetInfo, pos2,
     vec2,
 };
-use summrise_core::imaging::test_pattern::{DisplayCheck, PixelRect};
-use summrise_i18n::tr;
+use slicewise_core::imaging::test_pattern::{DisplayCheck, PixelRect};
+use slicewise_i18n::tr;
 
 use crate::theme;
 
@@ -173,10 +173,10 @@ mod tests {
 
     /// The screen alone, in both themes: the picture is drawn at the pixel
     /// size of its area, the instructions say what it is, Close and Escape
-    /// close it. Set `SUMMRISE_SNAPSHOT_DIR` to keep renderings.
+    /// close it. Set `SLICEWISE_SNAPSHOT_DIR` to keep renderings.
     #[test]
     fn the_display_check_draws_its_picture_and_closes() {
-        let snapshots = std::env::var_os("SUMMRISE_SNAPSHOT_DIR").map(std::path::PathBuf::from);
+        let snapshots = std::env::var_os("SLICEWISE_SNAPSHOT_DIR").map(std::path::PathBuf::from);
         for theme in [egui::Theme::Dark, egui::Theme::Light] {
             let mut builder =
                 Harness::builder().with_size([1280.0, 800.0]).with_theme(theme).with_context_setup(theme::install);

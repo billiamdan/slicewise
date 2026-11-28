@@ -8,7 +8,7 @@
 //! the stored values of one image, not on resampled values. Choosing a
 //! window, dragging or editing W or L switches to the window.
 
-use summrise_imaging::{PresetSource, VoiLut, WindowPreset};
+use slicewise_imaging::{PresetSource, VoiLut, WindowPreset};
 
 use crate::series::SeriesData;
 use crate::view::ViewState;
@@ -121,16 +121,16 @@ impl ViewState {
     pub fn preset_label<'a>(&'a self, series: &SeriesData) -> Option<&'a str> {
         let name = self.preset.as_deref()?;
         let stored = series.stack_presets(self.stack).iter().any(|preset| preset.name == name);
-        Some(if stored { name } else { summrise_imaging::window::builtin_label(name) })
+        Some(if stored { name } else { slicewise_imaging::window::builtin_label(name) })
     }
 }
 
 #[cfg(test)]
 mod tests {
-    use summrise_dicom::{Media, Progress, StudyIndex, decode_instance, plan_series, read_instance, scan};
-    use summrise_imaging::{LookupTable, Window};
-    use summrise_testkit::PhantomOptions;
-    use summrise_testkit::fidelity::{self as fx, write_fidelity_study};
+    use slicewise_dicom::{Media, Progress, StudyIndex, decode_instance, plan_series, read_instance, scan};
+    use slicewise_imaging::{LookupTable, Window};
+    use slicewise_testkit::PhantomOptions;
+    use slicewise_testkit::fidelity::{self as fx, write_fidelity_study};
 
     use super::*;
     use crate::series::testing::{load, phantom};
@@ -233,7 +233,7 @@ mod tests {
         let (_dir, index) = study();
         let series = load(&index.studies[0].series[fx::PADDED_CT]);
         assert_eq!(series.value_range(), (-1000.0, 700.0));
-        assert_eq!(series.padding(0), Some(summrise_imaging::Padding::new(-3024.0, -3024.0)));
+        assert_eq!(series.padding(0), Some(slicewise_imaging::Padding::new(-3024.0, -3024.0)));
         let state = ViewState::new(&series);
         let auto = ViewState::presets(&series).into_iter().find(|p| p.source == PresetSource::Auto).expect("auto");
         assert!(auto.window.low() >= -1000.0, "{:?}", auto.window);
@@ -241,7 +241,7 @@ mod tests {
         assert_eq!(full.window, Window::from_range(-1000.0, 700.0));
         let volume = series.volume().expect("volume");
         assert_eq!(volume.padding(1), series.padding(1));
-        assert_eq!(state.slice_count(ViewKind::Mpr(summrise_imaging::MprAxis::Coronal), &series), 64);
+        assert_eq!(state.slice_count(ViewKind::Mpr(slicewise_imaging::MprAxis::Coronal), &series), 64);
     }
 
     /// Where image sets keep a window each, they keep a table choice each:
@@ -249,9 +249,9 @@ mod tests {
     #[test]
     fn image_sets_keep_a_table_choice_each() {
         let dir = tempfile::tempdir().expect("tempdir");
-        summrise_testkit::stacks::write_stacks_study(dir.path()).expect("fixture");
+        slicewise_testkit::stacks::write_stacks_study(dir.path()).expect("fixture");
         let index = scan(dir.path(), &Progress::new()).expect("scan");
-        let meta = &index.studies[0].series[summrise_testkit::stacks::DUAL_ECHO];
+        let meta = &index.studies[0].series[slicewise_testkit::stacks::DUAL_ECHO];
         let series = SeriesData::new(plan_series(meta));
         let data = (0..4096).map(|i| (i / 2) as u16).collect();
         let table = VoiLut { name: "Echo 2 table".to_owned(), table: LookupTable::new(0, 12, data).expect("table") };

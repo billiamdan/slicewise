@@ -16,7 +16,7 @@
 
 use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
-use summrise_i18n::tr;
+use slicewise_i18n::tr;
 
 /// One of the colour maps offered for PET and nuclear-medicine series.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]

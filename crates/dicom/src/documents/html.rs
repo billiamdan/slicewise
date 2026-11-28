@@ -284,7 +284,7 @@ fn markup<'a>(rest: &'a str, out: &mut Output) -> &'a str {
 
 #[cfg(test)]
 mod tests {
-    use summrise_testkit::reports::HTML_REPORT;
+    use slicewise_testkit::reports::HTML_REPORT;
 
     use super::*;
 

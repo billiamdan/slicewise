@@ -1,6 +1,6 @@
 ## Why
 
-There is no way to get a picture out of SumMRIse: users cannot save an image to send to
+There is no way to get a picture out of Slicewise: users cannot save an image to send to
 a relative or a doctor, paste it into a message, or keep a series as ordinary image
 files. Every professional viewer exports images. For a patient viewer the export must
 also be private by default.

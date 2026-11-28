@@ -182,7 +182,7 @@ mod tests {
 
     #[test]
     fn writes_four_series_of_known_size() {
-        let dir = std::env::temp_dir().join(format!("summrise-testkit-measure-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("slicewise-testkit-measure-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         let study = write_measure_study(&dir).expect("fixture");
         let counts: Vec<usize> = study.series.iter().map(|s| s.files.len()).collect();

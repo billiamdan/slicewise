@@ -11,8 +11,8 @@
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use summrise_imaging::Volume;
-use summrise_imaging::render3d::{Camera, Quality, RenderVolume, Rendering, Style, render};
+use slicewise_imaging::Volume;
+use slicewise_imaging::render3d::{Camera, Quality, RenderVolume, Rendering, Style, render};
 
 use crate::jobs::{Job, Waker};
 
@@ -321,9 +321,9 @@ impl Drop for VolumePictures {
 
 #[cfg(test)]
 mod tests {
-    use summrise_imaging::render3d::{Look, turned};
-    use summrise_imaging::{DQuat, DVec3, VolumeGeometry, Window};
-    use summrise_testkit::PhantomOptions;
+    use slicewise_imaging::render3d::{Look, turned};
+    use slicewise_imaging::{DQuat, DVec3, VolumeGeometry, Window};
+    use slicewise_testkit::PhantomOptions;
 
     use super::*;
     use crate::series::testing::{load, phantom};

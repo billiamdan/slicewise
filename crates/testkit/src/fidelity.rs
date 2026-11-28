@@ -585,7 +585,7 @@ mod tests {
 
     #[test]
     fn writes_twelve_series_of_one_case_each() {
-        let dir = std::env::temp_dir().join(format!("summrise-testkit-fidelity-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("slicewise-testkit-fidelity-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         let study = write_fidelity_study(&dir).expect("fixture");
         assert_eq!(study.series.len(), SERIES);

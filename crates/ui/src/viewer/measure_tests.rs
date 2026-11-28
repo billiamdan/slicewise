@@ -1,6 +1,6 @@
 //! The measuring tools in the viewer, driven offscreen through the keyboard,
 //! the pointer and the toolbar, on images of known size. Set
-//! `SUMMRISE_SNAPSHOT_DIR` to keep renderings for review (`measure-*.png`).
+//! `SLICEWISE_SNAPSHOT_DIR` to keep renderings for review (`measure-*.png`).
 
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -11,14 +11,14 @@ use egui::accesskit::{Role, Toggled};
 use egui::{Event, Key, Modifiers, PointerButton, Pos2, Rect, Theme, vec2};
 use egui_kittest::Harness;
 use egui_kittest::kittest::{NodeT, Queryable, by};
-use summrise_core::dicom::{DecodedInstance, DicomError, InstanceHeader, Media, Progress, scan};
-use summrise_core::imaging::{DVec3, MprAxis, SlabMode, Window};
-use summrise_core::{
+use slicewise_core::dicom::{DecodedInstance, DicomError, InstanceHeader, Media, Progress, scan};
+use slicewise_core::imaging::{DVec3, MprAxis, SlabMode, Window};
+use slicewise_core::{
     DicomFiles, DisplayOrientation, Fusion, ImageSource, Layout, MeasureKind, OverlayStatus, SeriesData, SeriesKey,
     Session, Settings, Tool, ViewKind, ViewState, Waker,
 };
-use summrise_testkit::measure::{self as known, write_measure_study};
-use summrise_testkit::{MARKER_POSITION, PhantomOptions, write_phantom_study};
+use slicewise_testkit::measure::{self as known, write_measure_study};
+use slicewise_testkit::{MARKER_POSITION, PhantomOptions, write_phantom_study};
 
 use super::Viewer;
 use crate::app::{Action, Toasts};
@@ -44,7 +44,7 @@ struct Fixture {
 }
 
 fn snapshot_dir() -> Option<PathBuf> {
-    std::env::var_os("SUMMRISE_SNAPSHOT_DIR").map(PathBuf::from)
+    std::env::var_os("SLICEWISE_SNAPSHOT_DIR").map(PathBuf::from)
 }
 
 /// Settings of a user who has seen the notice: most tests are not about it.
@@ -619,9 +619,9 @@ fn drawing_stops_playback() {
 #[test]
 fn a_measurement_on_an_image_set_stays_on_that_image() {
     fn stacks(dir: &Path) {
-        summrise_testkit::stacks::write_stacks_study(dir).expect("fixture");
+        slicewise_testkit::stacks::write_stacks_study(dir).expect("fixture");
     }
-    let mut f = Open::new(stacks, summrise_testkit::stacks::DYNAMIC, Layout::Single).start();
+    let mut f = Open::new(stacks, slicewise_testkit::stacks::DYNAMIC, Layout::Single).start();
     f.press(Key::D);
     let (a, b) = (f.at(10.0, 10.0), f.at(14.0, 10.0));
     f.drag(a, b);
@@ -715,14 +715,14 @@ fn statistics_of_a_slab_carry_its_name() {
 fn statistics_under_a_pet_overlay_are_of_the_series_shown() {
     fn pet(dir: &Path) {
         let ct = PhantomOptions { ct_size: 60, ct_slices: 50, ..PhantomOptions::small() };
-        summrise_testkit::pet::write_pet_study(
+        slicewise_testkit::pet::write_pet_study(
             dir,
-            &summrise_testkit::pet::PetStudyOptions { ct, ..Default::default() },
+            &slicewise_testkit::pet::PetStudyOptions { ct, ..Default::default() },
         )
         .expect("fixture");
     }
-    let mut f = Open::new(pet, summrise_testkit::pet::CT, Layout::Single).start();
-    let overlay = SeriesKey { study: 0, series: summrise_testkit::pet::PET };
+    let mut f = Open::new(pet, slicewise_testkit::pet::CT, Layout::Single).start();
+    let overlay = SeriesKey { study: 0, series: slicewise_testkit::pet::PET };
     f.view_mut().set_fusion(Some(Fusion::new(overlay)));
     f.run_until("the PET overlay", |f| matches!(f.viewer().session.overlay_status(), Some(OverlayStatus::Ready(_))));
     f.steps(4);

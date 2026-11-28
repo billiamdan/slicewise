@@ -10,14 +10,14 @@ use egui::{
     WidgetInfo, pos2, vec2,
 };
 use egui_material_icons::icons::{ICON_COMPRESS, ICON_GESTURE, ICON_PRIVACY_TIP};
-use summrise_core::dicom::{FrameRef, LossyCompression, Series};
-use summrise_core::guide;
-use summrise_core::imaging::VoxelBuffer;
-use summrise_core::imaging::graphics::{GRAPHICS_COLOR, composite};
-use summrise_core::imaging::padding::{is_outside, visible};
-use summrise_core::imaging::window::{gray_to_rgba, lut_to_rgba};
-use summrise_core::{SeriesData, ViewKind, ViewState};
-use summrise_i18n::tr;
+use slicewise_core::dicom::{FrameRef, LossyCompression, Series};
+use slicewise_core::guide;
+use slicewise_core::imaging::VoxelBuffer;
+use slicewise_core::imaging::graphics::{GRAPHICS_COLOR, composite};
+use slicewise_core::imaging::padding::{is_outside, visible};
+use slicewise_core::imaging::window::{gray_to_rgba, lut_to_rgba};
+use slicewise_core::{SeriesData, ViewKind, ViewState};
+use slicewise_i18n::tr;
 
 use crate::orient;
 use crate::render::Displayed;

@@ -8,10 +8,10 @@ use std::process::Command;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use summrise_core::dicom::{InstanceMetadata, MediaKind, Progress, read_metadata, scan};
-use summrise_core::{SeriesData, SeriesKey, Session};
-use summrise_testkit::archive::{IsoNames, iso_image, zip_folder};
-use summrise_testkit::{PhantomOptions, write_phantom_study};
+use slicewise_core::dicom::{InstanceMetadata, MediaKind, Progress, read_metadata, scan};
+use slicewise_core::{SeriesData, SeriesKey, Session};
+use slicewise_testkit::archive::{IsoNames, iso_image, zip_folder};
+use slicewise_testkit::{PhantomOptions, write_phantom_study};
 
 /// Writes the synthetic CD to `dir/CD` and archives of it to `archives`
 /// (which may be `dir` itself). Returns the folder and the archives.
@@ -158,7 +158,7 @@ fn listing(root: &Path) -> Vec<String> {
 }
 
 /// Set for the child process of the test below: the folder with the archives.
-const CHILD: &str = "SUMMRISE_ARCHIVE_PRIVACY_CHILD";
+const CHILD: &str = "SLICEWISE_ARCHIVE_PRIVACY_CHILD";
 
 /// Privacy: opening and looking at a whole study from a ZIP archive and from
 /// a disc image creates no file — nothing is unpacked, cached or left behind.

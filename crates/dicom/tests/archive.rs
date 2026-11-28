@@ -1,20 +1,20 @@
 //! Opening ZIP archives and ISO 9660 disc images of the synthetic CD written
-//! by `summrise-testkit`: the same index and the same pixels as from the
+//! by `slicewise-testkit`: the same index and the same pixels as from the
 //! unpacked folder, and a clear answer for what cannot be read. No real
 //! patient data involved.
 
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-use summrise_dicom::{
+use slicewise_dicom::{
     ArchiveProblem, DicomError, DiscoverySource, MediaKind, Progress, StudyIndex, decode_instance, load_series,
     read_instance, read_metadata, scan, thumbnail,
 };
-use summrise_imaging::DVec3;
-use summrise_testkit::archive::{
+use slicewise_imaging::DVec3;
+use slicewise_testkit::archive::{
     IsoNames, IsoOptions, ZipEntry, ZipMethod, iso_image, iso_image_with, udf_only_image, zip_archive, zip_folder,
 };
-use summrise_testkit::{CT_MARKER_HU, MARKER_POSITION, PhantomOptions, WrittenStudy, write_phantom_study};
+use slicewise_testkit::{CT_MARKER_HU, MARKER_POSITION, PhantomOptions, WrittenStudy, write_phantom_study};
 
 /// Top-level folder of the synthetic ZIP archives.
 const TOP: &str = "PHANTOM CD";
@@ -594,12 +594,12 @@ fn reading_from_many_threads_at_once_gives_the_same_as_reading_alone() {
 
 #[allow(clippy::print_stderr)]
 fn skipped(tool: &str) {
-    // CI names the tools its runners have (SUMMRISE_REQUIRE_TOOLS=mkisofs,zip): there a
+    // CI names the tools its runners have (SLICEWISE_REQUIRE_TOOLS=mkisofs,zip): there a
     // missing tool fails the test instead of skipping it.
-    let required = std::env::var("SUMMRISE_REQUIRE_TOOLS").unwrap_or_default();
+    let required = std::env::var("SLICEWISE_REQUIRE_TOOLS").unwrap_or_default();
     assert!(
         !required.split(',').any(|name| name.trim() == tool),
-        "`{tool}` should be available here (SUMMRISE_REQUIRE_TOOLS={required})"
+        "`{tool}` should be available here (SLICEWISE_REQUIRE_TOOLS={required})"
     );
     eprintln!("skipped: `{tool}` is not available on this machine");
 }
@@ -639,7 +639,7 @@ fn archive_made_by_ditto_opens_like_the_folder() {
     // its resource fork as a hidden `._DICOMDIR` beside it or, as the Finder's
     // "Compress" does, in a `__MACOSX` folder.
     let dicomdir = f.folder.join("DICOMDIR");
-    let attribute = ["-w", "com.summrise.test", "1"].map(std::ffi::OsStr::new);
+    let attribute = ["-w", "com.slicewise.test", "1"].map(std::ffi::OsStr::new);
     let with_attribute = run("xattr", &[&attribute[..], &[dicomdir.as_os_str()]].concat(), f.dir.path());
     for (name, options, clutter) in [
         ("ditto.zip", &["-c", "-k", "--keepParent"][..], b"CD/._DICOMDIR".as_slice()),

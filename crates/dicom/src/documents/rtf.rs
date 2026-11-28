@@ -8,7 +8,7 @@ use encoding_rs::{
     BIG5, EUC_KR, Encoding, GBK, IBM866, KOI8_R, KOI8_U, MACINTOSH, SHIFT_JIS, UTF_8, WINDOWS_874, WINDOWS_1250,
     WINDOWS_1251, WINDOWS_1252, WINDOWS_1253, WINDOWS_1254, WINDOWS_1255, WINDOWS_1256, WINDOWS_1257, WINDOWS_1258,
 };
-use summrise_i18n::tr;
+use slicewise_i18n::tr;
 
 use super::text::PlainText;
 
@@ -335,7 +335,7 @@ pub(super) fn to_text(bytes: &[u8]) -> Result<PlainText, String> {
 
 #[cfg(test)]
 mod tests {
-    use summrise_testkit::reports::{RTF_CYRILLIC_TEXT, rtf_cyrillic};
+    use slicewise_testkit::reports::{RTF_CYRILLIC_TEXT, rtf_cyrillic};
 
     use super::*;
 

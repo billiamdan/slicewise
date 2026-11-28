@@ -14,7 +14,7 @@
 
 ## 3. Verification
 
-- [x] 3.1 Unit tests in `summrise-imaging` and `summrise-core`
+- [x] 3.1 Unit tests in `slicewise-imaging` and `slicewise-core`
 
 ## Follow-ups (moved out of this change)
 

@@ -1,7 +1,7 @@
 //! The toolbar in narrow windows: from the default window size down to the
 //! smallest one the app allows, every control of the toolbar is on screen and
 //! none covers another; the controls on the left wrap onto another row
-//! instead. Set `SUMMRISE_SNAPSHOT_DIR` to keep renderings (`toolbar-*.png`).
+//! instead. Set `SLICEWISE_SNAPSHOT_DIR` to keep renderings (`toolbar-*.png`).
 //!
 //! The data is the PET study of the testkit with its CT shown: the CT offers
 //! the PET menu, so the toolbar is at its fullest.
@@ -15,11 +15,11 @@ use egui::{Rect, Theme};
 use egui_kittest::Harness;
 use egui_kittest::kittest::{NodeT, Queryable, by};
 use egui_material_icons::icons::ICON_CLOSE;
-use summrise_core::dicom::{Progress, scan};
-use summrise_core::imaging::SlabMode;
-use summrise_core::{Layout, SeriesKey, Session, Settings, Waker};
-use summrise_testkit::PhantomOptions;
-use summrise_testkit::pet::{self as phantom, PetStudyOptions, write_pet_study};
+use slicewise_core::dicom::{Progress, scan};
+use slicewise_core::imaging::SlabMode;
+use slicewise_core::{Layout, SeriesKey, Session, Settings, Waker};
+use slicewise_testkit::PhantomOptions;
+use slicewise_testkit::pet::{self as phantom, PetStudyOptions, write_pet_study};
 
 use super::Viewer;
 use crate::app::{Action, Toasts};
@@ -37,7 +37,7 @@ struct App {
 }
 
 fn snapshot_dir() -> Option<PathBuf> {
-    std::env::var_os("SUMMRISE_SNAPSHOT_DIR").map(PathBuf::from)
+    std::env::var_os("SLICEWISE_SNAPSHOT_DIR").map(PathBuf::from)
 }
 
 /// The viewer on the study in `dir` with its CT loaded, in `layout`, in a
@@ -206,8 +206,8 @@ fn assert_no_overlap(widgets: &[(String, Role, Rect)], width: f32, what: &str) {
 #[test]
 fn the_playback_bar_stays_inside_its_view_in_narrow_windows() {
     let dir = tempfile::tempdir().expect("tempdir");
-    summrise_testkit::stacks::write_stacks_study(dir.path()).expect("fixture");
-    let dynamic = SeriesKey { study: 0, series: summrise_testkit::stacks::DYNAMIC };
+    slicewise_testkit::stacks::write_stacks_study(dir.path()).expect("fixture");
+    let dynamic = SeriesKey { study: 0, series: slicewise_testkit::stacks::DYNAMIC };
     for width in [1440.0, 1280.0, 960.0] {
         let mut harness = open_series(dir.path(), dynamic, Layout::Single, [width, 800.0]);
         harness.run_steps(4);

@@ -4,7 +4,7 @@
 //! dragging series onto viewports
 //! (`openspec/changes/series-comparison/design.md`).
 //!
-//! The model is `summrise_core::workspace`; `viewer/workspace.rs` carries out
+//! The model is `slicewise_core::workspace`; `viewer/workspace.rs` carries out
 //! what is chosen here.
 
 use egui::containers::menu::{MenuButton, MenuConfig};
@@ -14,12 +14,12 @@ use egui::{
     WidgetInfo, pos2, vec2,
 };
 use egui_material_icons::icons::{ICON_LINK, ICON_LINK_OFF, ICON_SPLITSCREEN};
-use summrise_core::dicom::{Series, Study, format};
-use summrise_core::imaging::ImagePlane;
-use summrise_core::imaging::crossref::intersection_segment;
-use summrise_core::workspace::Views;
-use summrise_core::{Grid, LinkStatus, NotLinked, SeriesKey, Session, Tiles, Workspace};
-use summrise_i18n::{tr, tr_ctx};
+use slicewise_core::dicom::{Series, Study, format};
+use slicewise_core::imaging::ImagePlane;
+use slicewise_core::imaging::crossref::intersection_segment;
+use slicewise_core::workspace::Views;
+use slicewise_core::{Grid, LinkStatus, NotLinked, SeriesKey, Session, Tiles, Workspace};
+use slicewise_i18n::{tr, tr_ctx};
 
 use crate::orient;
 use crate::placement::Placement;
@@ -459,7 +459,7 @@ fn entries(ui: &mut Ui, input: &MenuInput<'_>) -> Option<Command> {
         ui.separator();
         // Translators: viewports that move together.
         heading(ui, tr!("Link"));
-        let linked = workspace.active_viewport().is_some_and(|viewport| viewport.link != summrise_core::Link::Off);
+        let linked = workspace.active_viewport().is_some_and(|viewport| viewport.link != slicewise_core::Link::Off);
         let toggle = Button::selectable(linked, tr!("Link this viewport")).shortcut_text("K");
         if ui
             .add(toggle)
@@ -496,7 +496,7 @@ fn entries(ui: &mut Ui, input: &MenuInput<'_>) -> Option<Command> {
     }
 
     // Offered only when the media hold two studies of one patient.
-    let pairs = summrise_core::workspace::comparable_studies(session.studies());
+    let pairs = slicewise_core::workspace::comparable_studies(session.studies());
     let current = session.active_series.map_or(session.active_study, |key| key.study);
     let own: Vec<(usize, usize)> = pairs.iter().copied().filter(|(a, b)| *a == current || *b == current).collect();
     let pairs = if own.is_empty() { pairs } else { own };

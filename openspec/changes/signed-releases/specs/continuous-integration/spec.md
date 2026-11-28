@@ -28,12 +28,12 @@ artefacts, built with the release features, each package carrying `LICENSE.txt` 
 `THIRD-PARTY-NOTICES.txt`; the macOS build SHALL be Developer ID–signed and notarized and
 the Windows files Authenticode-signed when the signing secrets are configured, and the
 packages SHALL still be built without them. The workflow SHALL start each packaged
-program with `--version`, check the version information of `SumMRIse.exe`, validate the
+program with `--version`, check the version information of `Slicewise.exe`, validate the
 MSI with Windows Installer's consistency checks, and install and remove it.
 
 #### Scenario: Manual run
 - **WHEN** the CI workflow is run manually on a branch
-- **THEN** the run has the artefacts `SumMRIse-macos-universal`, `SumMRIse-windows-x64` and `SumMRIse-linux-x64`
+- **THEN** the run has the artefacts `Slicewise-macos-universal`, `Slicewise-windows-x64` and `Slicewise-linux-x64`
 
 #### Scenario: No signing secrets
 - **WHEN** the repository has no signing secrets

@@ -1,6 +1,6 @@
 //! Tilted reformat planes and turned or flipped views in the viewer, driven
 //! offscreen through the keyboard, the pointer and the toolbar. Set
-//! `SUMMRISE_SNAPSHOT_DIR` to keep renderings for review.
+//! `SLICEWISE_SNAPSHOT_DIR` to keep renderings for review.
 //!
 //! The synthetic CT has a marker of 300 HU at L 40 mm, A 35 mm, S 50 mm: where
 //! it shows, and what the pointer reads there, tells whether a view is true.
@@ -14,12 +14,12 @@ use egui::accesskit::{Role, Toggled};
 use egui::{Event, Key, Modifiers, PointerButton, Pos2, Rect, Theme, Vec2, vec2};
 use egui_kittest::Harness;
 use egui_kittest::kittest::{NodeT, Queryable};
-use summrise_core::dicom::{DecodedInstance, DicomError, InstanceHeader, Media, Progress, scan};
-use summrise_core::imaging::{DVec3, MprAxis};
-use summrise_core::{
+use slicewise_core::dicom::{DecodedInstance, DicomError, InstanceHeader, Media, Progress, scan};
+use slicewise_core::imaging::{DVec3, MprAxis};
+use slicewise_core::{
     DicomFiles, ImageSource, Layout, SeriesData, SeriesKey, Session, Settings, ViewKind, ViewState, Waker,
 };
-use summrise_testkit::{CT_MARKER_HU, MARKER_POSITION, PhantomOptions, write_phantom_study};
+use slicewise_testkit::{CT_MARKER_HU, MARKER_POSITION, PhantomOptions, write_phantom_study};
 
 use super::Viewer;
 use crate::app::{Action, Toasts};
@@ -52,7 +52,7 @@ struct Fixture {
 }
 
 fn snapshot_dir() -> Option<PathBuf> {
-    std::env::var_os("SUMMRISE_SNAPSHOT_DIR").map(PathBuf::from)
+    std::env::var_os("SLICEWISE_SNAPSHOT_DIR").map(PathBuf::from)
 }
 
 fn marker() -> DVec3 {

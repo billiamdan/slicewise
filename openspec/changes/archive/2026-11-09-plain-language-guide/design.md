@@ -1,11 +1,11 @@
 ## Context
 
-The index (`summrise_dicom::Series`) knows the modality, the description, the Body Part
+The index (`slicewise_dicom::Series`) knows the modality, the description, the Body Part
 Examined and, per image, the plane and the Image Type. Acquisition parameters (repetition
 time, kernel, …) are only read by `read_metadata`, per displayed file, for the inspector,
 whose summary rows are `(label, value)` pairs. The viewer knows the geometry of what each
 viewport shows (`render::Displayed`: screen axes and pixel-to-patient mapping). Nothing
-explains any of it to a lay user. `summrise-i18n` (`tr!`) exists for user-visible text.
+explains any of it to a lay user. `slicewise-i18n` (`tr!`) exists for user-visible text.
 
 ## Goals / Non-Goals
 

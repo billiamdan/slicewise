@@ -40,7 +40,7 @@ ordinary applications.
 ### D3 — Private by default
 The export dialog has "Include patient details" unticked and never remembers it.
 Suggested file names contain only modality, series number and image number, for example
-`SumMRIse-CT-S1-031.png`.
+`Slicewise-CT-S1-031.png`.
 
 ### D4 — Burned-in text
 A warning precedes the export when Burned In Annotation (0028,0301) is YES or the image
@@ -94,7 +94,7 @@ patient details", with a preview of the first page and the number of pages. "Pri
 the PDF to `/usr/bin/lp` on standard input (macOS and Linux with CUPS), with the printers
 listed by `/usr/bin/lpstat` and the default preselected. Absolute paths are used so that
 nothing on a disc or in the working directory can be run by accident. No temporary file is
-written, and the job title is the neutral `SumMRIse`, because print queues are logged. Where
+written, and the job title is the neutral `Slicewise`, because print queues are logged. Where
 `lp` is missing (Windows, Linux without CUPS), the button reads "Save PDF and open…": it
 asks where to save the PDF and opens it in the default application for PDFs, from which the
 user prints. "Save as PDF…" is always offered.
@@ -138,7 +138,7 @@ Alternatives considered:
   longer be "as displayed".
 
 ### D13 — "Image only" lives where pictures are made
-Tasks 1.1 to 1.3 say `summrise-core`, but the picture of a view is composed in `crates/ui`
+Tasks 1.1 to 1.3 say `slicewise-core`, but the picture of a view is composed in `crates/ui`
 (`render.rs` with `fidelity.rs` and `pet.rs`). So `crates/ui/src/export/picture.rs` renders
 through `render_frame` and `render_mpr`, with scanner graphics switched off in a copy of the
 view state, and `crates/core/src/export.rs` holds the pure helpers (square pixels, turning,
@@ -174,7 +174,7 @@ on the page and on what fits.
 ### D16 — The PDF is hand-written
 One object layout and a cross-reference table, about a hundred lines, one image per page
 with deflate and the PNG "Up" predictor, grey samples when a page is all grey. Its metadata
-is the title and producer `SumMRIse`, without a date.
+is the title and producer `Slicewise`, without a date.
 
 Alternative considered: the `pdf-writer` crate — rejected as not needed: no new dependency.
 

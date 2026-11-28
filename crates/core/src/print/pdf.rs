@@ -116,7 +116,7 @@ impl PdfWriter {
         );
         self.end_object();
         self.begin_object(INFO);
-        self.out.extend_from_slice(b"<< /Title (SumMRIse) /Producer (SumMRIse) >>\n");
+        self.out.extend_from_slice(b"<< /Title (Slicewise) /Producer (Slicewise) >>\n");
         self.end_object();
 
         let table = self.out.len();
@@ -297,7 +297,7 @@ pub(crate) mod tests {
         writer.add_page(&grey_page(8, 8), 72).expect("page");
         let pdf = writer.finish();
         let plain = String::from_utf8_lossy(&pdf);
-        assert!(plain.contains("/Title (SumMRIse) /Producer (SumMRIse)"));
+        assert!(plain.contains("/Title (Slicewise) /Producer (Slicewise)"));
         for word in ["/Author", "/Subject", "/Keywords", "/Creator", "/CreationDate", "/Font"] {
             assert!(!plain.contains(word), "{word}");
         }

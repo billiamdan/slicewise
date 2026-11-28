@@ -8,8 +8,8 @@
 //! Zoom and pan are those of the view's `ViewTransform`, as in every other
 //! view; its display orientation is not used (the camera covers rotation).
 
-use summrise_imaging::render3d::{Camera, Look, StandardView, Style, turned};
-use summrise_imaging::{DQuat, VolumeGeometry};
+use slicewise_imaging::render3d::{Camera, Look, StandardView, Style, turned};
+use slicewise_imaging::{DQuat, VolumeGeometry};
 
 use crate::series::SeriesData;
 use crate::view::{ViewKind, ViewState, ViewTransform};
@@ -97,8 +97,8 @@ impl ViewState {
 
 #[cfg(test)]
 mod tests {
-    use summrise_imaging::{DVec3, MprAxis, Window};
-    use summrise_testkit::{MARKER_POSITION, PhantomOptions};
+    use slicewise_imaging::{DVec3, MprAxis, Window};
+    use slicewise_testkit::{MARKER_POSITION, PhantomOptions};
 
     use super::*;
     use crate::series::testing::{load, phantom};
@@ -124,7 +124,7 @@ mod tests {
         let geometry = ct.volume().expect("volume").geometry;
         let camera = state.volume_camera(&geometry, [800.0, 600.0]);
         assert_eq!(letters(&camera), ["R", "L", "S", "I"]);
-        assert_eq!(camera.basis(), summrise_imaging::PlaneBasis::standard(MprAxis::Coronal));
+        assert_eq!(camera.basis(), slicewise_imaging::PlaneBasis::standard(MprAxis::Coronal));
     }
 
     #[test]

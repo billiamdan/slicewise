@@ -1,6 +1,6 @@
 ## Why
 
-When SumMRIse stops because of a fault in the program, its window disappears without a
+When Slicewise stops because of a fault in the program, its window disappears without a
 word, and nothing is left that would let anyone find the fault. The standard panic
 message is no answer: it is printed to standard error, which desktop sessions on Linux
 keep in the system journal, and it can quote anything the program held at that moment —
@@ -10,8 +10,8 @@ file.
 ## What Changes
 
 - A crash report: when a panic ends the program or one of its threads, a short text file
-  is written to the user's log folder (`~/Library/Logs/SumMRIse`,
-  `%LOCALAPPDATA%\SumMRIse\Crash reports`, `$XDG_STATE_HOME/summrise/crash-reports`).
+  is written to the user's log folder (`~/Library/Logs/Slicewise`,
+  `%LOCALAPPDATA%\Slicewise\Crash reports`, `$XDG_STATE_HOME/slicewise/crash-reports`).
   The five newest are kept.
 - **Privacy:** the report holds only what is fixed in the program and facts about the
   computer: version, system and processor, time (UTC), the program's own thread name,
@@ -41,7 +41,7 @@ file.
 
 ## Impact
 
-New `summrise_core::crash` and `summrise_dicom::panics`; the catch sites for damaged data
+New `slicewise_core::crash` and `slicewise_dicom::panics`; the catch sites for damaged data
 use `panics::catch`; threads of the program are watched so that a panic passed on by
 rayon is reported; the binary installs the hook and shows the message box (rfd); new
 interface texts in five languages. No network access, no new crates.

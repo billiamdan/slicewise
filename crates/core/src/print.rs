@@ -10,8 +10,8 @@
 
 use std::ops::Range;
 
-use summrise_i18n::{tr, tr_ctx};
-use summrise_imaging::EdgeLabels;
+use slicewise_i18n::{tr, tr_ctx};
+use slicewise_imaging::EdgeLabels;
 
 use crate::export::Picture;
 
@@ -488,8 +488,8 @@ impl Canvas {
 
 #[cfg(test)]
 pub(crate) mod tests {
-    use summrise_imaging::DVec3;
-    use summrise_testkit::{PATIENT_ID, PATIENT_NAME};
+    use slicewise_imaging::DVec3;
+    use slicewise_testkit::{PATIENT_ID, PATIENT_NAME};
 
     use super::*;
 

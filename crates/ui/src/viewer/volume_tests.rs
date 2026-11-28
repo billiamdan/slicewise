@@ -1,5 +1,5 @@
 //! The 3D layout in the viewer, driven offscreen through the pointer, the
-//! keyboard and the toolbar. Set `SUMMRISE_SNAPSHOT_DIR` to keep renderings
+//! keyboard and the toolbar. Set `SLICEWISE_SNAPSHOT_DIR` to keep renderings
 //! (`3d-*.png`) for review.
 //!
 //! The synthetic CT has a marker of 300 HU at L 40 mm, A 35 mm, S 50 mm, a
@@ -14,11 +14,11 @@ use egui::accesskit::Role;
 use egui::{Event, Key, Modifiers, Pos2, Rect, Theme, vec2};
 use egui_kittest::Harness;
 use egui_kittest::kittest::{NodeT, Queryable};
-use summrise_core::dicom::{DecodedInstance, DicomError, InstanceHeader, Media, Progress, scan};
-use summrise_core::imaging::render3d::{Look, Quality, StandardView};
-use summrise_core::imaging::{DQuat, DVec3};
-use summrise_core::{DicomFiles, ImageSource, Layout, SeriesKey, Session, Settings, ViewKind, ViewState, Waker};
-use summrise_testkit::{MARKER_POSITION, PhantomOptions, write_phantom_study};
+use slicewise_core::dicom::{DecodedInstance, DicomError, InstanceHeader, Media, Progress, scan};
+use slicewise_core::imaging::render3d::{Look, Quality, StandardView};
+use slicewise_core::imaging::{DQuat, DVec3};
+use slicewise_core::{DicomFiles, ImageSource, Layout, SeriesKey, Session, Settings, ViewKind, ViewState, Waker};
+use slicewise_testkit::{MARKER_POSITION, PhantomOptions, write_phantom_study};
 
 use super::Viewer;
 use crate::app::{Action, Toasts};
@@ -44,7 +44,7 @@ struct Fixture {
 }
 
 fn snapshot_dir() -> Option<PathBuf> {
-    std::env::var_os("SUMMRISE_SNAPSHOT_DIR").map(PathBuf::from)
+    std::env::var_os("SLICEWISE_SNAPSHOT_DIR").map(PathBuf::from)
 }
 
 fn marker() -> DVec3 {
@@ -134,7 +134,7 @@ impl Fixture {
     }
 
     /// The camera and quality of the 3D picture on screen.
-    fn shown(&self) -> (summrise_core::imaging::Camera, Quality, Look) {
+    fn shown(&self) -> (slicewise_core::imaging::Camera, Quality, Look) {
         let shown = self.viewer().volume_view.shown().expect("a 3D picture is shown");
         (shown.request.camera, shown.quality, shown.request.style.look)
     }

@@ -8,7 +8,7 @@ use std::borrow::Cow;
 
 use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
-use summrise_i18n::{tr, tr_ctx};
+use slicewise_i18n::{tr, tr_ctx};
 
 use crate::lut::LookupTable;
 
@@ -373,7 +373,7 @@ mod tests {
     /// name from the disc, even when it reads like a built-in one.
     #[test]
     fn built_in_preset_names_are_translated_when_shown_and_stored_names_never() {
-        let mut test = summrise_i18n::Catalogue::new("xx", summrise_i18n::english_plural_form);
+        let mut test = slicewise_i18n::Catalogue::new("xx", slicewise_i18n::english_plural_form);
         for preset in CT_PRESETS {
             let Cow::Borrowed(name) = preset.name else { panic!("built-in names are static") };
             let key: &'static str = Box::leak(format!("CT window\u{4}{name}").into_boxed_str());
@@ -381,7 +381,7 @@ mod tests {
         }
         test.insert("contrast preset\u{4}Auto", "«Auto»");
         test.insert("Full range", "«Full range»");
-        summrise_i18n::with_catalogue(Some(test.leak()), || {
+        slicewise_i18n::with_catalogue(Some(test.leak()), || {
             for preset in CT_PRESETS {
                 assert_eq!(preset.label(), format!("«{}»", preset.name), "{} has no translation", preset.name);
             }

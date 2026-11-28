@@ -8,9 +8,9 @@
 //! tiles, so that they cover no picture.
 
 use egui::{Align2, Painter, Rect, pos2, vec2};
-use summrise_core::dicom::format;
-use summrise_core::{SeriesData, Tiles, ViewKind, ViewState};
-use summrise_i18n::tr;
+use slicewise_core::dicom::format;
+use slicewise_core::{SeriesData, Tiles, ViewKind, ViewState};
+use slicewise_i18n::tr;
 
 use crate::placement::Placement;
 use crate::render::Rendered;

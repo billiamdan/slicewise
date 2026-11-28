@@ -8,7 +8,7 @@
 use glam::DVec3;
 use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
-use summrise_i18n::{tr, tr_ctx};
+use slicewise_i18n::{tr, tr_ctx};
 
 use crate::geometry::{AnatomicalPlane, EdgeLabels};
 use crate::plane::PlaneBasis;

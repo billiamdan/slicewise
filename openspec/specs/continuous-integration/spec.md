@@ -32,5 +32,5 @@ build SHALL be Developer ID–signed when signing secrets are configured.
 
 #### Scenario: Tagged release
 - **WHEN** tag `v0.2.0` is pushed
-- **THEN** the run publishes `SumMRIse-macos-universal`, `SumMRIse-windows-x64` and `SumMRIse-linux-x64` artefacts
+- **THEN** the run publishes `Slicewise-macos-universal`, `Slicewise-windows-x64` and `Slicewise-linux-x64` artefacts
 

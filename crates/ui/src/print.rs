@@ -1,7 +1,7 @@
 //! The print window (`openspec/changes/export-and-share`, design D9 to D11): what
 //! to print, printer, copies, paper, orientation, images per page and "Include
 //! patient details", with a preview of the first page. Pages are composed in
-//! the background (`summrise_core::print`) with the fonts of the interface, then
+//! the background (`slicewise_core::print`) with the fonts of the interface, then
 //! go to the print system on standard input, or to a PDF file the user places.
 
 use std::path::PathBuf;
@@ -13,14 +13,14 @@ use egui::{
     Align, Color32, ColorImage, ComboBox, Context, DragValue, FontId, Grid, Layout, RadioButton, Response, RichText,
     TextureHandle, TextureOptions, Ui, vec2,
 };
-use summrise_core::dicom::Progress;
-use summrise_core::export::{self, Picture};
-use summrise_core::print::{
+use slicewise_core::dicom::Progress;
+use slicewise_core::export::{self, Picture};
+use slicewise_core::print::{
     IMAGES_PER_PAGE, PREVIEW_DPI, PRINT_DPI, Page, PageHeader, PageOrientation, PagePicture, PageSetup, Paper,
     PdfWriter, PrintJob, PrintSystem, Printers, TextBitmap, TextRaster, compose_page,
 };
-use summrise_core::{Job, Settings, ViewKind, Waker};
-use summrise_i18n::{tr, tr_ctx, tr_n};
+use slicewise_core::{Job, Settings, ViewKind, Waker};
+use slicewise_i18n::{tr, tr_ctx, tr_n};
 
 use crate::app::Toasts;
 use crate::export::{
@@ -446,7 +446,7 @@ impl PrintWindow {
             } else {
                 small_note(
                     ui,
-                    tr!("This computer has no print system SumMRIse can use. Printing continues in the application that opens the PDF."),
+                    tr!("This computer has no print system Slicewise can use. Printing continues in the application that opens the PDF."),
                 );
             }
         });

@@ -1,5 +1,5 @@
 //! Several series at once and tile grids in the viewer, driven offscreen.
-//! Set `SUMMRISE_SNAPSHOT_DIR` to keep renderings (`compare-*.png`).
+//! Set `SLICEWISE_SNAPSHOT_DIR` to keep renderings (`compare-*.png`).
 //!
 //! The data: the comparison studies of the testkit (two MR studies of one
 //! patient with slices at known positions), the synthetic CD with a 60-image CT,
@@ -13,15 +13,15 @@ use egui::accesskit::Role;
 use egui::{Event, Key, Modifiers, MouseWheelUnit, PointerButton, Pos2, Rect, Theme, vec2};
 use egui_kittest::Harness;
 use egui_kittest::kittest::{NodeT, Queryable, by};
-use summrise_core::dicom::{Progress, scan};
-use summrise_core::imaging::MprAxis;
-use summrise_core::pet::Fusion;
-use summrise_core::{
+use slicewise_core::dicom::{Progress, scan};
+use slicewise_core::imaging::MprAxis;
+use slicewise_core::pet::Fusion;
+use slicewise_core::{
     Grid, Layout, Link, SeriesData, SeriesKey, Session, Settings, Tiles, Tool, ViewKind, ViewState, Waker,
 };
-use summrise_testkit::comparison::{self as phantom, ComparisonOptions, write_comparison_studies};
-use summrise_testkit::pet::{self as pet_phantom, PetStudyOptions, write_pet_study};
-use summrise_testkit::{MARKER_POSITION, PhantomOptions, write_phantom_study};
+use slicewise_testkit::comparison::{self as phantom, ComparisonOptions, write_comparison_studies};
+use slicewise_testkit::pet::{self as pet_phantom, PetStudyOptions, write_pet_study};
+use slicewise_testkit::{MARKER_POSITION, PhantomOptions, write_phantom_study};
 
 use super::Viewer;
 use crate::app::{Action, Toasts};
@@ -60,7 +60,7 @@ struct Fixture {
 }
 
 fn snapshot_dir() -> Option<PathBuf> {
-    std::env::var_os("SUMMRISE_SNAPSHOT_DIR").map(PathBuf::from)
+    std::env::var_os("SLICEWISE_SNAPSHOT_DIR").map(PathBuf::from)
 }
 
 /// The viewer on what `write` puts in a folder, in a window of `size` points.
@@ -799,7 +799,7 @@ fn compare_studies_is_not_offered_for_one_study_or_for_two_patients() {
     f.open_compare_menu();
     assert!(f.shows("Compare studies"));
     let session = &f.viewer().session;
-    assert_eq!(summrise_core::workspace::comparable_studies(session.studies()), [(phantom::EARLIER, phantom::LATER)]);
+    assert_eq!(slicewise_core::workspace::comparable_studies(session.studies()), [(phantom::EARLIER, phantom::LATER)]);
 }
 
 /// Binding decision 5 — a PET over a CT stays as it is in a layout of one
@@ -816,7 +816,7 @@ fn a_pet_overlay_is_drawn_in_the_active_viewport_only_and_the_others_say_so() {
     f.wait_for_series(ct);
     f.viewer_mut().views.get_mut(&ct).expect("view").set_fusion(Some(Fusion::new(pet)));
     f.run_until("the overlay", |f| {
-        matches!(f.viewer().session.overlay_status(), Some(summrise_core::OverlayStatus::Ready(_)))
+        matches!(f.viewer().session.overlay_status(), Some(slicewise_core::OverlayStatus::Ready(_)))
     });
     f.steps(3);
     assert_eq!(f.viewer().session.overlay(), Some(pet));
@@ -845,7 +845,7 @@ fn a_pet_overlay_is_drawn_in_the_active_viewport_only_and_the_others_say_so() {
     // Back: it is drawn again.
     f.activate(0);
     f.run_until("the overlay again", |f| {
-        matches!(f.viewer().session.overlay_status(), Some(summrise_core::OverlayStatus::Ready(_)))
+        matches!(f.viewer().session.overlay_status(), Some(slicewise_core::OverlayStatus::Ready(_)))
     });
     f.steps(2);
     assert!(!f.shows("PET overlay only in the active viewport"));
@@ -1023,7 +1023,7 @@ fn the_value_under_the_pointer_is_of_the_image_of_that_tile() {
     assert_eq!(hover.image, Some(number));
     assert_eq!(hover.series, CT);
     assert_eq!(hover.pixel, (x.round() as usize, y.round() as usize));
-    assert_eq!(hover.value, Some(summrise_testkit::CT_MARKER_HU as f32));
+    assert_eq!(hover.value, Some(slicewise_testkit::CT_MARKER_HU as f32));
     let patient = hover.patient.expect("position");
     assert!((patient.z - plane.position.z).abs() < 1e-6, "the position of that image");
     assert!((patient.x - marker[0]).abs() < spacing && (patient.y - marker[1]).abs() < spacing);
@@ -1041,7 +1041,7 @@ fn the_value_under_the_pointer_is_of_the_image_of_that_tile() {
     f.steps(2);
     let hover = f.viewer().hover.expect("under the pointer").1;
     assert_eq!(hover.image, Some(first + 1));
-    assert_ne!(hover.value, Some(summrise_testkit::CT_MARKER_HU as f32));
+    assert_ne!(hover.value, Some(slicewise_testkit::CT_MARKER_HU as f32));
 
     // All tiles share contrast and zoom: a zoom in a tile applies to every one.
     f.harness.hover_at(tile.center());
@@ -1229,8 +1229,8 @@ fn four_viewports_in_the_smallest_window() {
 fn a_series_still_loading_shows_where_it_is_and_says_which_it_is() {
     use std::sync::atomic::{AtomicBool, Ordering};
 
-    use summrise_core::dicom::{DecodedInstance, DicomError, InstanceHeader, Media};
-    use summrise_core::{DicomFiles, ImageSource};
+    use slicewise_core::dicom::{DecodedInstance, DicomError, InstanceHeader, Media};
+    use slicewise_core::{DicomFiles, ImageSource};
 
     /// Holds back the files of the 2.5 mm series until it is opened.
     #[derive(Default)]

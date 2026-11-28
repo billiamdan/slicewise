@@ -1,7 +1,7 @@
 ## Why
 
 For a patient the radiologist's report is the most valuable item on the disc, and
-SumMRIse does not show it: DICOM reports are counted as "non-image objects … not shown",
+Slicewise does not show it: DICOM reports are counted as "non-image objects … not shown",
 and report files that hospitals put next to the images are ignored. Professional viewers
 display structured reports and PDF documents.
 

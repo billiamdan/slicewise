@@ -17,9 +17,9 @@ use dicom_object::{DefaultDicomObject, InMemDicomObject, OpenFileOptions};
 use dicom_pixeldata::{DecodedPixelData, PhotometricInterpretation, PixelDecoder, PlanarConfiguration};
 use log::{debug, warn};
 use rayon::prelude::*;
-use summrise_i18n::{tr, tr_n};
-use summrise_imaging::window::subsample;
-use summrise_imaging::{
+use slicewise_i18n::{tr, tr_n};
+use slicewise_imaging::window::subsample;
+use slicewise_imaging::{
     Frame, FramePixels, ImagePlane, PresetSource, VoiFunction, Volume, VolumeError, VolumeGeometry, VoxelBuffer,
     Window, WindowPreset, auto_window, sort_by_position,
 };
@@ -468,7 +468,7 @@ pub fn load_series(media: &Media, series: &Series, progress: &Progress) -> Resul
         let sampled = std::iter::once(mid).chain((0..frames.len()).step_by(frames.len().div_ceil(8).max(1)));
         auto_window(sampled.flat_map(|i| match &frames[i].pixels {
             FramePixels::Gray(b) => {
-                subsample(b.len(), 65_536, |j| summrise_imaging::padding::visible(b.get(j), paddings[i]))
+                subsample(b.len(), 65_536, |j| slicewise_imaging::padding::visible(b.get(j), paddings[i]))
             }
             FramePixels::Rgb(_) => Vec::new(),
         }))
@@ -575,12 +575,12 @@ fn display_order(infos: &[FrameInfo], values: &[&FrameValues], is_color: bool) -
     }
 }
 
-fn gray_range(frames: &[Frame], paddings: &[Option<summrise_imaging::Padding>]) -> Option<(f32, f32)> {
+fn gray_range(frames: &[Frame], paddings: &[Option<slicewise_imaging::Padding>]) -> Option<(f32, f32)> {
     frames
         .par_iter()
         .enumerate()
         .filter_map(|(i, f)| match &f.pixels {
-            FramePixels::Gray(b) => summrise_imaging::padding::min_max(b, paddings.get(i).copied().flatten()),
+            FramePixels::Gray(b) => slicewise_imaging::padding::min_max(b, paddings.get(i).copied().flatten()),
             FramePixels::Rgb(_) => None,
         })
         .reduce_with(|a, b| (a.0.min(b.0), a.1.max(b.1)))
@@ -720,19 +720,19 @@ pub fn thumbnail(media: &Media, series: &Series, max_size: u32) -> Result<Thumbn
         // window; padding is background.
         FramePixels::Gray(b) => {
             let padding = inst.extras.padding(middle);
-            let value = |i| summrise_imaging::padding::visible(b.get(i), padding);
+            let value = |i| slicewise_imaging::padding::visible(b.get(i), padding);
             match (inst.presets.first(), inst.extras.voi_luts.first()) {
                 (None, Some(table)) => {
-                    summrise_imaging::window::lut_to_rgba(b.len(), value, &table.table, inst.monochrome1)
+                    slicewise_imaging::window::lut_to_rgba(b.len(), value, &table.table, inst.monochrome1)
                 }
                 (stored, _) => {
                     let window = stored.map(|p| p.window).or_else(|| pixels::auto_window_of(frame, padding));
                     let window = window.unwrap_or_else(|| Window::new(127.5, 256.0));
-                    summrise_imaging::window::gray_to_rgba(b.len(), value, &window, inst.monochrome1)
+                    slicewise_imaging::window::gray_to_rgba(b.len(), value, &window, inst.monochrome1)
                 }
             }
         }
-        FramePixels::Rgb(rgb) => summrise_imaging::window::rgb_to_rgba(rgb, false),
+        FramePixels::Rgb(rgb) => slicewise_imaging::window::rgb_to_rgba(rgb, false),
     };
     Ok(downscale(frame.width, frame.height, &rgba, max_size))
 }
@@ -771,8 +771,8 @@ fn downscale(w: u32, h: u32, rgba: &[u8], max: u32) -> Thumbnail {
 mod tests {
     use std::path::PathBuf;
 
-    use summrise_testkit::stacks::{self as phantoms, write_stacks_study};
-    use summrise_testkit::{PhantomOptions, write_phantom_study};
+    use slicewise_testkit::stacks::{self as phantoms, write_stacks_study};
+    use slicewise_testkit::{PhantomOptions, write_phantom_study};
 
     use super::*;
     use crate::index::{Rescale, StudyIndex, scan};
@@ -968,7 +968,7 @@ mod tests {
         assert_eq!(echoes.final_volume_issue(|i| i != 1), Some(VolumeError::DuplicatePositions));
     }
 
-    /// The study of series with repeated positions (see `summrise_testkit::stacks`).
+    /// The study of series with repeated positions (see `slicewise_testkit::stacks`).
     fn stacks_study() -> (tempfile::TempDir, StudyIndex) {
         let dir = tempfile::tempdir().expect("tempdir");
         write_stacks_study(dir.path()).expect("fixture");
@@ -1004,8 +1004,8 @@ mod tests {
         assert_eq!(dynamic.volume_issue, None);
         let geometry = dynamic.geometry.expect("one geometry for every stack");
         assert_eq!(geometry.dims, [48, 48, 12]);
-        assert_eq!(geometry.origin, summrise_imaging::DVec3::new(-120.0, -120.0, 20.0), "R 120, A 120, S 20 mm");
-        assert_eq!(geometry.spacing(), summrise_imaging::DVec3::new(5.0, 5.0, 5.0));
+        assert_eq!(geometry.origin, slicewise_imaging::DVec3::new(-120.0, -120.0, 20.0), "R 120, A 120, S 20 mm");
+        assert_eq!(geometry.spacing(), slicewise_imaging::DVec3::new(5.0, 5.0, 5.0));
         assert!(dynamic.stacks.as_ref().is_some_and(|s| s.kind.is_time_like()));
         assert_eq!(dynamic.stacks.as_ref().map(Stacks::summary).as_deref(), Some("3 time points × 12 images"));
 
@@ -1078,7 +1078,7 @@ mod tests {
         assert!(matches!(dynamic.images, SeriesImages::Stacks(ref v) if v.len() == 3));
         for (stack, &value) in phantoms::DYNAMIC_MARKER.iter().enumerate() {
             let volume = dynamic.stack_volume(stack).expect("volume");
-            let marker = summrise_imaging::DVec3::from_array(summrise_testkit::MARKER_POSITION);
+            let marker = slicewise_imaging::DVec3::from_array(slicewise_testkit::MARKER_POSITION);
             assert_eq!(volume.value_at_patient(marker), Some(value as f32), "time point {}", stack + 1);
             // The flat index of that image is stack × 12 + 6.
             let Some(FrameRef::Gray { data, width, .. }) = dynamic.frame(stack * 12 + 6) else { panic!("grey") };

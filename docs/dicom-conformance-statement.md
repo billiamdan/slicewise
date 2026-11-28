@@ -1,19 +1,19 @@
-# DICOM Conformance Statement — SumMRIse
+# DICOM Conformance Statement — Slicewise
 
 | | |
 | --- | --- |
-| Product | SumMRIse, a desktop viewer for the image discs that hospitals hand to patients |
+| Product | Slicewise, a desktop viewer for the image discs that hospitals hand to patients |
 | Version | 0.3 (this statement describes the code it is kept with) |
 | Date | 2026-11-10 |
 | Platforms | macOS 11 or later, Windows 10 or later, Linux (X11 and Wayland) |
 
-SumMRIse is **not a medical device** and is not intended for diagnosis. This statement
+Slicewise is **not a medical device** and is not intended for diagnosis. This statement
 follows the layout of DICOM PS3.2 (Annex A), reduced to what applies to a viewer that
 only reads files: it has no network services and creates no DICOM objects.
 
 ## 1 Conformance Statement Overview
 
-SumMRIse reads DICOM media — CDs, DVDs, USB drives and folders, as well as ZIP archives
+Slicewise reads DICOM media — CDs, DVDs, USB drives and folders, as well as ZIP archives
 and ISO 9660 images of such media — and displays the images and reports on them. It acts
 as a File-set Reader only. It neither writes nor changes DICOM files and has no DICOM
 network functions. Exported pictures and PDFs are ordinary files, not DICOM objects, and
@@ -25,7 +25,7 @@ printing goes through the computer's print system, not DICOM Basic Print.
 | --- | --- | --- |
 | None | — | — |
 
-SumMRIse supports no DICOM network service (no storage, query/retrieve, worklist,
+Slicewise supports no DICOM network service (no storage, query/retrieve, worklist,
 print or DICOMweb) and opens no network connection.
 
 ### Media services
@@ -62,13 +62,13 @@ File-set Creator (FSC) and File-set Updater (FSU) are not supported.
 
 ### 3.2 Audience
 
-People who want to know which DICOM files SumMRIse can show, and how: patients and
+People who want to know which DICOM files Slicewise can show, and how: patients and
 their relatives who receive a disc, hospital staff who produce discs, and developers.
 Familiarity with DICOM terms is assumed in sections 5 to 8.
 
 ### 3.3 Remarks
 
-- SumMRIse is not a medical device. It shows images for information; it is not suitable
+- Slicewise is not a medical device. It shows images for information; it is not suitable
   for diagnosis, and it makes no statement about what images show.
 - The statement describes the behaviour of the source code it is kept with. Its
   transfer-syntax table is checked against the code by an automated test
@@ -84,7 +84,7 @@ Sequence.
 
 ### 3.5 Basics of DICOM communication
 
-Not applicable: SumMRIse does not communicate over a network.
+Not applicable: Slicewise does not communicate over a network.
 
 ### 3.6 Abbreviations
 
@@ -98,7 +98,7 @@ DICOM PS3.2, PS3.3, PS3.4, PS3.5, PS3.10, PS3.11, PS3.12 and PS3.15 (2024 editio
 
 ## 4 Networking
 
-Not supported. SumMRIse implements no DICOM network service and no association
+Not supported. Slicewise implements no DICOM network service and no association
 negotiation; it has no Application Entity title, port or presentation context. It opens
 no network connection of any kind, and nothing it reads is sent anywhere.
 
@@ -109,7 +109,7 @@ no network connection of any kind, and nothing it reads is sent anywhere.
 #### 5.1.1 Application data flow
 
 The user opens a disc, a folder, a single file, a ZIP archive or an ISO 9660 image.
-SumMRIse finds the DICOM files, reads their headers, groups them into patients' studies
+Slicewise finds the DICOM files, reads their headers, groups them into patients' studies
 and series, and decodes and displays the images of the series and the documents the user
 selects. All of it happens in memory: no decoded image, thumbnail, extracted file or other
 data derived from patient data is written to disk, unless the user explicitly saves
@@ -117,7 +117,7 @@ pictures or a PDF to a place they choose.
 
 #### 5.1.2 Functional definition of the Application Entity
 
-One Application Entity, **SumMRIse**, with the File-set Reader role:
+One Application Entity, **Slicewise**, with the File-set Reader role:
 
 - When the medium has a `DICOMDIR`, the files it references are read (directory records
   of the types PATIENT, STUDY, SERIES and IMAGE, the other image-level records, SR
@@ -135,16 +135,16 @@ first, its neighbours next, so that the series can be viewed while it loads.
 
 #### 5.1.4 File meta information
 
-SumMRIse creates no files, so it has no Implementation Class UID of its own to write. It
+Slicewise creates no files, so it has no Implementation Class UID of its own to write. It
 reads the File Meta Information of every file (Transfer Syntax UID, Media Storage SOP
 Class UID) and shows it in the attribute list.
 
 ### 5.2 AE specifications
 
-The AE **SumMRIse** supports the application profiles of section 1 in the FSR role.
+The AE **Slicewise** supports the application profiles of section 1 in the FSR role.
 Discs and drives are read through the operating system, so any file system it mounts
 (ISO 9660, UDF, FAT, exFAT, NTFS, APFS, HFS+, ext4 …) can be read. Disc image files are
-read by SumMRIse itself: ISO 9660 with names from the Joliet tree when present (Rock
+read by Slicewise itself: ISO 9660 with names from the Joliet tree when present (Rock
 Ridge names are not read); images that hold only UDF are reported as such.
 
 ### 5.3 Augmented and private application profiles
@@ -264,7 +264,7 @@ Remarks:
   by this build" notice, as it does for JPEG XL, which no released build includes (the
   jpeg-xl build option).
 - JPIP Referenced Deflate data sets can be read, but they hold no pixel data (the pixels
-  are on a JPIP server, which SumMRIse never contacts): their images are reported as not
+  are on a JPIP server, which Slicewise never contacts): their images are reported as not
   decodable.
 - Retired lossy JPEG processes that dicom-rs does not register (1.2.840.10008.1.2.4.52 to
   .56 and .59 to .64) are not decoded; were they present, they would be marked lossy.
@@ -350,7 +350,7 @@ Not applicable.
 
 #### 8.1.1 Created SOP instances
 
-None. SumMRIse creates no DICOM objects.
+None. Slicewise creates no DICOM objects.
 
 #### 8.1.2 Usage of attributes from received IODs
 
@@ -398,7 +398,7 @@ None.
 
 ### 8.4 Grayscale image consistency
 
-SumMRIse does not implement the Grayscale Standard Display Function (PS3.14) and does
+Slicewise does not implement the Grayscale Standard Display Function (PS3.14) and does
 not calibrate the screen. Grey levels are sent to the operating system as 8-bit values.
 A built-in display check (in the settings window and the About dialog) shows grey steps
 from 0 to 100 %, a 5 % patch inside black and a 95 % patch inside white, a continuous

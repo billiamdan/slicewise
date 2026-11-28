@@ -10,7 +10,7 @@ so and why.
 
 #### Scenario: Fault on the window's thread
 - **WHEN** a panic on the main thread ends the event loop
-- **THEN** a message box titled "SumMRIse closed unexpectedly" names the path of the report, and the next start shows no notice once the user has closed it
+- **THEN** a message box titled "Slicewise closed unexpectedly" names the path of the report, and the next start shows no notice once the user has closed it
 
 #### Scenario: Fault on a background thread
 - **WHEN** a background task panics while the window is open
@@ -18,4 +18,4 @@ so and why.
 
 #### Scenario: Message box not available
 - **WHEN** the message box after a crash could not be shown
-- **THEN** the next start shows "SumMRIse closed unexpectedly" with the path of the report, once
+- **THEN** the next start shows "Slicewise closed unexpectedly" with the path of the report, once

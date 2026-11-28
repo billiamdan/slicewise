@@ -35,12 +35,12 @@
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2025–2026 billiamdan. MIT licence. Not a medical device.</string>
 	<key>NSRemovableVolumesUsageDescription</key>
-	<string>SumMRIse reads medical images (DICOM) from CDs, DVDs and USB drives you open.</string>
+	<string>Slicewise reads medical images (DICOM) from CDs, DVDs and USB drives you open.</string>
 	<key>NSDocumentsFolderUsageDescription</key>
-	<string>SumMRIse reads medical images (DICOM) from folders you open.</string>
+	<string>Slicewise reads medical images (DICOM) from folders you open.</string>
 	<key>NSDownloadsFolderUsageDescription</key>
-	<string>SumMRIse reads medical images (DICOM) from folders you open.</string>
+	<string>Slicewise reads medical images (DICOM) from folders you open.</string>
 	<key>NSDesktopFolderUsageDescription</key>
-	<string>SumMRIse reads medical images (DICOM) from folders you open.</string>
+	<string>Slicewise reads medical images (DICOM) from folders you open.</string>
 </dict>
 </plist>

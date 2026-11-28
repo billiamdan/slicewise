@@ -21,7 +21,7 @@ the views to axial, coronal and sagittal.
 - **THEN** the views are titled AXIAL, CORONAL and SAGITTAL again, their edges read R, L, A, P (axial), R, L, S, I (coronal) and A, P, S, I (sagittal) for left, right, top and bottom, and the crosshair has not moved
 
 ### Requirement: Reslicing on a tilted plane
-`summrise_imaging::reslice_plane` SHALL resample a volume on a plane given by its
+`slicewise_imaging::reslice_plane` SHALL resample a volume on a plane given by its
 directions of screen-right and screen-down and its normal in patient space. The picture
 covers the bounding box of the eight volume corners projected on those directions; slice
 positions and slab projections run along the normal. For the three standard planes the

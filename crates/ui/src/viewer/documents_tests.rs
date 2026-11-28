@@ -1,7 +1,7 @@
 //! The documents of a disc in the viewer, driven offscreen: the list in the
 //! browser, the document view for each kind of document, links to images, privacy
 //! mode, what cannot be shown, and the keyboard. The data is the synthetic CD
-//! with reports of the testkit. Set `SUMMRISE_SNAPSHOT_DIR` to keep renderings.
+//! with reports of the testkit. Set `SLICEWISE_SNAPSHOT_DIR` to keep renderings.
 
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
@@ -11,12 +11,12 @@ use egui::accesskit::Role;
 use egui::{Key, Modifiers, Theme};
 use egui_kittest::Harness;
 use egui_kittest::kittest::{NodeT, Queryable, by};
-use summrise_core::dicom::{Progress, scan};
-use summrise_core::workspace::Grid;
-use summrise_core::{Layout, SeriesKey, Session, Settings, ViewKind};
-use summrise_testkit::archive::zip_folder;
-use summrise_testkit::reports::{self, deeply_nested_report, write_reports_cd, write_structured_report};
-use summrise_testkit::{PhantomOptions, write_phantom_study};
+use slicewise_core::dicom::{Progress, scan};
+use slicewise_core::workspace::Grid;
+use slicewise_core::{Layout, SeriesKey, Session, Settings, ViewKind};
+use slicewise_testkit::archive::zip_folder;
+use slicewise_testkit::reports::{self, deeply_nested_report, write_reports_cd, write_structured_report};
+use slicewise_testkit::{PhantomOptions, write_phantom_study};
 
 use super::Viewer;
 use crate::app::{Action, Toasts};
@@ -30,7 +30,7 @@ const MR_SERIES: &str = "T2 TSE SAG (synthetic)";
 struct App {
     viewer: Viewer,
     settings: Settings,
-    waker: summrise_core::Waker,
+    waker: slicewise_core::Waker,
     actions: Vec<Action>,
     toasts: Toasts,
 }
@@ -41,7 +41,7 @@ struct Fixture {
 }
 
 fn snapshot_dir() -> Option<PathBuf> {
-    std::env::var_os("SUMMRISE_SNAPSHOT_DIR").map(PathBuf::from)
+    std::env::var_os("SLICEWISE_SNAPSHOT_DIR").map(PathBuf::from)
 }
 
 /// The viewer on what is at `open` below `dir`.
@@ -473,7 +473,7 @@ fn an_oversized_file_is_listed_as_too_large_and_not_loaded() {
     let dir = tempfile::tempdir().expect("tempdir");
     write_reports_cd(dir.path(), &PhantomOptions::small()).expect("fixture");
     let file = std::fs::File::create(dir.path().join("HUGE.PDF")).expect("create");
-    file.set_len(summrise_core::dicom::documents::MAX_DOCUMENT_BYTES + 1).expect("set length");
+    file.set_len(slicewise_core::dicom::documents::MAX_DOCUMENT_BYTES + 1).expect("set length");
     let open = dir.path().to_path_buf();
     let mut f = start(dir, open, Settings::default(), [1280.0, 800.0], Theme::Dark);
     assert!(f.shows("too large to display"));

@@ -3,9 +3,9 @@
 
 use std::time::{Duration, Instant};
 
-use summrise_dicom::{Progress, scan};
-use summrise_testkit::comparison::{self as phantom, ComparisonOptions, write_comparison_studies};
-use summrise_testkit::{PhantomOptions, write_phantom_study};
+use slicewise_dicom::{Progress, scan};
+use slicewise_testkit::comparison::{self as phantom, ComparisonOptions, write_comparison_studies};
+use slicewise_testkit::{PhantomOptions, write_phantom_study};
 
 use super::*;
 use crate::view::ViewTransform;
@@ -154,7 +154,7 @@ fn a_viewport_keeps_following_while_the_series_still_loads() {
     assert_eq!(f.z(FINE), 20.0);
     assert_ne!(start, 20.0);
     // The geometry is taken from the frames of the plan, which are there before any pixels.
-    let planned = SeriesData::new(summrise_dicom::plan_series(f.session.series(FINE).expect("indexed")));
+    let planned = SeriesData::new(slicewise_dicom::plan_series(f.session.series(FINE).expect("indexed")));
     assert_eq!(planned.loaded(), 0);
     let direction = DVec3::Z;
     let slices = slices_of(&planned, None, direction);
@@ -168,7 +168,7 @@ fn a_viewport_keeps_following_while_the_series_still_loads() {
 /// image at that height of the set it shows, and changing a set moves nothing.
 #[test]
 fn a_series_split_into_image_sets_follows_within_the_set_it_shows() {
-    use summrise_testkit::stacks::{self as stacks, write_stacks_study};
+    use slicewise_testkit::stacks::{self as stacks, write_stacks_study};
     const DYNAMIC: SeriesKey = SeriesKey { study: 0, series: stacks::DYNAMIC };
     const ECHOES: SeriesKey = SeriesKey { study: 0, series: stacks::DUAL_ECHO };
 
@@ -446,7 +446,7 @@ fn a_viewport_with_its_link_off_keeps_its_zoom_and_pan_and_turn_and_contrast_are
     {
         let left = f.views.get_mut(&AXIAL).expect("view");
         left.transform_mut(STACK).turn_right();
-        left.window = summrise_imaging::Window::new(100.0, 200.0);
+        left.window = slicewise_imaging::Window::new(100.0, 200.0);
     }
     f.workspace.follow_gesture(0, Gesture::Zoom { factor: 1.5, anchor: [0.0, 0.0] }, &f.session, &mut f.views);
     assert_eq!(f.transform(FINE).orientation, ViewTransform::default().orientation);
@@ -662,7 +662,7 @@ fn grids_with_tiles_under_96_points_are_not_offered() {
 
 #[test]
 fn studies_of_one_patient_are_recognised_by_id_or_by_name_and_birth_date() {
-    use summrise_dicom::Patient;
+    use slicewise_dicom::Patient;
     let patient = |id: Option<&str>, name: Option<&str>, birth: Option<&str>| Patient {
         id: id.map(str::to_owned),
         name: name.map(str::to_owned),
@@ -680,7 +680,7 @@ fn studies_of_one_patient_are_recognised_by_id_or_by_name_and_birth_date() {
     assert!(!same_patient(&patient(None, None, None), &patient(None, None, None)), "nothing known: not the same");
 }
 
-fn indexed(options: &ComparisonOptions) -> (tempfile::TempDir, summrise_dicom::StudyIndex) {
+fn indexed(options: &ComparisonOptions) -> (tempfile::TempDir, slicewise_dicom::StudyIndex) {
     let dir = tempfile::tempdir().expect("tempdir");
     write_comparison_studies(dir.path(), options).expect("fixture");
     let index = scan(dir.path(), &Progress::new()).expect("scan");
@@ -752,7 +752,7 @@ fn the_earlier_study_comes_first() {
 fn descriptions_are_compared_exactly_and_then_by_their_words() {
     let (_dir, index) = indexed(&ComparisonOptions::default());
     let mut studies = index.studies.clone();
-    let describe = |study: &mut summrise_dicom::Study, series: usize, text: &str| {
+    let describe = |study: &mut slicewise_dicom::Study, series: usize, text: &str| {
         study.series[series].description = Some(text.to_owned());
     };
     // Nothing exact: "T2 SAG" shares its words with "t2_sag fs", not with "PD SAG".

@@ -1,6 +1,6 @@
 [package]
-name = "summrise-i18n"
-description = "Translation of user-visible text for SumMRIse (gettext style: the English text is the key)"
+name = "slicewise-i18n"
+description = "Translation of user-visible text for Slicewise (gettext style: the English text is the key)"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

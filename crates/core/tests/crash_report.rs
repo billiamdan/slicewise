@@ -9,9 +9,9 @@
 use std::path::{Path, PathBuf};
 
 use rayon::prelude::*;
-use summrise_core::crash;
-use summrise_core::dicom::{Progress, panics, scan};
-use summrise_testkit::{PATIENT_ID, PATIENT_NAME, PhantomOptions, write_phantom_study};
+use slicewise_core::crash;
+use slicewise_core::dicom::{Progress, panics, scan};
+use slicewise_testkit::{PATIENT_ID, PATIENT_NAME, PhantomOptions, write_phantom_study};
 
 /// Runs `work` on a thread with this name and waits for it to end.
 fn on_thread(name: &str, work: impl FnOnce() + Send + 'static) {
@@ -41,7 +41,7 @@ fn crash_reports_hold_no_patient_data() {
     let study = format!("{:?}", index.studies[0]);
     assert!(study.contains("PHANTOM") && study.contains("SYN-0001"), "the Debug text holds the patient");
     let path = disc.display().to_string();
-    on_thread("summrise-scan", move || panic!("cannot read {path}: {study} (born 1970-01-01, 19700101)"));
+    on_thread("slicewise-scan", move || panic!("cannot read {path}: {study} (born 1970-01-01, 19700101)"));
     let first = crash::take_new_report().expect("a report of this run");
     assert_eq!(reports(&folder), std::slice::from_ref(&first));
     let text = std::fs::read_to_string(&first).expect("report");
@@ -50,14 +50,14 @@ fn crash_reports_hold_no_patient_data() {
     }
     assert!(!text.contains(&dir.path().display().to_string()), "no path of the opened folder");
     assert!(text.contains("Message:  withheld"), "{text}");
-    assert!(text.contains("Thread:   summrise-scan"), "{text}");
+    assert!(text.contains("Thread:   slicewise-scan"), "{text}");
     assert!(text.contains("Location: crates/core/tests/crash_report.rs:"), "{text}");
     assert!(text.contains("Backtrace:"), "{text}");
     assert_eq!(crash::take_new_report(), None, "told once");
     assert_eq!(crash::report_of_last_run(&folder), None, "not the crash of a run: the window lives on");
 
     // 2. A literal message of the program is repeated.
-    on_thread("summrise-render3d", || panic!("the volume has no slices"));
+    on_thread("slicewise-render3d", || panic!("the volume has no slices"));
     let second = crash::take_new_report().expect("a report");
     let text = std::fs::read_to_string(&second).expect("report");
     assert!(text.contains("Message:  the volume has no slices"), "{text}");
@@ -69,7 +69,7 @@ fn crash_reports_hold_no_patient_data() {
 
     // 4. A panic on damaged data, caught: an error, not a crash.
     let before = reports(&folder).len();
-    on_thread("summrise-load", || {
+    on_thread("slicewise-load", || {
         let result = panics::catch(|| panic!("damaged pixel data of {PATIENT_NAME}"));
         assert!(result.is_err());
     });
@@ -77,7 +77,7 @@ fn crash_reports_hold_no_patient_data() {
     assert_eq!(reports(&folder).len(), before, "no report");
 
     // 5. rayon: a worker's panic caught by the thread that started the work…
-    on_thread("summrise-decode-0", || {
+    on_thread("slicewise-decode-0", || {
         let result = panics::catch(|| {
             (0..64).into_par_iter().for_each(|i| assert_ne!(i, 40, "value {PATIENT_ID}"));
         });
@@ -88,7 +88,7 @@ fn crash_reports_hold_no_patient_data() {
     assert_eq!(reports(&folder).len(), before);
 
     // …and one that ends a thread of the program: written when it ends.
-    on_thread("summrise-thumbnails", || {
+    on_thread("slicewise-thumbnails", || {
         crash::watch(|| (0..64).into_par_iter().for_each(|i| assert_ne!(i, 40, "value {PATIENT_ID}")));
     });
     let worker = crash::take_new_report().expect("a report when the thread ends");

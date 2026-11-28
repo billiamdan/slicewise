@@ -41,7 +41,7 @@ report, which holds no patient data.
 
 #### Scenario: Printing
 - **WHEN** the user prints a series
-- **THEN** the application writes no file; the system's print system holds the job under the neutral title `SumMRIse`
+- **THEN** the application writes no file; the system's print system holds the job under the neutral title `Slicewise`
 
 #### Scenario: Crash
 - **WHEN** the application stops because of a fault while a study is open

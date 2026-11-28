@@ -4,8 +4,8 @@ use std::path::PathBuf;
 
 use egui::{Align, Label, Layout, RichText, Sense, TextStyle, Ui, vec2};
 use egui_material_icons::icons::{ICON_ALBUM, ICON_CLOSE, ICON_FOLDER_OPEN, ICON_FOLDER_ZIP, ICON_HISTORY, ICON_LOCK};
-use summrise_core::RecentStudies;
-use summrise_i18n::{tr, tr_ctx};
+use slicewise_core::RecentStudies;
+use slicewise_i18n::{tr, tr_ctx};
 
 use crate::app::Action;
 use crate::theme;
@@ -21,7 +21,7 @@ pub(crate) fn show(ui: &mut Ui, recent: &RecentStudies, media: &[PathBuf], actio
             let (logo, _) = ui.allocate_exact_size(vec2(84.0, 84.0), Sense::hover());
             paint_logo(ui.painter(), logo);
             ui.add_space(10.0);
-            ui.label(RichText::new("SumMRIse").text_style(TextStyle::Name(theme::TITLE.into())).color(p.text));
+            ui.label(RichText::new("Slicewise").text_style(TextStyle::Name(theme::TITLE.into())).color(p.text));
             ui.label(
                 RichText::new(tr!("View the MRI and CT scans from your hospital CD, DVD or USB stick"))
                     .text_style(TextStyle::Name(theme::SUBTITLE.into()))
@@ -134,7 +134,7 @@ pub(crate) fn show(ui: &mut Ui, recent: &RecentStudies, media: &[PathBuf], actio
                 Label::new(
                     // Translators: keep this statement unambiguous and at least as strong as the English.
                     RichText::new(tr!(
-                        "SumMRIse is intended for personal and educational viewing. It is not a medical \
+                        "Slicewise is intended for personal and educational viewing. It is not a medical \
                          device and must not be used for diagnosis — discuss your images with your doctor."
                     ))
                     .small()
@@ -143,7 +143,7 @@ pub(crate) fn show(ui: &mut Ui, recent: &RecentStudies, media: &[PathBuf], actio
                 .wrap(),
             );
             ui.add_space(6.0);
-            if ui.link(RichText::new(tr!("About SumMRIse")).small()).clicked() {
+            if ui.link(RichText::new(tr!("About Slicewise")).small()).clicked() {
                 actions.push(Action::ShowAbout);
             }
             ui.add_space(24.0);
@@ -166,7 +166,7 @@ mod tests {
     fn welcome_in(appearance: egui::Theme) -> Harness<'static, Vec<Action>> {
         let mut builder =
             Harness::builder().with_size([900.0, 520.0]).with_theme(appearance).with_context_setup(theme::install);
-        if std::env::var_os("SUMMRISE_SNAPSHOT_DIR").is_some() {
+        if std::env::var_os("SLICEWISE_SNAPSHOT_DIR").is_some() {
             builder = builder.wgpu();
         }
         builder.build_ui_state(
@@ -181,14 +181,14 @@ mod tests {
         )
     }
 
-    /// The new button in both appearances (rendered to `SUMMRISE_SNAPSHOT_DIR` for review).
+    /// The new button in both appearances (rendered to `SLICEWISE_SNAPSHOT_DIR` for review).
     #[test]
     fn archive_action_is_offered_in_dark_and_light_appearance() {
         for (appearance, name) in [(egui::Theme::Dark, "dark"), (egui::Theme::Light, "light")] {
             let mut harness = welcome_in(appearance);
             harness.run_steps(3);
             harness.get_by_label_contains("Open archive or disc image");
-            if let Some(dir) = std::env::var_os("SUMMRISE_SNAPSHOT_DIR").map(std::path::PathBuf::from) {
+            if let Some(dir) = std::env::var_os("SLICEWISE_SNAPSHOT_DIR").map(std::path::PathBuf::from) {
                 std::fs::create_dir_all(&dir).expect("snapshot dir");
                 let image = harness.render().expect("wgpu render");
                 image.save(dir.join(format!("archive-welcome-{name}.png"))).expect("save png");

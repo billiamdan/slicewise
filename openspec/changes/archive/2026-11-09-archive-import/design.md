@@ -1,6 +1,6 @@
 ## Context
 
-`summrise_dicom::scan(path)` finds files on the file system (a DICOMDIR within three
+`slicewise_dicom::scan(path)` finds files on the file system (a DICOMDIR within three
 levels, else a recursive `walkdir` scan), parses their headers in parallel on rayon with
 `OpenFileOptions::read_until(PixelData).open_file(path)`, and returns a `StudyIndex`
 whose `InstanceHeader::path` values are file-system paths. Everything later reads those
@@ -27,7 +27,7 @@ Nothing knew about containers. The privacy rules forbid unpacking an archive to 
 ## Decisions
 
 ### D1 — One `Media` value, carried by the index (binding)
-`summrise_dicom::media::Media` is the only way to the files for discovery, DICOMDIR
+`slicewise_dicom::media::Media` is the only way to the files for discovery, DICOMDIR
 parsing and resolution, header indexing, `read_instance`, `load_series`, `thumbnail` and
 `read_metadata`. It is `Media(Option<Arc<Archive>>)`: `None` is a folder and runs exactly
 the code that ran before (`walkdir`, `open_file`, `std::fs::read`); `Some` is a ZIP

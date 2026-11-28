@@ -160,7 +160,7 @@ the 3D view, title it "3D view", and mark no image in its figure.
 - **THEN** the edge letters and the look are hidden and the caption is still shown
 
 ### Requirement: Renderer API
-`summrise_imaging::render3d::render` SHALL render a prepared volume through an
+`slicewise_imaging::render3d::render` SHALL render a prepared volume through an
 orthographic camera, in a style (look, window, inversion), into a premultiplied RGBA
 picture of the requested size, the same bytes for the same request whatever the number of
 threads, sampling the volume's own slices without copying them. Empty-space skipping

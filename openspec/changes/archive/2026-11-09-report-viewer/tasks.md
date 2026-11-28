@@ -1,4 +1,4 @@
-## 1. Discovery and index (`summrise-dicom`)
+## 1. Discovery and index (`slicewise-dicom`)
 
 - [x] 1.1 Accept SR DOCUMENT and ENCAP DOC records from DICOMDIR; classify document SOP classes during header indexing
 - [x] 1.2 Find loose report files by extension, skipping folders with executables and files over 50 MB

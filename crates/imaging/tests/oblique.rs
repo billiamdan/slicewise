@@ -2,7 +2,7 @@
 //! give the same bits as before planes could be tilted, and a tilted plane
 //! shows the volume where the geometry says.
 
-use summrise_imaging::{
+use slicewise_imaging::{
     DQuat, DVec3, ImagePlane, MprAxis, MprExtent, MprImage, PlaneBasis, Slab, SlabMode, Volume, VolumeGeometry,
     VoxelBuffer, reslice, reslice_plane,
 };

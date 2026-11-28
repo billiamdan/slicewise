@@ -6,7 +6,7 @@
 //! or the catalogue has no entry. Code stays readable, and a missing
 //! translation degrades to English instead of to a message identifier.
 //!
-//! This crate sits below every other SumMRIse crate, so that labels defined
+//! This crate sits below every other Slicewise crate, so that labels defined
 //! in the imaging, DICOM and application layers can be translated where they
 //! are written.
 //!

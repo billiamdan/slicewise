@@ -4,8 +4,8 @@
 
 use egui::{Button, ComboBox, RichText, Ui};
 use egui_material_icons::icons::{ICON_CHEVRON_LEFT, ICON_CHEVRON_RIGHT};
-use summrise_core::{SeriesData, ViewState};
-use summrise_i18n::tr;
+use slicewise_core::{SeriesData, ViewState};
+use slicewise_i18n::tr;
 
 use crate::widgets::icon;
 

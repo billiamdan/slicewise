@@ -15,9 +15,9 @@
 
 use std::collections::HashMap;
 
-use summrise_i18n::tr;
-use summrise_imaging::crossref::{self, LINK_ANGLE_DEGREES, NearestSlice};
-use summrise_imaging::{DVec3, ImagePlane};
+use slicewise_i18n::tr;
+use slicewise_imaging::crossref::{self, LINK_ANGLE_DEGREES, NearestSlice};
+use slicewise_imaging::{DVec3, ImagePlane};
 
 use crate::series::SeriesData;
 use crate::session::{SeriesKey, Session};

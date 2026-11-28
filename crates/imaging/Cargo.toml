@@ -1,6 +1,6 @@
 [package]
-name = "summrise-imaging"
-description = "Pure image maths for SumMRIse: patient geometry, volumes, multiplanar reformatting and VOI windowing."
+name = "slicewise-imaging"
+description = "Pure image maths for Slicewise: patient geometry, volumes, multiplanar reformatting and VOI windowing."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -12,11 +12,11 @@ publish.workspace = true
 glam.workspace = true
 rayon.workspace = true
 serde.workspace = true
-summrise-i18n.workspace = true
+slicewise-i18n.workspace = true
 thiserror.workspace = true
 
 [dev-dependencies]
-summrise-testkit.workspace = true
+slicewise-testkit.workspace = true
 
 [lints]
 workspace = true

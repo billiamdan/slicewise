@@ -2,7 +2,7 @@
 //! encoders of the DICOM library (OpenSpec change `jpeg-ls-support`).
 //!
 //! The JPEG-LS encoder (CharLS) is only there when the build has it: the
-//! `jpeg-ls` feature of `summrise-dicom` turns it on for the whole build, the
+//! `jpeg-ls` feature of `slicewise-dicom` turns it on for the whole build, the
 //! testkit included. Without it [`transcode_file`] fails with "not supported".
 
 use std::path::{Path, PathBuf};

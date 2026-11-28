@@ -10,10 +10,10 @@ use egui::{Event, Key, Modifiers, PointerButton, Pos2, Rect, vec2};
 use egui_kittest::Harness;
 use egui_kittest::kittest::{NodeT, Queryable, by};
 use egui_material_icons::icons::ICON_CLOSE;
-use summrise_testkit::{PhantomOptions, write_phantom_study};
-use summrise_ui::{AppOptions, SumMRIseApp};
+use slicewise_testkit::{PhantomOptions, write_phantom_study};
+use slicewise_ui::{AppOptions, SlicewiseApp};
 
-type App = Harness<'static, SumMRIseApp>;
+type App = Harness<'static, SlicewiseApp>;
 
 fn settle(app: &mut App, duration: Duration) {
     let start = Instant::now();
@@ -85,7 +85,7 @@ fn measurements_are_gone_after_closing_and_opening_the_study_again() {
     let path = dir.path().to_path_buf();
     let mut app = Harness::builder()
         .with_size([1440.0, 900.0])
-        .build_eframe(move |cc| SumMRIseApp::new(cc, AppOptions { open: Some(path), ..AppOptions::default() }));
+        .build_eframe(move |cc| SlicewiseApp::new(cc, AppOptions { open: Some(path), ..AppOptions::default() }));
     wait_for_the_loaded_ct(&mut app);
     let shown = image_shown(&app);
 

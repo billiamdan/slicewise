@@ -8,9 +8,9 @@
 
 use egui::epaint::Shape;
 use egui::{Align2, Context, FontId, Id, Pos2, Rect, Theme, ThemePreference, Vec2, ViewportId, ViewportInfo, vec2};
-use summrise_core::export::Picture;
-use summrise_core::{Settings, Tiles, Tool, ViewKind};
-use summrise_i18n::tr;
+use slicewise_core::export::Picture;
+use slicewise_core::{Settings, Tiles, Tool, ViewKind};
+use slicewise_i18n::tr;
 
 use super::Selected;
 use super::raster::Raster;

@@ -8,7 +8,7 @@
 use std::collections::BTreeSet;
 
 use dicom_transfer_syntax_registry::TransferSyntaxRegistry;
-use summrise_dicom::format::{transfer_syntax_is_lossy, transfer_syntax_supported};
+use slicewise_dicom::format::{transfer_syntax_is_lossy, transfer_syntax_supported};
 
 const STATEMENT: &str = include_str!("../../../docs/dicom-conformance-statement.md");
 

@@ -14,8 +14,8 @@ nor the paths of opened folders, files or archives, which can be named after the
 
 ### Requirement: Crash reports without patient data
 When a fault in the program ends it or one of its threads, the application SHALL write a
-crash report to the user's crash-report folder (`~/Library/Logs/SumMRIse` on macOS,
-`%LOCALAPPDATA%\SumMRIse\Crash reports` on Windows, `$XDG_STATE_HOME/summrise/crash-reports`
+crash report to the user's crash-report folder (`~/Library/Logs/Slicewise` on macOS,
+`%LOCALAPPDATA%\Slicewise\Crash reports` on Windows, `$XDG_STATE_HOME/slicewise/crash-reports`
 elsewhere), keeping at most five. The report SHALL contain only the version, the operating
 system and processor, the time in UTC, the program's own name for the thread, the location
 in the source code, a backtrace of function names, and the panic message only when that
@@ -57,7 +57,7 @@ reports, which hold no patient data, and the name of the newest one for the next
 
 #### Scenario: Printing
 - **WHEN** the user prints a series
-- **THEN** the application writes no file; the system's print system holds the job under the neutral title `SumMRIse`
+- **THEN** the application writes no file; the system's print system holds the job under the neutral title `Slicewise`
 
 #### Scenario: Crash
 - **WHEN** the application stops because of a fault while a study is open

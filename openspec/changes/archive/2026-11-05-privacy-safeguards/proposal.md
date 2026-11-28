@@ -8,7 +8,7 @@ third-party LLM. A viewer for patients must be private by default.
 
 ## What Changes
 
-- **BREAKING** Remove the JSON study cache (`~/Library/Caches/summrise/dicom_cache.json`
+- **BREAKING** Remove the JSON study cache (`~/Library/Caches/slicewise/dicom_cache.json`
   on macOS); nothing derived from images is written to disk.
 - **BREAKING** Remove the `llm` crate and AI settings; the app makes no network
   connections. Any future AI feature must be a separate, opt-in change with

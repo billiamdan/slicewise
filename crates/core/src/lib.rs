@@ -1,4 +1,4 @@
-//! UI-agnostic application layer for SumMRIse.
+//! UI-agnostic application layer for Slicewise.
 //!
 //! Owns everything a front-end needs besides drawing: background jobs,
 //! the open session (selection, progressive series loading, memory budget,
@@ -45,5 +45,5 @@ pub use view::{Layout, Tool, ViewKind, ViewState, ViewTransform};
 pub use workspace::{Gesture, Grid, Link, LinkKind, LinkStatus, NotLinked, Tiles, Viewport, Workspace};
 
 /// Re-exported lower layers for convenience.
-pub use summrise_dicom as dicom;
-pub use summrise_imaging as imaging;
+pub use slicewise_dicom as dicom;
+pub use slicewise_imaging as imaging;

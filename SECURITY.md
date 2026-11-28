@@ -1,6 +1,6 @@
 # Security and privacy
 
-SumMRIse shows the medical images that hospitals give to patients. It is not a medical
+Slicewise shows the medical images that hospitals give to patients. It is not a medical
 device and must not be used for diagnosis.
 
 ## Reporting a vulnerability
@@ -10,7 +10,7 @@ Please report security problems privately through GitHub: on the repository page
 issue for them.
 
 **Never attach real patient images, crash reports from a disc you are not allowed to share,
-or screenshots that show a patient's details.** Describe the problem, the SumMRIse version
+or screenshots that show a patient's details.** Describe the problem, the Slicewise version
 (About ▸ Version), the operating system, and — if it is about a file — how to make such a
 file synthetically. `cargo xtask fixtures <folder>` writes a synthetic disc to start from.
 
@@ -21,7 +21,7 @@ notes and the advisory credit the reporter unless they prefer otherwise.
 
 Only the newest released version receives fixes.
 
-## What SumMRIse promises
+## What Slicewise promises
 
 - **No network access.** The application opens no network connection, and none of its
   code asks for one. As a guard against one arriving with a dependency, CI fails when one
@@ -35,9 +35,9 @@ Only the newest released version receives fixes.
   from the images. The path is kept as it is, so a folder or file named after a person
   keeps that name; the list can be switched off and cleared. The same goes for the log:
   at its default level it names neither patient details nor what was opened.
-- **Crash reports hold no patient data.** If SumMRIse stops because of a fault, it writes a
-  report to `~/Library/Logs/SumMRIse` (macOS), `%LOCALAPPDATA%\SumMRIse\Crash reports`
-  (Windows) or `~/.local/state/summrise/crash-reports` (Linux). It contains the version,
+- **Crash reports hold no patient data.** If Slicewise stops because of a fault, it writes a
+  report to `~/Library/Logs/Slicewise` (macOS), `%LOCALAPPDATA%\Slicewise\Crash reports`
+  (Windows) or `~/.local/state/slicewise/crash-reports` (Linux). It contains the version,
   the system, the time, the place in the source code and the functions that were running —
   never names, IDs, dates of birth, file or folder names, or values read from the images.
   A panic message composed while the program ran is withheld. The five newest reports are

@@ -1,9 +1,9 @@
 //! Printing in the viewer, driven offscreen: the print window with a fake file
 //! chooser and fake print-system scripts in a temporary folder. There is no
-//! printer here, so the job ends in the script. Set `SUMMRISE_SNAPSHOT_DIR` to keep
+//! printer here, so the job ends in the script. Set `SLICEWISE_SNAPSHOT_DIR` to keep
 //! renderings of the window and of composed pages for review.
 //!
-//! The data is the export study of the testkit (`summrise_testkit::export`).
+//! The data is the export study of the testkit (`slicewise_testkit::export`).
 
 // The fake `lp` and `lpstat` are shell scripts: the tests that print run where
 // there are shell scripts, on macOS and Linux. Windows has no `lp` (saved PDFs
@@ -23,16 +23,16 @@ use egui::Theme;
 use egui::accesskit::Role;
 use egui::{Key, Modifiers};
 use egui_kittest::kittest::{NodeT, Queryable, by};
-use summrise_core::Layout;
-use summrise_core::ViewKind;
-use summrise_core::imaging::MprAxis;
-use summrise_core::print::{
+use slicewise_core::Layout;
+use slicewise_core::ViewKind;
+use slicewise_core::imaging::MprAxis;
+use slicewise_core::print::{
     IMAGES_PER_PAGE, PRINT_DPI, PageHeader, PageOrientation, PagePicture, PageSetup, Paper, PrintSystem, TextBitmap,
     TextRaster, compose_page,
 };
-use summrise_testkit::export::{self as fx, LUNG_FOV_MM, LUNG_SIZE, write_export_study};
+use slicewise_testkit::export::{self as fx, LUNG_FOV_MM, LUNG_SIZE, write_export_study};
 #[cfg(unix)]
-use summrise_testkit::{PATIENT_ID, PATIENT_NAME};
+use slicewise_testkit::{PATIENT_ID, PATIENT_NAME};
 
 #[cfg(unix)]
 use super::export_tests::open_loading;
@@ -165,7 +165,7 @@ impl Fixture {
     fn keep_page(&self, plan: &Plan, page: usize, name: &str) {
         if let Some(dir) = snapshot_dir() {
             let image = plan.page(page, &mut PageFonts::new(egui::FontDefinitions::default())).image;
-            let bytes = summrise_core::export::encode(&image, summrise_core::export::ImageFormat::Png).expect("png");
+            let bytes = slicewise_core::export::encode(&image, slicewise_core::export::ImageFormat::Png).expect("png");
             std::fs::create_dir_all(&dir).expect("snapshot dir");
             std::fs::write(dir.join(format!("{name}.png")), bytes).expect("write");
         }
@@ -263,7 +263,7 @@ fn printing_hands_the_pdf_to_lp_on_standard_input() {
     assert!(pdf.starts_with(b"%PDF"), "a PDF on standard input");
     assert_eq!(pdf_pages(&pdf), 7);
     let arguments = std::fs::read_to_string(printer.record("args")).expect("arguments");
-    assert_eq!(arguments.lines().collect::<Vec<_>>(), ["-d", "Home", "-n", "2", "-t", "SumMRIse", "-o", "media=A4"]);
+    assert_eq!(arguments.lines().collect::<Vec<_>>(), ["-d", "Home", "-n", "2", "-t", "Slicewise", "-o", "media=A4"]);
     assert!(f.toasts().iter().any(|t| t == "Sent to Home."), "{:?}", f.toasts());
     assert!(f.exported().is_empty(), "the application wrote no file");
     let plain = String::from_utf8_lossy(&pdf);
@@ -292,9 +292,9 @@ fn a_refused_job_is_reported_and_the_window_stays() {
     // Saving works from there, with the neutral name.
     f.click("Save as PDF…");
     f.run_until("the file", |f| !f.window_open());
-    assert_eq!(*f.chooser.suggested.lock().expect("lock"), ["SumMRIse-CT-S61.pdf"]);
-    assert_eq!(f.exported(), ["SumMRIse-CT-S61.pdf"]);
-    let pdf = std::fs::read(f.out.path().join("SumMRIse-CT-S61.pdf")).expect("file");
+    assert_eq!(*f.chooser.suggested.lock().expect("lock"), ["Slicewise-CT-S61.pdf"]);
+    assert_eq!(f.exported(), ["Slicewise-CT-S61.pdf"]);
+    let pdf = std::fs::read(f.out.path().join("Slicewise-CT-S61.pdf")).expect("file");
     assert_eq!(pdf_pages(&pdf), 1);
     assert!(f.toasts().iter().any(|t| t.starts_with("Saved")), "{:?}", f.toasts());
 }
@@ -319,8 +319,8 @@ fn without_a_print_system_the_pdf_is_saved_and_opened() {
 
     f.click("Save PDF and open…");
     f.run_until("the file", |f| !f.window_open());
-    let saved = f.out.path().join("SumMRIse-CT-S63.pdf");
-    assert_eq!(f.exported(), ["SumMRIse-CT-S63.pdf"]);
+    let saved = f.out.path().join("Slicewise-CT-S63.pdf");
+    assert_eq!(f.exported(), ["Slicewise-CT-S63.pdf"]);
     assert!(std::fs::read(&saved).expect("file").starts_with(b"%PDF"));
     let opened = std::fs::read_to_string(printer.record("opened")).expect("the file was opened");
     assert_eq!(opened.trim(), saved.display().to_string());
@@ -345,7 +345,7 @@ fn a_saved_pdf_opens_in_a_system_reader() {
     f.wait_for_preview();
     f.click("Save as PDF…");
     f.run_until("the file", |f| !f.window_open());
-    let pdf = f.out.path().join("SumMRIse-CT-S61.pdf");
+    let pdf = f.out.path().join("Slicewise-CT-S61.pdf");
     let png = f.out.path().join("first-page.png");
     let output =
         Command::new(sips).args(["-s", "format", "png"]).arg(&pdf).arg("--out").arg(&png).output().expect("sips");
@@ -652,7 +652,7 @@ fn without_a_list_of_printers_the_default_printer_is_tried() {
     f.click_button("Print");
     f.run_until("the job", |f| !f.window_open());
     let arguments = std::fs::read_to_string(printer.record("args")).expect("arguments");
-    assert_eq!(arguments.lines().collect::<Vec<_>>(), ["-n", "1", "-t", "SumMRIse", "-o", "media=A4"]);
+    assert_eq!(arguments.lines().collect::<Vec<_>>(), ["-n", "1", "-t", "Slicewise", "-o", "media=A4"]);
 }
 
 /// Every sheet in the window ends in as many pages as it says.
@@ -705,7 +705,7 @@ fn text_on_pages_comes_from_the_fonts_of_the_interface() {
         patient: Vec::new(),
     };
     let picture = PagePicture {
-        picture: summrise_core::export::Picture { width: 64, height: 64, rgb: vec![90; 64 * 64 * 3] },
+        picture: slicewise_core::export::Picture { width: 64, height: 64, rgb: vec![90; 64 * 64 * 3] },
         mm_per_pixel: Some(3.75),
         letters: None,
         number: "Изображение 12 / 60".to_owned(),
@@ -716,7 +716,7 @@ fn text_on_pages_comes_from_the_fonts_of_the_interface() {
     let top = &page.image.rgb[..300 * page.image.width * 3];
     assert!(top.iter().filter(|v| **v < 100).count() > 2000, "the header is printed");
     if let Some(dir) = snapshot_dir() {
-        let bytes = summrise_core::export::encode(&page.image, summrise_core::export::ImageFormat::Png).expect("png");
+        let bytes = slicewise_core::export::encode(&page.image, slicewise_core::export::ImageFormat::Png).expect("png");
         std::fs::create_dir_all(&dir).expect("snapshot dir");
         std::fs::write(dir.join("print-page-cyrillic.png"), bytes).expect("write");
     }

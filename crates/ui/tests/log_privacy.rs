@@ -11,9 +11,9 @@ use std::time::{Duration, Instant};
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
 use log::{Level, LevelFilter, Log, Metadata, Record};
-use summrise_core::dicom::{Progress, scan};
-use summrise_testkit::{PATIENT_ID, PATIENT_NAME, PhantomOptions, write_phantom_study};
-use summrise_ui::{AppOptions, SumMRIseApp};
+use slicewise_core::dicom::{Progress, scan};
+use slicewise_testkit::{PATIENT_ID, PATIENT_NAME, PhantomOptions, write_phantom_study};
+use slicewise_ui::{AppOptions, SlicewiseApp};
 
 /// Keeps every record.
 struct Capture(Mutex<Vec<(Level, String)>>);
@@ -25,7 +25,7 @@ impl Log for Capture {
 
     fn log(&self, record: &Record<'_>) {
         // The application's own lines, as its default filter keeps them.
-        if record.target().starts_with("summrise") {
+        if record.target().starts_with("slicewise") {
             self.0.lock().expect("records").push((record.level(), record.args().to_string()));
         }
     }
@@ -49,7 +49,7 @@ fn the_default_log_names_neither_the_patient_nor_what_was_opened() {
     let open = Some(folder.clone());
     let mut harness = Harness::builder()
         .with_size([1280.0, 800.0])
-        .build_eframe(move |cc| SumMRIseApp::new(cc, AppOptions { open, ..AppOptions::default() }));
+        .build_eframe(move |cc| SlicewiseApp::new(cc, AppOptions { open, ..AppOptions::default() }));
     let start = Instant::now();
     while harness.query_all_by_label_contains("CT CHEST").next().is_none() {
         assert!(start.elapsed() < Duration::from_secs(60), "the study did not open");

@@ -1,6 +1,6 @@
 ## Context
 
-A complete series that forms a regular volume is available as `summrise_imaging::Volume`
+A complete series that forms a regular volume is available as `slicewise_imaging::Volume`
 (geometry plus one reference-counted `VoxelBuffer` per slice, shared with the loaded
 images). Reformats resample it on a plane (`reslice_plane`) and the viewer draws the
 result through `Placement`, with edge letters from the patient directions of
@@ -25,7 +25,7 @@ runs on `Job`s that wake the UI when done.
 
 ## Decisions
 
-### D1 — CPU ray casting in `summrise-imaging` (binding)
+### D1 — CPU ray casting in `slicewise-imaging` (binding)
 `crates/imaging/src/render3d.rs` holds the whole renderer: no UI and no GPU code, no
 new dependency (glam and rayon are already used by the crate). It runs in parallel over
 the rows of the picture with rayon; every pixel is computed on its own with the same
@@ -149,7 +149,7 @@ skipping and every skipped sample contributes nothing: the picture is bit-identi
 and 1.2 MB.
 
 ### D4 — Quick and full pictures, latest wins (binding)
-`summrise_core::refinement::Progressive` decides frame by frame, without threads or
+`slicewise_core::refinement::Progressive` decides frame by frame, without threads or
 clocks (so its tests do not depend on time):
 - a changed request (camera, style or size) gets a preview at once; any full picture in
   progress is no longer wanted;
@@ -199,7 +199,7 @@ previews of 256 pixels 12.5–13.3 ms and 24.5–26.0 ms, full pictures 222–30
 early termination a full picture of 512 pixels of the 512 × 512 CT takes 37.9 ms (Bone)
 and 23.7 ms (MIP) instead of 13.2 and 19.5 ms. The measurement is the ignored test
 `render3d::tests::timing`
-(`cargo test --release -p summrise-imaging --lib timing -- --ignored --nocapture`).
+(`cargo test --release -p slicewise-imaging --lib timing -- --ignored --nocapture`).
 
 ### D5 — Sampling without copying (binding)
 `RenderVolume::new` keeps a clone of the `Volume`, which shares the slices

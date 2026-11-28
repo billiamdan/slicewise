@@ -4,17 +4,17 @@
 //! fused, and the inspector's section on uptake values.
 //!
 //! Uptake values themselves (SUVbw and why it is sometimes refused) come from
-//! `summrise_dicom::pet`; the series store applies the factor, so everything
+//! `slicewise_dicom::pet`; the series store applies the factor, so everything
 //! here already sees SUV. Fusion is positional only: a PET is offered over a
 //! CT or MR of the same study that records the same Frame of Reference UID,
 //! and nothing is registered (`openspec/changes/pet-support/design.md`).
 
 use std::borrow::Cow;
 
-use summrise_dicom::format::{self, number};
-use summrise_dicom::{PetHeader, SUV_UNIT, Series, SummaryRow, SummarySection, SuvBasis, SuvRefusal, SuvScale};
-use summrise_i18n::tr;
-use summrise_imaging::{Colormap, OverlayLook, PresetSource, Window, WindowPreset};
+use slicewise_dicom::format::{self, number};
+use slicewise_dicom::{PetHeader, SUV_UNIT, Series, SummaryRow, SummarySection, SuvBasis, SuvRefusal, SuvScale};
+use slicewise_i18n::tr;
+use slicewise_imaging::{Colormap, OverlayLook, PresetSource, Window, WindowPreset};
 
 use crate::series::SeriesData;
 use crate::session::SeriesKey;
@@ -254,7 +254,7 @@ pub fn uptake_section(series: &Series, data: &SeriesData, hide_patient: bool) ->
 
     let shown = match outcome {
         Ok(SuvScale { basis: SuvBasis::Computed { .. }, .. }) => {
-            tr!("SUV (standardised uptake value by body weight), computed by SumMRIse; approximate").to_owned()
+            tr!("SUV (standardised uptake value by body weight), computed by Slicewise; approximate").to_owned()
         }
         Ok(SuvScale { basis: SuvBasis::Stored, .. }) => {
             tr!("SUV, as stored in the images by the scanner or a workstation (g/ml)").to_owned()
@@ -345,9 +345,9 @@ fn duration_text(seconds: f64) -> String {
 
 #[cfg(test)]
 mod tests {
-    use summrise_dicom::{Progress, StudyIndex, scan};
-    use summrise_imaging::Volume;
-    use summrise_testkit::pet::{self as phantom, PetStudyOptions, write_pet_study};
+    use slicewise_dicom::{Progress, StudyIndex, scan};
+    use slicewise_imaging::Volume;
+    use slicewise_testkit::pet::{self as phantom, PetStudyOptions, write_pet_study};
 
     use super::*;
     use crate::series::testing::load;
@@ -378,7 +378,7 @@ mod tests {
         assert_eq!((presets[1].window.low(), presets[1].window.high()), (0.0, 7.0));
         // The hot sphere is SUV 5 in the volume, and the full range reaches it.
         let volume: &Volume = pet.volume().expect("volume");
-        let at_marker = summrise_imaging::fusion::sample_at(volume, summrise_testkit::MARKER_POSITION.into());
+        let at_marker = slicewise_imaging::fusion::sample_at(volume, slicewise_testkit::MARKER_POSITION.into());
         assert!(at_marker.is_some_and(|v| (v - 5.0).abs() < 1e-3), "{at_marker:?}");
         let (lo, hi) = pet.value_range();
         assert!(lo == 0.0 && (hi - 5.0).abs() < 1e-3, "{lo} … {hi}");
@@ -522,7 +522,7 @@ mod tests {
         if let Some(header) = stored.pet.as_mut() {
             header.units = Some("GML".to_owned());
         }
-        let planned = SeriesData::new(summrise_dicom::plan_series(&stored));
+        let planned = SeriesData::new(slicewise_dicom::plan_series(&stored));
         assert_eq!(planned.units(), Some("SUV"));
         let section = uptake_section(&stored, &planned, false).expect("section");
         assert_eq!(
@@ -541,9 +541,9 @@ mod tests {
         assert_eq!(pet.units(), Some("Bq/ml"));
         assert_eq!(refusal(&pet), Some(&SuvRefusal::WeightMissing));
         assert!(ViewState::presets(&pet).iter().all(|p| !p.name.starts_with("SUV")), "no uptake windows");
-        let at_marker = summrise_imaging::fusion::sample_at(
+        let at_marker = slicewise_imaging::fusion::sample_at(
             pet.volume().expect("volume"),
-            summrise_testkit::MARKER_POSITION.into(),
+            slicewise_testkit::MARKER_POSITION.into(),
         )
         .expect("inside");
         assert_eq!(value_text(pet.units(), f64::from(at_marker)), "13214.3 Bq/ml");
@@ -559,7 +559,7 @@ mod tests {
     fn progressive_loading_equals_load_series_in_suv() {
         use std::time::{Duration, Instant};
 
-        use summrise_dicom::{LoadedSeries, load_series};
+        use slicewise_dicom::{LoadedSeries, load_series};
 
         use crate::session::Session;
 
@@ -606,9 +606,9 @@ mod tests {
     /// reformat through the marker and on a tilted plane.
     #[test]
     fn the_pet_maximum_lies_on_the_ct_marker_in_every_view() {
-        use summrise_imaging::fusion::{resample, sample_at};
-        use summrise_imaging::{DVec3, MprAxis, PixelGrid, reslice_plane};
-        use summrise_testkit::{CT_MARKER_HU, MARKER_POSITION, PhantomOptions};
+        use slicewise_imaging::fusion::{resample, sample_at};
+        use slicewise_imaging::{DVec3, MprAxis, PixelGrid, reslice_plane};
+        use slicewise_testkit::{CT_MARKER_HU, MARKER_POSITION, PhantomOptions};
 
         let ct_options = PhantomOptions { ct_size: 96, ct_slices: 48, ..PhantomOptions::small() };
         let (_dir, index) = pet_study(&PetStudyOptions { ct: ct_options, ..PetStudyOptions::default() });
@@ -643,7 +643,7 @@ mod tests {
                 (d.dot(plane.col_dir) / plane.row_spacing).round() as usize,
             )
         };
-        let summrise_dicom::FrameRef::Gray { data, width, .. } = ct_frame else { panic!("grey CT") };
+        let slicewise_dicom::FrameRef::Gray { data, width, .. } = ct_frame else { panic!("grey CT") };
         assert_eq!(f64::from(data.get(y * width as usize + x)), CT_MARKER_HU, "the CT marker is there too");
 
         // Every reformat through the crosshair on the marker, untilted and tilted by 30°.

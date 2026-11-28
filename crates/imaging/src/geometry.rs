@@ -6,7 +6,7 @@
 
 use glam::DVec3;
 use serde::{Deserialize, Serialize};
-use summrise_i18n::tr;
+use slicewise_i18n::tr;
 
 /// Geometry of a single 2-D image in patient space.
 #[derive(Debug, Clone, Copy, PartialEq)]

@@ -1,6 +1,6 @@
 //! PET in the viewer — uptake values, colour maps and the PET drawn over the
 //! CT — driven offscreen through the keyboard, the pointer and the toolbar
-//! menu. Set `SUMMRISE_SNAPSHOT_DIR` to keep renderings (`pet-*.png`).
+//! menu. Set `SLICEWISE_SNAPSHOT_DIR` to keep renderings (`pet-*.png`).
 //!
 //! The data is the PET study of the testkit: the phantom CT with its 300 HU
 //! marker at L 40, A 35, S 50 mm and, in the CT's Frame of Reference, a PET
@@ -15,14 +15,14 @@ use egui::accesskit::Role;
 use egui::{Key, Pos2, Rect, Theme};
 use egui_kittest::Harness;
 use egui_kittest::kittest::{NodeT, Queryable};
-use summrise_core::dicom::{DecodedInstance, DicomError, InstanceHeader, Media, Progress, scan};
-use summrise_core::imaging::{Colormap, DVec3, Look};
-use summrise_core::{
+use slicewise_core::dicom::{DecodedInstance, DicomError, InstanceHeader, Media, Progress, scan};
+use slicewise_core::imaging::{Colormap, DVec3, Look};
+use slicewise_core::{
     DicomFiles, ImageSource, Layout, OverlayStatus, SeriesData, SeriesKey, Session, Settings, ViewKind, ViewState,
     Waker,
 };
-use summrise_testkit::pet::{self as phantom, PetStudyOptions, write_pet_study};
-use summrise_testkit::{MARKER_POSITION, PhantomOptions};
+use slicewise_testkit::pet::{self as phantom, PetStudyOptions, write_pet_study};
+use slicewise_testkit::{MARKER_POSITION, PhantomOptions};
 
 use super::Viewer;
 use crate::app::{Action, Toasts};
@@ -50,7 +50,7 @@ struct Fixture {
 }
 
 fn snapshot_dir() -> Option<PathBuf> {
-    std::env::var_os("SUMMRISE_SNAPSHOT_DIR").map(PathBuf::from)
+    std::env::var_os("SLICEWISE_SNAPSHOT_DIR").map(PathBuf::from)
 }
 
 fn marker() -> DVec3 {
@@ -319,7 +319,7 @@ fn f_draws_the_pet_over_the_ct_and_the_read_out_shows_both_values() {
     f.steps(4);
     assert_eq!(f.viewer().layout, Layout::Mpr);
     let coronal = f.viewport("Coronal");
-    let at_marker = f.on_screen(CT, ViewKind::Mpr(summrise_core::imaging::MprAxis::Coronal), coronal, marker());
+    let at_marker = f.on_screen(CT, ViewKind::Mpr(slicewise_core::imaging::MprAxis::Coronal), coronal, marker());
     let read_out = f.read_out_at(at_marker);
     assert!(read_out.contains("CT 300 HU · PET SUV 5"), "both values in the coronal reformat: {read_out}");
     f.snapshot("pet-7-ct-with-pet-overlay-mpr");

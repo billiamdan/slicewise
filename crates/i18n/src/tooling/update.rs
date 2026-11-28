@@ -42,13 +42,13 @@ pub fn header(language: Option<&Language>) -> Entry {
     let rule = plural_rule(language.map_or(ENGLISH.code, |l| l.code));
     let mut comments = match language {
         Some(language) => vec![
-            format!("{} translations of SumMRIse.", language.english_name),
+            format!("{} translations of Slicewise.", language.english_name),
             "Brought up to date with the source code by `cargo xtask i18n`; translators fill in the msgstr lines."
                 .to_owned(),
             "Rules for translators: design.md of the OpenSpec change `translations`.".to_owned(),
         ],
         None => vec![
-            "Template of the messages of SumMRIse, written by `cargo xtask i18n`.".to_owned(),
+            "Template of the messages of Slicewise, written by `cargo xtask i18n`.".to_owned(),
             "Do not edit: the PO files of the languages are brought up to date from the source code.".to_owned(),
         ],
     };
@@ -57,7 +57,7 @@ pub fn header(language: Option<&Language>) -> Entry {
         comments.push(format!("Plural forms: {}.", forms.join("; ")));
     }
     let fields = [
-        ("Project-Id-Version", "SumMRIse"),
+        ("Project-Id-Version", "Slicewise"),
         ("Language", language.map_or("", |l| l.code)),
         ("MIME-Version", "1.0"),
         ("Content-Type", "text/plain; charset=UTF-8"),

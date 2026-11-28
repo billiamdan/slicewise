@@ -14,7 +14,7 @@ use dicom_core::Tag;
 use dicom_object::{DefaultDicomObject, InMemDicomObject};
 use dicom_pixeldata::PixelDecoder;
 use log::debug;
-use summrise_imaging::GraphicsPlane;
+use slicewise_imaging::GraphicsPlane;
 
 use crate::attrs;
 use crate::pixels::Layout;

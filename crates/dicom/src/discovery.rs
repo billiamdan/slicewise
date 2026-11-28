@@ -15,7 +15,7 @@ use std::path::{Path, PathBuf};
 
 use dicom_dictionary_std::tags;
 use log::{debug, warn};
-use summrise_i18n::{tr, tr_n};
+use slicewise_i18n::{tr, tr_n};
 use walkdir::WalkDir;
 
 use crate::attrs;

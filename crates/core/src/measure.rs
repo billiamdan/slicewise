@@ -5,17 +5,17 @@
 //! a position in the patient, and in pixels otherwise (D1). [`Measurements`]
 //! is part of the viewing state of a series, so it lives as long as the study
 //! is open and is never written anywhere (D7). The maths is in
-//! `summrise_imaging::measure`; the pointer and the drawing are in `ui`, which
+//! `slicewise_imaging::measure`; the pointer and the drawing are in `ui`, which
 //! speaks to this module in pixels of the picture (fractional, with pixel
 //! centres at whole numbers), whatever its zoom and display orientation.
 
 use serde::{Deserialize, Serialize};
-use summrise_dicom::FrameRef;
-use summrise_dicom::format::number;
-use summrise_i18n::{tr, tr_ctx, tr_n};
-use summrise_imaging::fusion::PixelGrid;
-use summrise_imaging::measure::{Region, RegionShape, RegionStatistics, angle_degrees, distance, region_statistics};
-use summrise_imaging::{
+use slicewise_dicom::FrameRef;
+use slicewise_dicom::format::number;
+use slicewise_i18n::{tr, tr_ctx, tr_n};
+use slicewise_imaging::fusion::PixelGrid;
+use slicewise_imaging::measure::{Region, RegionShape, RegionStatistics, angle_degrees, distance, region_statistics};
+use slicewise_imaging::{
     Calibration, DVec3, ImagePlane, MprExtent, MprImage, Padding, PlaneBasis, SlabMode, VolumeGeometry, VoxelBuffer,
 };
 
@@ -746,10 +746,10 @@ fn moved(measurement: &Measurement, picture: &Picture, edit: &Edit, at: (f64, f6
 
 #[cfg(test)]
 mod tests {
-    use summrise_dicom::{Progress, plan_series, scan};
-    use summrise_imaging::{MprAxis, Slab, reslice_plane};
-    use summrise_testkit::measure::{self as phantoms, write_measure_study};
-    use summrise_testkit::{CT_SOFT_TISSUE_HU, MARKER_POSITION, MARKER_RADIUS_MM, PhantomOptions};
+    use slicewise_dicom::{Progress, plan_series, scan};
+    use slicewise_imaging::{MprAxis, Slab, reslice_plane};
+    use slicewise_testkit::measure::{self as phantoms, write_measure_study};
+    use slicewise_testkit::{CT_SOFT_TISSUE_HU, MARKER_POSITION, MARKER_RADIUS_MM, PhantomOptions};
 
     use super::*;
     use crate::series::testing::{fill_from_disc, load, phantom};
@@ -848,14 +848,14 @@ mod tests {
         assert_eq!(lines(&store, wide, &picture)[0], "Area 25.0 cm²");
     }
 
-    fn study() -> (tempfile::TempDir, summrise_dicom::StudyIndex) {
+    fn study() -> (tempfile::TempDir, slicewise_dicom::StudyIndex) {
         let dir = tempfile::tempdir().expect("tempdir");
         write_measure_study(dir.path()).expect("fixture");
         let index = scan(dir.path(), &Progress::new()).expect("scan");
         (dir, index)
     }
 
-    fn picture_of(series: &SeriesData, meta: &summrise_dicom::Series, index: usize) -> Picture {
+    fn picture_of(series: &SeriesData, meta: &slicewise_dicom::Series, index: usize) -> Picture {
         let info = &series.frames()[index];
         let calibration = meta.instances[info.instance].calibration;
         Picture::acquired(index, (info.width, info.height), info.plane.as_ref(), info.pixel_spacing, calibration)
@@ -953,9 +953,9 @@ mod tests {
     #[test]
     fn padding_is_left_out_of_the_statistics() {
         let dir = tempfile::tempdir().expect("tempdir");
-        summrise_testkit::fidelity::write_fidelity_study(dir.path()).expect("fixture");
+        slicewise_testkit::fidelity::write_fidelity_study(dir.path()).expect("fixture");
         let index = scan(dir.path(), &Progress::new()).expect("scan");
-        let meta = &index.studies[0].series[summrise_testkit::fidelity::PADDED_CT];
+        let meta = &index.studies[0].series[slicewise_testkit::fidelity::PADDED_CT];
         let data = load(meta);
         let picture = picture_of(&data, meta, 0);
         let values = Values::of_frame(&data, 0);
@@ -970,7 +970,7 @@ mod tests {
         assert!(readout.lines[2].starts_with("Min -1000 HU"), "{:?}", readout.lines);
         let inside = (0..64u32)
             .flat_map(|y| (0..64u32).map(move |x| (x, y)))
-            .filter(|&(x, y)| !summrise_testkit::fidelity::padded_ct_is_padding(x, y))
+            .filter(|&(x, y)| !slicewise_testkit::fidelity::padded_ct_is_padding(x, y))
             .count();
         assert_eq!(readout.details[1], format!("Values of {inside} pixels."));
         assert_eq!(readout.details[2], format!("{} pixels outside the scanned area are left out.", 64 * 64 - inside));
@@ -979,11 +979,11 @@ mod tests {
     #[test]
     fn statistics_of_a_pet_are_in_suv_and_of_a_ct_under_a_pet_in_hu() {
         let dir = tempfile::tempdir().expect("tempdir");
-        let options = summrise_testkit::pet::PetStudyOptions::default();
-        summrise_testkit::pet::write_pet_study(dir.path(), &options).expect("fixture");
+        let options = slicewise_testkit::pet::PetStudyOptions::default();
+        slicewise_testkit::pet::write_pet_study(dir.path(), &options).expect("fixture");
         let index = scan(dir.path(), &Progress::new()).expect("scan");
         let series = &index.studies[0].series;
-        let pet = load(&series[summrise_testkit::pet::PET]);
+        let pet = load(&series[slicewise_testkit::pet::PET]);
         // A region in the hot sphere (SUV 5) at the marker position.
         let slice = (0..pet.len())
             .min_by_key(|&i| {
@@ -991,7 +991,7 @@ mod tests {
                 ((z - MARKER_POSITION[2]).abs() * 100.0) as i64
             })
             .expect("images");
-        let picture = picture_of(&pet, &series[summrise_testkit::pet::PET], slice);
+        let picture = picture_of(&pet, &series[slicewise_testkit::pet::PET], slice);
         let marker = picture.to_pixel(DVec3::from_array(MARKER_POSITION));
         let a = (marker.0 - 1.0, marker.1 - 1.0);
         let b = (marker.0 + 1.0, marker.1 + 1.0);
@@ -1001,8 +1001,8 @@ mod tests {
         assert!(readout.lines[1].starts_with("Mean SUV 5"), "{:?}", readout.lines);
 
         // The CT shown under a PET: statistics of the CT, in its unit.
-        let ct = load(&series[summrise_testkit::pet::CT]);
-        let picture = picture_of(&ct, &series[summrise_testkit::pet::CT], 0);
+        let ct = load(&series[slicewise_testkit::pet::CT]);
+        let picture = picture_of(&ct, &series[slicewise_testkit::pet::CT], 0);
         let id = draw(&mut store, MeasureKind::Rectangle, &picture, (0.0, 0.0), (3.0, 3.0));
         let readout = item(&store, id).readout(&picture, &Values::of_frame(&ct, 0), ct.units());
         assert_eq!(readout.lines[1], "Mean -1000 HU · SD 0 HU");
@@ -1023,7 +1023,7 @@ mod tests {
             mr_size: 16,
             ..PhantomOptions::default()
         };
-        summrise_testkit::write_phantom_study(dir.path(), &options).expect("fixture");
+        slicewise_testkit::write_phantom_study(dir.path(), &options).expect("fixture");
         let index = scan(dir.path(), &Progress::new()).expect("scan");
         let meta = &index.studies[0].series[0];
         let data = SeriesData::new(plan_series(meta));
@@ -1082,9 +1082,9 @@ mod tests {
     #[test]
     fn a_measurement_stays_on_its_image_whichever_set_it_is_in() {
         let dir = tempfile::tempdir().expect("tempdir");
-        summrise_testkit::stacks::write_stacks_study(dir.path()).expect("fixture");
+        slicewise_testkit::stacks::write_stacks_study(dir.path()).expect("fixture");
         let index = scan(dir.path(), &Progress::new()).expect("scan");
-        let meta = &index.studies[0].series[summrise_testkit::stacks::DYNAMIC];
+        let meta = &index.studies[0].series[slicewise_testkit::stacks::DYNAMIC];
         let data = load(meta);
         assert!(data.stack_count() > 1);
         let mut state = ViewState::new(&data);
