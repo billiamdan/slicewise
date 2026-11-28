@@ -11,6 +11,19 @@ must not be used for diagnosis.
 
 ## [Unreleased]
 
+### Added
+
+- **A native menu bar on macOS** — Slicewise, File, View, Window and Help — with the same
+  commands and shortcuts as the window: Open folder or disc… (⌘O), Open archive or disc
+  image… (⇧⌘O), Close study, the series browser (⌘B), image information (⌘I) and
+  annotations with check marks, Settings… (⌘,) and About (F1), in the language of the
+  interface (`macos-integration`).
+- **Open from Finder and the Dock on macOS**: drop a disc, a folder, a DICOMDIR or a DICOM
+  file on the Slicewise icon in the Dock, or choose Slicewise under "Open With" (directly for
+  folders and `.dcm` files, under "Other…" for DICOMDIR and files without an extension).
+  This works whether Slicewise is running or not; a disc opened while a study is shown
+  replaces it (`macos-integration`).
+
 ## [0.3.0] — 2026-11-28
 
 The first version with downloadable packages.
