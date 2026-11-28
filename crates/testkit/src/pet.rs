@@ -300,7 +300,7 @@ mod tests {
     /// A fresh folder in the temporary directory (the testkit has no
     /// dependency on `tempfile`).
     fn tempfile_dir(name: &str) -> std::path::PathBuf {
-        let dir = std::env::temp_dir().join(format!("summrise-testkit-{name}-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("slicewise-testkit-{name}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         dir
     }

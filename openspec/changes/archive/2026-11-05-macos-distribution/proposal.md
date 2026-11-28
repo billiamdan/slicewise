@@ -7,8 +7,8 @@ Macs and passes Gatekeeper.
 
 ## What Changes
 
-- `cargo xtask bundle-macos` builds `SumMRIse.app` (Info.plist with bundle id
-  `com.summrise.Viewer`, version from the workspace, minimum macOS 11, icon, PkgInfo).
+- `cargo xtask bundle-macos` builds `Slicewise.app` (Info.plist with bundle id
+  `com.slicewise.Viewer`, version from the workspace, minimum macOS 11, icon, PkgInfo).
 - `--universal` builds `aarch64` + `x86_64` and merges them with `lipo`
   (`MACOSX_DEPLOYMENT_TARGET=11.0`).
 - Code signing with hardened runtime: ad-hoc by default, Developer ID with

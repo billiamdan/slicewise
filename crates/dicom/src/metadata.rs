@@ -8,8 +8,8 @@ use dicom_core::value::{PrimitiveValue, Value};
 use dicom_core::{Tag, VR};
 use dicom_dictionary_std::{StandardDataDictionary, tags};
 use dicom_object::InMemDicomObject;
-use summrise_i18n::{tr, tr_ctx, tr_n};
-use summrise_imaging::{AnatomicalPlane, DVec3};
+use slicewise_i18n::{tr, tr_ctx, tr_n};
+use slicewise_imaging::{AnatomicalPlane, DVec3};
 
 use crate::attrs;
 use crate::error::{DicomError, Result};
@@ -430,8 +430,8 @@ pub fn summarize(obj: &InMemDicomObject, transfer_syntax: &str) -> Vec<SummarySe
             tr!(
                 "{plane} (rows toward {row}, columns toward {column})",
                 plane = plane,
-                row = summrise_imaging::orientation_label(row),
-                column = summrise_imaging::orientation_label(col)
+                row = slicewise_imaging::orientation_label(row),
+                column = slicewise_imaging::orientation_label(col)
             )
         }),
     );
@@ -494,10 +494,11 @@ pub fn summarize(obj: &InMemDicomObject, transfer_syntax: &str) -> Vec<SummarySe
             .or_else(|| attrs::text(obj, tags::LOSSY_IMAGE_COMPRESSION).map(|_| tr!("No").to_owned())),
     );
     r.of(
-        summrise_i18n::tr!("Burned-in text"),
+        slicewise_i18n::tr!("Burned-in text"),
         tags::BURNED_IN_ANNOTATION,
         attrs::text(obj, tags::BURNED_IN_ANNOTATION).map(|v| {
-            if v.eq_ignore_ascii_case("YES") { summrise_i18n::tr!("Yes") } else { summrise_i18n::tr!("No") }.to_owned()
+            if v.eq_ignore_ascii_case("YES") { slicewise_i18n::tr!("Yes") } else { slicewise_i18n::tr!("No") }
+                .to_owned()
         }),
     );
     // Translators: DICOM terms (transfer syntax: how the pixels are encoded; SOP class: the kind of object).
@@ -536,7 +537,7 @@ fn date_time(obj: &InMemDicomObject, date_tag: Tag, time_tag: Tag) -> Option<Str
 mod tests {
     use super::*;
 
-    /// The explanations of `summrise_core::guide` are looked up by these
+    /// The explanations of `slicewise_core::guide` are looked up by these
     /// keys: the spelling of the dictionary keywords is part of the contract.
     #[test]
     fn row_keys_are_dictionary_keywords() {

@@ -9,8 +9,8 @@
 
 use egui::epaint::{Mesh, Vertex};
 use egui::{Color32, Painter, Pos2, Rect, Shape, TextureId, Vec2, pos2, vec2};
-use summrise_core::imaging::EdgeLabels;
-use summrise_core::{DisplayOrientation, ViewTransform};
+use slicewise_core::imaging::EdgeLabels;
+use slicewise_core::{DisplayOrientation, ViewTransform};
 
 use crate::render::Displayed;
 
@@ -97,7 +97,7 @@ impl Placement {
 
 #[cfg(test)]
 mod tests {
-    use summrise_core::imaging::ImagePlane;
+    use slicewise_core::imaging::ImagePlane;
 
     use super::*;
 

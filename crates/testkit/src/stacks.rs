@@ -386,7 +386,7 @@ mod tests {
 
     #[test]
     fn writes_seven_series_with_their_images() {
-        let dir = std::env::temp_dir().join(format!("summrise-testkit-stacks-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("slicewise-testkit-stacks-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         let study = write_stacks_study(&dir).expect("fixture");
         let counts: Vec<usize> = study.series.iter().map(|s| s.files.len()).collect();

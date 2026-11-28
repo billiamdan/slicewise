@@ -11,9 +11,9 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::mpsc::{self, Receiver, TryRecvError};
 use std::sync::{Arc, Condvar, Mutex, MutexGuard, PoisonError};
 
-use summrise_i18n::tr;
+use slicewise_i18n::tr;
 
-use summrise_dicom::{
+use slicewise_dicom::{
     DecodedInstance, DicomError, FrameInfo, InstanceHeader, Media, Progress, ProgressSnapshot, Series,
 };
 
@@ -35,7 +35,7 @@ impl<T: Send + 'static> Job<T> {
         let progress = Progress::new();
         let (tx, rx) = mpsc::channel();
         let worker_progress = progress.clone();
-        let spawned = std::thread::Builder::new().name(format!("summrise-{name}")).spawn(move || {
+        let spawned = std::thread::Builder::new().name(format!("slicewise-{name}")).spawn(move || {
             let result = crate::crash::watch(|| work(&worker_progress));
             let _ = tx.send(result);
             if let Some(wake) = waker {
@@ -95,7 +95,7 @@ impl<T: Send + 'static> Stream<T> {
         let progress = Progress::new();
         let (tx, rx) = mpsc::channel();
         let worker_progress = progress.clone();
-        let spawned = std::thread::Builder::new().name(format!("summrise-{name}")).spawn(move || {
+        let spawned = std::thread::Builder::new().name(format!("slicewise-{name}")).spawn(move || {
             let emit = |item: T| {
                 let _ = tx.send(item);
                 if let Some(wake) = &waker {
@@ -144,11 +144,11 @@ pub struct DicomFiles;
 
 impl ImageSource for DicomFiles {
     fn read(&self, media: &Media, header: &InstanceHeader) -> Result<Vec<u8>, DicomError> {
-        summrise_dicom::read_instance(media, header)
+        slicewise_dicom::read_instance(media, header)
     }
 
     fn decode(&self, _header: &InstanceHeader, bytes: Vec<u8>) -> Result<DecodedInstance, DicomError> {
-        summrise_dicom::decode_instance(bytes)
+        slicewise_dicom::decode_instance(bytes)
     }
 }
 
@@ -184,7 +184,7 @@ impl Decoders {
             .filter_map(|i| {
                 rayon::ThreadPoolBuilder::new()
                     .num_threads(1)
-                    .thread_name(move |_| format!("summrise-decode-{i}"))
+                    .thread_name(move |_| format!("slicewise-decode-{i}"))
                     .panic_handler(|_| {
                         log::error!("a decoding task panicked");
                         crate::crash::flush_held(false);
@@ -425,7 +425,7 @@ impl SeriesLoader {
         let shared = Arc::new(Shared { data, media, control: Mutex::new(control), changed: Condvar::new(), waker });
         let coordinator = shared.clone();
         let spawned = std::thread::Builder::new()
-            .name("summrise-load".to_owned())
+            .name("slicewise-load".to_owned())
             .spawn(move || crate::crash::watch(|| coordinate(&coordinator, &series, &source, decoders.as_deref())));
         if let Err(e) = spawned {
             log::error!("failed to spawn the loader thread: {e}");
@@ -481,7 +481,7 @@ impl Drop for SeriesLoader {
 
 /// Runs one step of an image source; a panic inside it becomes a failed image.
 fn guarded<T>(step: impl FnOnce() -> Result<T, DicomError>) -> Result<T, String> {
-    summrise_dicom::panics::catch(step)
+    slicewise_dicom::panics::catch(step)
         .unwrap_or_else(|_| Err(DicomError::Image(tr!("the image source panicked").to_owned())))
         .map_err(|e| e.to_string())
 }
@@ -579,7 +579,7 @@ pub(crate) mod testing {
     use std::sync::{Arc, Mutex};
     use std::time::Duration;
 
-    use summrise_dicom::{DecodedInstance, DicomError, InstanceHeader, Media};
+    use slicewise_dicom::{DecodedInstance, DicomError, InstanceHeader, Media};
 
     use super::{DicomFiles, ImageSource};
 
@@ -662,8 +662,8 @@ mod tests {
     use std::sync::atomic::AtomicBool;
     use std::time::{Duration, Instant};
 
-    use summrise_dicom::plan_series;
-    use summrise_testkit::PhantomOptions;
+    use slicewise_dicom::plan_series;
+    use slicewise_testkit::PhantomOptions;
 
     use super::testing::SlowSource;
     use super::*;
@@ -807,7 +807,7 @@ mod tests {
             (0..4).map(|_| started.recv_timeout(Duration::from_secs(30)).expect("all four run at once")).collect();
         finish.store(true, Ordering::SeqCst);
         threads.sort();
-        let expected: Vec<Option<String>> = (0..4).map(|i| Some(format!("summrise-decode-{i}"))).collect();
+        let expected: Vec<Option<String>> = (0..4).map(|i| Some(format!("slicewise-decode-{i}"))).collect();
         assert_eq!(threads, expected);
         // A task that panics takes neither its thread nor the process down.
         decoders.spawn(|| panic!("deliberate panic in a test: the decoder thread must survive it"));

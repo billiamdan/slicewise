@@ -12,10 +12,10 @@
 //! live in `Study::patient`), so the guide cannot depend on who the patient
 //! is and reads the same with privacy mode on or off.
 
-use summrise_dicom::format::number;
-use summrise_dicom::{Acquisition, Series, StackKind};
-use summrise_i18n::{tr, tr_n};
-use summrise_imaging::{AnatomicalPlane, DVec3, PresetSource, WindowPreset};
+use slicewise_dicom::format::number;
+use slicewise_dicom::{Acquisition, Series, StackKind};
+use slicewise_i18n::{tr, tr_n};
+use slicewise_imaging::{AnatomicalPlane, DVec3, PresetSource, WindowPreset};
 
 // ---------------------------------------------------------------------------
 // Series description
@@ -631,9 +631,9 @@ fn plane_statement(series: &Series) -> Option<&'static str> {
 }
 
 /// What the stacks of a series that holds several sets of images at the same
-/// slice positions are (`summrise_dicom::Stacks`); `None` when it holds one.
+/// slice positions are (`slicewise_dicom::Stacks`); `None` when it holds one.
 fn stacks_statement(series: &Series) -> Option<Statement> {
-    let stacks = summrise_dicom::series_stacks(series)?;
+    let stacks = slicewise_dicom::series_stacks(series)?;
     let n = stacks.count();
     let (text, basis) = match stacks.kind {
         StackKind::TimePoint => (
@@ -878,7 +878,7 @@ pub const EXPLAINED_PARAMETERS: &[&str] = &[
 ];
 
 /// One or two plain sentences about the inspector row with this key (see
-/// `summrise_dicom::SummaryRow::key`), including what its unit means.
+/// `slicewise_dicom::SummaryRow::key`), including what its unit means.
 /// `None` when the row has no explanation; rows about the patient have none.
 pub fn explain_parameter(key: &str) -> Option<&'static str> {
     Some(match key {
@@ -1451,9 +1451,9 @@ pub fn place(block: &Block, plane: &ScreenPlane) -> Placement {
 mod tests {
     use std::path::PathBuf;
 
-    use summrise_dicom::{InstanceHeader, Rescale};
-    use summrise_imaging::{CT_PRESETS, ImagePlane, Window};
-    use summrise_testkit::{PATIENT_ID, PhantomOptions};
+    use slicewise_dicom::{InstanceHeader, Rescale};
+    use slicewise_imaging::{CT_PRESETS, ImagePlane, Window};
+    use slicewise_testkit::{PATIENT_ID, PhantomOptions};
 
     use super::*;
     use crate::series::testing::phantom;
@@ -2292,7 +2292,7 @@ mod tests {
         let (_dir, index) = phantom(&PhantomOptions::small());
         let explained = |series: usize| -> Vec<String> {
             let path = &index.studies[0].series[series].instances[0].path;
-            let metadata = summrise_dicom::read_metadata(&summrise_dicom::Media::folder(), path).expect("metadata");
+            let metadata = slicewise_dicom::read_metadata(&slicewise_dicom::Media::folder(), path).expect("metadata");
             let patient = metadata.summary.iter().find(|s| s.title == "Patient").expect("patient section");
             assert_eq!(patient.rows.len(), 5, "name, ID, birth date, age and sex");
             assert!(patient.rows.iter().all(|row| row.key.and_then(explain_parameter).is_none()));
@@ -2419,9 +2419,9 @@ mod tests {
 
         // End to end: every keyed row of the section of the synthetic PET, but the weight.
         let dir = tempfile::tempdir().expect("tempdir");
-        summrise_testkit::pet::write_pet_study(dir.path(), &Default::default()).expect("fixture");
-        let index = summrise_dicom::scan(dir.path(), &summrise_dicom::Progress::new()).expect("scan");
-        let meta = &index.studies[0].series[summrise_testkit::pet::PET];
+        slicewise_testkit::pet::write_pet_study(dir.path(), &Default::default()).expect("fixture");
+        let index = slicewise_dicom::scan(dir.path(), &slicewise_dicom::Progress::new()).expect("scan");
+        let meta = &index.studies[0].series[slicewise_testkit::pet::PET];
         let data = crate::series::testing::load(meta);
         let section = crate::pet::uptake_section(meta, &data, false).expect("section");
         for row in section.rows.iter().filter(|row| row.key.is_some()) {

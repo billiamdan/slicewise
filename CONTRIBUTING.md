@@ -1,6 +1,6 @@
-# Contributing to SumMRIse
+# Contributing to Slicewise
 
-Thank you for helping. SumMRIse is a viewer for the scans hospitals give to patients; its
+Thank you for helping. Slicewise is a viewer for the scans hospitals give to patients; its
 users are patients, relatives and students. It is **not a medical device** and must never
 present anything as diagnostic.
 
@@ -16,7 +16,7 @@ present anything as diagnostic.
 - **Nothing derived from patient data on disk** unless the user explicitly exports it, and
   no patient names, IDs or birth dates in logs above debug level or in crash reports.
 - **No `unsafe` code** (`unsafe_code = "forbid"` in the workspace lints).
-- **Every user-visible string goes through `summrise_i18n::tr!`** (`tr_n!`, `tr_ctx!`),
+- **Every user-visible string goes through `slicewise_i18n::tr!`** (`tr_n!`, `tr_ctx!`),
   and is translated in `crates/i18n/locales/{de,es,fr,ru}.po`: run `cargo xtask i18n`
   after changing interface text, then fill in the new entries. The translations are
   machine-made and not yet reviewed by native speakers; improvements from native speakers
@@ -29,7 +29,7 @@ packages decode JPEG-LS with CharLS, a C++ library, which needs **CMake** and a 
 compiler (Xcode command-line tools, Visual Studio Build Tools, or `build-essential`).
 
 ```bash
-cargo run -p summrise                 # run the app (debug build, without JPEG-LS)
+cargo run -p slicewise                 # run the app (debug build, without JPEG-LS)
 cargo test --workspace                # tests without CMake
 cargo xtask ci                        # what CI checks: fmt, clippy and tests with JPEG-LS, notices
 cargo deny check                      # licences, advisories, banned crates
@@ -58,7 +58,7 @@ A pull request should:
 
 1. Move the `Unreleased` entries of `CHANGELOG.md` into a section `## [x.y.z] — date`, set
    `version` in `[workspace.package]` of `Cargo.toml`, run `cargo check` (it updates
-   `Cargo.lock`), and add the release to `packaging/linux/com.summrise.Viewer.metainfo.xml`.
+   `Cargo.lock`), and add the release to `packaging/linux/com.slicewise.Viewer.metainfo.xml`.
 2. Merge to `main` and let CI pass (the release workflow refuses a commit whose CI run
    has not succeeded).
 3. Tag the merge commit `vx.y.z` and push the tag. The release workflow checks the tag

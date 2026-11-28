@@ -22,7 +22,7 @@ use std::sync::Arc;
 
 use glam::{DMat3, DQuat, DVec3, Mat3A, Vec3A};
 use rayon::prelude::*;
-use summrise_i18n::{tr, tr_ctx};
+use slicewise_i18n::{tr, tr_ctx};
 
 use crate::geometry::EdgeLabels;
 use crate::mpr::MprAxis;

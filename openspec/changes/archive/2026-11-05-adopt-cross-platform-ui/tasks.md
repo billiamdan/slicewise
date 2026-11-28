@@ -1,6 +1,6 @@
 ## 1. Shell
 
-- [x] 1.1 `SumMRIseApp` with Welcome / Scanning / Viewer screens and central action handling
+- [x] 1.1 `SlicewiseApp` with Welcome / Scanning / Viewer screens and central action handling
 - [x] 1.2 Native folder dialog (rfd), drag & drop with overlay, CLI path argument
 - [x] 1.3 Background `Job`/`Stream` with UI waker; scanning progress and cancel
 - [x] 1.4 Notifications (info/warning/error toasts, click to dismiss)

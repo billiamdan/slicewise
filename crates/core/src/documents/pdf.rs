@@ -10,8 +10,8 @@ use hayro::hayro_interpret::InterpreterSettings;
 use hayro::hayro_syntax::{LoadPdfError, Pdf};
 use hayro::vello_cpu::color::palette::css::WHITE;
 use hayro::{PixmapSettings, RenderCache, RenderSettings};
-use summrise_dicom::documents::ReportStatus;
-use summrise_i18n::tr;
+use slicewise_dicom::documents::ReportStatus;
+use slicewise_i18n::tr;
 
 use super::Task;
 use crate::jobs::Waker;
@@ -259,7 +259,7 @@ impl PdfPages {
 mod tests {
     use std::time::{Duration, Instant};
 
-    use summrise_testkit::reports::{ScanCompression, embedded_font_pdf, pdf_line_top, scanned_pdf, text_pdf};
+    use slicewise_testkit::reports::{ScanCompression, embedded_font_pdf, pdf_line_top, scanned_pdf, text_pdf};
 
     use super::*;
 

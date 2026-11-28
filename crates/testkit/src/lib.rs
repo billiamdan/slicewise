@@ -570,7 +570,7 @@ fn write_dicomdir(root: &Path, study_uid: &str, series: &[WrittenSeries]) -> Res
         }
     }
     let mut dir = InMemDicomObject::new_empty();
-    put_str(&mut dir, tags::FILE_SET_ID, VR::CS, &["SUMMRISE_TEST"]);
+    put_str(&mut dir, tags::FILE_SET_ID, VR::CS, &["SLICEWISE_TEST"]);
     dir.put(DataElement::new(
         tags::OFFSET_OF_THE_FIRST_DIRECTORY_RECORD_OF_THE_ROOT_DIRECTORY_ENTITY,
         VR::UL,
@@ -618,7 +618,7 @@ fn base_object(
     put_str(&mut obj, tags::STUDY_TIME, VR::TM, &["093000"]);
     put_str(&mut obj, tags::ACCESSION_NUMBER, VR::SH, &["SYN123"]);
     put_str(&mut obj, tags::MODALITY, VR::CS, &[modality]);
-    put_str(&mut obj, tags::MANUFACTURER, VR::LO, &["SumMRIse Synthetic"]);
+    put_str(&mut obj, tags::MANUFACTURER, VR::LO, &["Slicewise Synthetic"]);
     put_str(&mut obj, tags::MANUFACTURER_MODEL_NAME, VR::LO, &["Phantom 1.0"]);
     put_str(&mut obj, tags::INSTITUTION_NAME, VR::LO, &[INSTITUTION]);
     put_str(&mut obj, tags::REFERRING_PHYSICIAN_NAME, VR::PN, &["DOE^JANE"]);
@@ -711,7 +711,7 @@ mod tests {
 
     #[test]
     fn writes_cd_like_layout() {
-        let dir = std::env::temp_dir().join(format!("summrise-testkit-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("slicewise-testkit-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         let study = write_phantom_study(&dir, &PhantomOptions::small()).expect("fixture");
         assert_eq!(study.series.len(), 4);

@@ -13,7 +13,7 @@ character sets, security, and the annexes that apply.
 
 #### Scenario: No networking
 - **WHEN** a reader looks up network services
-- **THEN** the statement says that SumMRIse supports no DICOM network service and opens no network connection
+- **THEN** the statement says that Slicewise supports no DICOM network service and opens no network connection
 
 ### Requirement: Transfer syntaxes in step with the code
 The statement's transfer-syntax table SHALL list every transfer syntax known to the DICOM

@@ -5,7 +5,7 @@ use dicom_core::dictionary::UidDictionary;
 use dicom_dictionary_std::StandardSopClassDictionary;
 use dicom_encoding::TransferSyntaxIndex;
 use dicom_transfer_syntax_registry::TransferSyntaxRegistry;
-use summrise_i18n::{tr, tr_ctx, tr_n};
+use slicewise_i18n::{tr, tr_ctx, tr_n};
 
 /// Person Name (PN): `Family^Given^Middle^Prefix^Suffix` → `Prefix Given Middle Family, Suffix`.
 /// Only the alphabetic component group (before any `=`) is used.

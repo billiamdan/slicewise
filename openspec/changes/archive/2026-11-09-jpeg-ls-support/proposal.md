@@ -6,7 +6,7 @@ such series show "not supported by this build" instead of images.
 
 ## What Changes
 
-- Add a `jpeg-ls` feature to the desktop app that forwards to `summrise-dicom/jpeg-ls`
+- Add a `jpeg-ls` feature to the desktop app that forwards to `slicewise-dicom/jpeg-ls`
   (CharLS via dicom-rs), enabled for release builds (`cargo xtask bundle-macos`, CI
   packaging) while plain developer builds keep working without CMake.
 - Install CMake and a C++ toolchain in CI and run the tests with the feature on all

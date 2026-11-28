@@ -17,7 +17,7 @@ use std::path::{Component, Path, PathBuf};
 
 use dicom_dictionary_std::{tags, uids};
 use dicom_object::InMemDicomObject;
-use summrise_i18n::{tr, tr_ctx, tr_n};
+use slicewise_i18n::{tr, tr_ctx, tr_n};
 
 use crate::attrs;
 use crate::discovery::normalise_name;
@@ -395,7 +395,7 @@ fn stored_pdf(obj: &InMemDicomObject) -> Result<DocumentContent> {
 
 #[cfg(test)]
 mod tests {
-    use summrise_testkit::reports::{self, DOSE_REPORT_TITLE, MR_REPORT_TITLE, ReportSpec};
+    use slicewise_testkit::reports::{self, DOSE_REPORT_TITLE, MR_REPORT_TITLE, ReportSpec};
 
     use super::*;
 

@@ -7,7 +7,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use rayon::prelude::*;
-use summrise_dicom::{Media, Series, Stacks, Study, StudyIndex, Thumbnail};
+use slicewise_dicom::{Media, Series, Stacks, Study, StudyIndex, Thumbnail};
 
 use crate::jobs::{Decoders, DicomFiles, ImageSource, SeriesLoader, Stream, Waker};
 use crate::series::SeriesData;
@@ -120,7 +120,7 @@ impl Session {
         let index = Arc::new(index);
         let thumbnail_stream = Some(Self::spawn_thumbnails(index.clone(), waker.clone()));
         let stacks =
-            index.studies.iter().map(|s| s.series.iter().map(summrise_dicom::series_stacks).collect()).collect();
+            index.studies.iter().map(|s| s.series.iter().map(slicewise_dicom::series_stacks).collect()).collect();
         let mut session = Self {
             index,
             active_study: 0,
@@ -161,7 +161,8 @@ impl Session {
                     return;
                 }
                 let series = &index.studies[key.study].series[key.series];
-                let result = summrise_dicom::thumbnail(&index.media, series, THUMBNAIL_SIZE).map_err(|e| e.to_string());
+                let result =
+                    slicewise_dicom::thumbnail(&index.media, series, THUMBNAIL_SIZE).map_err(|e| e.to_string());
                 emit((*key, result));
             });
         })
@@ -261,7 +262,7 @@ impl Session {
         let Some(series) = self.series(key) else { return };
         let series = Arc::new(series.clone());
         // Order, positions and total are fixed here, before any pixel data is read.
-        let data = Arc::new(SeriesData::new(summrise_dicom::plan_series(&series)));
+        let data = Arc::new(SeriesData::new(slicewise_dicom::plan_series(&series)));
         let displayed = self
             .displayed
             .get(&key)
@@ -419,9 +420,9 @@ fn decoders() -> Option<Arc<Decoders>> {
 mod tests {
     use std::time::{Duration, Instant};
 
-    use summrise_dicom::{FrameRef, LoadedSeries, Progress, load_series};
-    use summrise_imaging::{VolumeError, VoxelBuffer};
-    use summrise_testkit::PhantomOptions;
+    use slicewise_dicom::{FrameRef, LoadedSeries, Progress, load_series};
+    use slicewise_imaging::{VolumeError, VoxelBuffer};
+    use slicewise_testkit::PhantomOptions;
 
     use super::*;
     use crate::jobs::testing::{SlowSource, folder};
@@ -753,17 +754,17 @@ mod tests {
     #[test]
     fn a_study_without_images_displays_no_series_and_stops_the_loading() {
         let dir = tempfile::tempdir().expect("tempdir");
-        let spec = summrise_testkit::reports::ReportSpec {
+        let spec = slicewise_testkit::reports::ReportSpec {
             study_uid: "2.25.42".to_owned(),
-            ..summrise_testkit::reports::ReportSpec::new("1.2.840.10008.5.1.4.1.1.88.11", "Report", Vec::new())
+            ..slicewise_testkit::reports::ReportSpec::new("1.2.840.10008.5.1.4.1.1.88.11", "Report", Vec::new())
         };
-        summrise_testkit::write_phantom_study(
+        slicewise_testkit::write_phantom_study(
             dir.path(),
             &PhantomOptions { write_dicomdir: false, ..PhantomOptions::small() },
         )
         .expect("fixture");
-        summrise_testkit::reports::write_structured_report(&dir.path().join("SR1"), &spec).expect("report");
-        let index = summrise_dicom::scan(dir.path(), &Progress::new()).expect("scan");
+        slicewise_testkit::reports::write_structured_report(&dir.path().join("SR1"), &spec).expect("report");
+        let index = slicewise_dicom::scan(dir.path(), &Progress::new()).expect("scan");
         let lonely = index.studies.iter().position(|s| s.series.is_empty()).expect("the study without images");
         let images = 1 - lonely;
         let slow = SlowSource::new();

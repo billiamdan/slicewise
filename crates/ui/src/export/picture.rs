@@ -9,12 +9,12 @@
 //! The same pictures, with what is said about them, make up the printed sheets.
 
 use egui::ColorImage;
-use summrise_core::dicom::format;
-use summrise_core::export::Picture;
-use summrise_core::imaging::{EdgeLabels, MprAxis};
-use summrise_core::print::{PageHeader, PagePicture};
-use summrise_core::{DisplayOrientation, ViewKind, ViewState};
-use summrise_i18n::tr;
+use slicewise_core::dicom::format;
+use slicewise_core::export::Picture;
+use slicewise_core::imaging::{EdgeLabels, MprAxis};
+use slicewise_core::print::{PageHeader, PagePicture};
+use slicewise_core::{DisplayOrientation, ViewKind, ViewState};
+use slicewise_i18n::tr;
 
 use super::Selected;
 use crate::fidelity;

@@ -11,7 +11,7 @@ platforms could be built and shipped reproducibly from one repository.
 ## What Changes
 
 - **BREAKING** Replace the root package + seven crates with a layered workspace
-  monorepo: `crates/{imaging,dicom,core,ui,testkit}`, `apps/desktop` (the `summrise`
+  monorepo: `crates/{imaging,dicom,core,ui,testkit}`, `apps/desktop` (the `slicewise`
   binary), `xtask` (build automation) and `packaging/{macos,windows,linux,icons}`.
 - **BREAKING** Remove dead code: `gui-linux`, `gui-macos`, `gui-windows`, `rendering`,
   `llm`, `Cargo_simple.toml`, `build.sh` (kept in git history).

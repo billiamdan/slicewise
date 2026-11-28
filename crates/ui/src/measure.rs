@@ -1,7 +1,7 @@
 //! Measuring in the viewer: the toolbar menu "Measure", its keys, the pointer
 //! on a picture, the lines, handles and labels, the one-time notice and the
 //! scale bar's note. What a measurement is and what it reads is in
-//! `summrise_core::measure`.
+//! `slicewise_core::measure`.
 //!
 //! Everything here works per picture: [`show`] takes the picture's placement
 //! and what it displays, and the measurements shown are those that belong to
@@ -19,14 +19,14 @@ use egui_material_icons::icons::{
     ICON_ARCHITECTURE, ICON_CROP_SQUARE, ICON_DELETE, ICON_DELETE_SWEEP, ICON_RADIO_BUTTON_UNCHECKED, ICON_SQUARE_FOOT,
     ICON_STRAIGHTEN,
 };
-use summrise_core::dicom::Series;
-use summrise_core::imaging::Calibration;
-use summrise_core::measure::approximate_notice;
-use summrise_core::{
+use slicewise_core::dicom::Series;
+use slicewise_core::imaging::Calibration;
+use slicewise_core::measure::approximate_notice;
+use slicewise_core::{
     Grip, MeasureKind, MeasuredPicture, Measurement, Measurements, PictureValues, SeriesData, Settings, Tool, ViewKind,
     ViewState,
 };
-use summrise_i18n::{tr, tr_ctx};
+use slicewise_i18n::{tr, tr_ctx};
 
 use crate::placement::Placement;
 use crate::render::{Displayed, Picture, Rendered};

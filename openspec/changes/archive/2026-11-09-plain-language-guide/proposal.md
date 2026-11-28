@@ -1,6 +1,6 @@
 ## Why
 
-SumMRIse is used by patients and relatives. A series called `t2_tse_sag_384`, a row
+Slicewise is used by patients and relatives. A series called `t2_tse_sag_384`, a row
 "Repetition time (TR) 4000 ms" or a preset called "Mediastinum" means nothing to them,
 and the letters at the edges of an image do not tell them from where they are looking at
 the body. Professional viewers do not explain any of this; a viewer for patients can.
@@ -64,5 +64,5 @@ on or off. Nothing is written to disk and nothing leaves the computer.
   inspector, the series browser, the preset menu and the settings window.
 - `crates/testkit`: the CT phantom records a contrast agent, the MR phantom a protocol
   name.
-- All new text goes through `summrise_i18n::tr!`; no translations are added here.
+- All new text goes through `slicewise_i18n::tr!`; no translations are added here.
 - No new dependencies, no file-format changes; one new settings field with a default.

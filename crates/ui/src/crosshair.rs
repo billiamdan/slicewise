@@ -11,9 +11,9 @@ use std::f64::consts::{PI, TAU};
 
 use egui::accesskit::Action;
 use egui::{Color32, CursorIcon, Id, Painter, Pos2, Rect, Role, Sense, Stroke, Ui, Vec2, WidgetInfo};
-use summrise_core::imaging::MprAxis;
-use summrise_core::{ViewKind, ViewState};
-use summrise_i18n::tr;
+use slicewise_core::imaging::MprAxis;
+use slicewise_core::{ViewKind, ViewState};
+use slicewise_i18n::tr;
 
 use crate::orient::tilt_on_screen;
 use crate::placement::Placement;
@@ -192,8 +192,8 @@ fn clip_line(centre: Pos2, dir: Vec2, rect: Rect) -> Option<(f32, f32)> {
 #[cfg(test)]
 mod tests {
     use egui::{pos2, vec2};
-    use summrise_core::imaging::{DVec3, MprImage};
-    use summrise_core::{DisplayOrientation, ViewTransform};
+    use slicewise_core::imaging::{DVec3, MprImage};
+    use slicewise_core::{DisplayOrientation, ViewTransform};
 
     use super::*;
 

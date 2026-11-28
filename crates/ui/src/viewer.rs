@@ -13,13 +13,13 @@ use egui_material_icons::icons::{
     ICON_LEFT_PANEL_OPEN, ICON_PAN_TOOL, ICON_RESTART_ALT, ICON_RIGHT_PANEL_CLOSE, ICON_RIGHT_PANEL_OPEN,
     ICON_SETTINGS, ICON_VISIBILITY, ICON_VISIBILITY_OFF, ICON_WARNING, ICON_ZOOM_IN,
 };
-use summrise_core::dicom::{DiscoverySource, MediaKind, format};
-use summrise_core::imaging::{PresetSource, SlabMode};
-use summrise_core::{
+use slicewise_core::dicom::{DiscoverySource, MediaKind, format};
+use slicewise_core::imaging::{PresetSource, SlabMode};
+use slicewise_core::{
     ContrastChoice, DisplayOrientation, Layout, OverBudget, SeriesData, SeriesKey, SeriesState, Session, SessionEvent,
     Settings, Tiles, Tool, ViewKind, ViewState, Waker, Workspace,
 };
-use summrise_i18n::{tr, tr_ctx, tr_n};
+use slicewise_i18n::{tr, tr_ctx, tr_n};
 
 use crate::app::{Action, Toasts};
 use crate::browser::{self, ThumbnailTextures};
@@ -226,7 +226,7 @@ impl Viewer {
             let scene = guide::Scene::of(settings, &self.session, &self.renders, self.active_view, orientation)
                 .map(|scene| scene.with_camera(camera));
             let uptake = active.as_ref().and_then(|(key, series)| {
-                summrise_core::pet::uptake_section(self.session.series(*key)?, series, settings.hide_patient_details)
+                slicewise_core::pet::uptake_section(self.session.series(*key)?, series, settings.hide_patient_details)
             });
             Panel::right("inspector")
                 .resizable(true)
@@ -326,7 +326,7 @@ impl Viewer {
         active: Option<&(SeriesKey, Arc<SeriesData>)>,
         has_volume: bool,
         reformat_blocker: &str,
-    ) -> Option<(SeriesKey, summrise_core::pet::Fusion)> {
+    ) -> Option<(SeriesKey, slicewise_core::pet::Fusion)> {
         let mut show_over = None;
         let browser_icon = if settings.show_browser { ICON_LEFT_PANEL_CLOSE } else { ICON_LEFT_PANEL_OPEN };
         let browser_hint = tr!("Series browser ({shortcut})", shortcut = shortcut("B"));
@@ -407,8 +407,8 @@ impl Viewer {
                                     ContrastChoice::Window(preset) => {
                                         let hint = match preset.source {
                                             PresetSource::Dicom => tr!("Stored in the images"),
-                                            PresetSource::Clinical if summrise_core::pet::is_suv(series.units()) => {
-                                                summrise_i18n::tr!("Standard PET window")
+                                            PresetSource::Clinical if slicewise_core::pet::is_suv(series.units()) => {
+                                                slicewise_i18n::tr!("Standard PET window")
                                             }
                                             PresetSource::Clinical => tr!("Standard CT window"),
                                             PresetSource::Auto => tr!("From image statistics"),
@@ -435,7 +435,7 @@ impl Viewer {
                 let (lo, hi) = series.stack_value_range(state.stack());
                 let span = f64::from(hi - lo).max(1.0);
                 // Uptake values (SUV) need decimals.
-                let decimals = summrise_core::pet::decimals(series.units());
+                let decimals = slicewise_core::pet::decimals(series.units());
                 keep_together(ui, "width", |ui| {
                     // Translators: short label of the window width field (contrast), as on scanner annotations.
                     let w_label = ui
@@ -476,7 +476,7 @@ impl Viewer {
                 });
             }
             ui.toggle_value(&mut state.invert, icon(ICON_INVERT_COLORS)).on_hover_text(tr!("Invert grey scale (I)"));
-            let reset_hint = summrise_i18n::tr!("Reset contrast, zoom, pan, rotation and tilted planes (R)");
+            let reset_hint = slicewise_i18n::tr!("Reset contrast, zoom, pan, rotation and tilted planes (R)");
             if ui.button(icon(ICON_RESTART_ALT)).on_hover_text(reset_hint).clicked() {
                 state.reset(series);
             }
@@ -723,10 +723,10 @@ impl Viewer {
                         parts.push(if Some(h.series) == self.session.active_series {
                             crate::pet::readout(&self.session, series, v, h.patient)
                         } else {
-                            summrise_core::pet::value_text(series.units(), f64::from(v))
+                            slicewise_core::pet::value_text(series.units(), f64::from(v))
                         });
                     } else if h.outside {
-                        parts.push(summrise_i18n::tr!("Outside the scanned area").to_owned());
+                        parts.push(slicewise_i18n::tr!("Outside the scanned area").to_owned());
                     }
                     RichText::new(parts.join("   ·   ")).small().monospace().color(p.text)
                 }
@@ -751,10 +751,10 @@ impl Viewer {
             let right = ui.with_layout(ELayout::right_to_left(Align::Center), |ui| {
                 let index = self.session.index();
                 let source = match (self.session.media().kind(), &index.source) {
-                    (MediaKind::Zip, DiscoverySource::Dicomdir(_)) => summrise_i18n::tr!("ZIP archive · DICOMDIR"),
-                    (MediaKind::Zip, _) => summrise_i18n::tr!("ZIP archive"),
-                    (MediaKind::Iso, DiscoverySource::Dicomdir(_)) => summrise_i18n::tr!("Disc image · DICOMDIR"),
-                    (MediaKind::Iso, _) => summrise_i18n::tr!("Disc image"),
+                    (MediaKind::Zip, DiscoverySource::Dicomdir(_)) => slicewise_i18n::tr!("ZIP archive · DICOMDIR"),
+                    (MediaKind::Zip, _) => slicewise_i18n::tr!("ZIP archive"),
+                    (MediaKind::Iso, DiscoverySource::Dicomdir(_)) => slicewise_i18n::tr!("Disc image · DICOMDIR"),
+                    (MediaKind::Iso, _) => slicewise_i18n::tr!("Disc image"),
                     (MediaKind::Folder, DiscoverySource::Dicomdir(_)) => "DICOMDIR",
                     (MediaKind::Folder, DiscoverySource::FolderScan) => tr!("Folder scan"),
                     (MediaKind::Folder, DiscoverySource::SingleFile) => tr!("Single file"),
@@ -810,8 +810,8 @@ impl Viewer {
         // Translators: the rows of the "Display" section of the image information.
         rows.push((tr_ctx!("display", "Image").into(), image));
         if let Some(stacks) = series.stacks() {
-            rows.push((summrise_i18n::tr!("Image set").to_owned(), stacks.label(state.stack())));
-            rows.push((summrise_i18n::tr!("Image sets").to_owned(), stacks.summary()));
+            rows.push((slicewise_i18n::tr!("Image set").to_owned(), stacks.label(state.stack())));
+            rows.push((slicewise_i18n::tr!("Image sets").to_owned(), stacks.summary()));
         }
         if !complete {
             let loaded =
@@ -821,7 +821,7 @@ impl Viewer {
         if !series.is_color() {
             // A contrast table replaces the window of the acquired images (reformats show theirs).
             if let Some(table) = state.active_lut(series) {
-                rows.push((summrise_i18n::tr!("Contrast table").to_owned(), table.name.clone()));
+                rows.push((slicewise_i18n::tr!("Contrast table").to_owned(), table.name.clone()));
             } else {
                 let (width, level) = (format::number(state.window.width, 1), format::number(state.window.center, 1));
                 // Translators: a window set by hand, shown in brackets after its values.
@@ -1063,7 +1063,7 @@ mod volume_tests;
 
 /// The viewer while a series loads, driven frame by frame with an image
 /// source that the tests let through one file at a time. Set
-/// `SUMMRISE_SNAPSHOT_DIR` to keep renderings of the loading states.
+/// `SLICEWISE_SNAPSHOT_DIR` to keep renderings of the loading states.
 #[cfg(test)]
 mod tests {
     use std::path::PathBuf;
@@ -1072,9 +1072,9 @@ mod tests {
 
     use egui_kittest::Harness;
     use egui_kittest::kittest::{NodeT, Queryable};
-    use summrise_core::dicom::{DecodedInstance, DicomError, InstanceHeader, Media, Progress, scan};
-    use summrise_core::{DicomFiles, ImageSource};
-    use summrise_testkit::{PhantomOptions, write_phantom_study};
+    use slicewise_core::dicom::{DecodedInstance, DicomError, InstanceHeader, Media, Progress, scan};
+    use slicewise_core::{DicomFiles, ImageSource};
+    use slicewise_testkit::{PhantomOptions, write_phantom_study};
 
     use super::*;
 
@@ -1139,7 +1139,7 @@ mod tests {
     }
 
     fn snapshot_dir() -> Option<PathBuf> {
-        std::env::var_os("SUMMRISE_SNAPSHOT_DIR").map(PathBuf::from)
+        std::env::var_os("SLICEWISE_SNAPSHOT_DIR").map(PathBuf::from)
     }
 
     fn open(slow: SlowSource, settings: Settings) -> Fixture {
@@ -1301,7 +1301,7 @@ mod tests {
         f.run_until_complete();
         // The reformats appear on the plane of the image that was being viewed, not beside it.
         assert!(f.shows("Axial 12 / 24"), "reformats once the volume exists");
-        let axial = f.view().mpr_position(summrise_core::imaging::MprAxis::Axial);
+        let axial = f.view().mpr_position(slicewise_core::imaging::MprAxis::Axial);
         assert!((axial - viewed).abs() < 1e-6, "axial reformat at {axial} mm, viewed image at {viewed} mm");
         assert_eq!(f.view().slice, 12);
     }
@@ -1338,7 +1338,7 @@ mod tests {
         // Inside the limits of the 12-bit estimate (-1024 to 3071 HU), outside those of the
         // values present (-1000 to 700 HU).
         let view = f.harness.state_mut().viewer.views.get_mut(&CT).expect("view");
-        view.window = summrise_core::imaging::Window::new(2500.0, 8000.0);
+        view.window = slicewise_core::imaging::Window::new(2500.0, 8000.0);
         view.preset = Some("Wide".to_owned());
         f.harness.step();
         f.harness.step();

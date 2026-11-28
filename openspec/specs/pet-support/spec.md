@@ -64,7 +64,7 @@ patient weight SHALL be hidden in privacy mode and SHALL never be written to log
 
 #### Scenario: Inputs listed
 - **WHEN** a PET series with a computed SUV is displayed
-- **THEN** the inspector's "Uptake values" section shows that the values are SUV computed by SumMRIse, the weight 70 kg, the injected dose 370 MBq, the injection time 08:25:13, the reference time 10:15:00, the half-life 6586.2 s, the decay correction START, the corrections and the stored unit BQML
+- **THEN** the inspector's "Uptake values" section shows that the values are SUV computed by Slicewise, the weight 70 kg, the injected dose 370 MBq, the injection time 08:25:13, the reference time 10:15:00, the half-life 6586.2 s, the decay correction START, the corrections and the stored unit BQML
 
 #### Scenario: Privacy mode
 - **WHEN** privacy mode is on while that series is displayed

@@ -67,7 +67,7 @@ impl MediaWatcher {
         let (tx, rx) = mpsc::channel();
         let stop = Arc::new(AtomicBool::new(false));
         let stop_flag = stop.clone();
-        let spawned = std::thread::Builder::new().name("summrise-media".into()).spawn(move || {
+        let spawned = std::thread::Builder::new().name("slicewise-media".into()).spawn(move || {
             crate::crash::watch(|| {
                 let mut last: Option<Vec<PathBuf>> = None;
                 while !stop_flag.load(Ordering::Relaxed) {

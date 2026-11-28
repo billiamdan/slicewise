@@ -1,6 +1,6 @@
 # macOS packaging
 
-`cargo xtask bundle-macos` produces `dist/macos/SumMRIse.app` (and with `--dmg` a
+`cargo xtask bundle-macos` produces `dist/macos/Slicewise.app` (and with `--dmg` a
 compressed disk image) with tools that ship with Xcode / macOS (`lipo`, `codesign`,
 `diskutil` or `hdiutil`, `iconutil`), plus CMake to build CharLS.
 
@@ -8,7 +8,7 @@ compressed disk image) with tools that ship with Xcode / macOS (`lipo`, `codesig
 | --- | --- |
 | `--universal` | Builds `aarch64` and `x86_64` and merges them with `lipo` |
 | `--sign "<identity>"` | Signs with a Developer ID certificate (default: ad-hoc `-`) |
-| `--dmg` | Creates `SumMRIse-<version>-macos-<arch>.dmg` with an Applications link |
+| `--dmg` | Creates `Slicewise-<version>-macos-<arch>.dmg` with an Applications link |
 | `--notarize <profile>` | Submits the DMG with `xcrun notarytool` (keychain profile) and staples the ticket |
 | `--notary-key <AuthKey.p8> --notary-key-id <id> --notary-issuer <uuid>` | The same with an App Store Connect API key (CI) |
 
@@ -22,8 +22,8 @@ to other Macs without Gatekeeper warnings you need an Apple Developer account:
 
 1. Create a *Developer ID Application* certificate and install it in your keychain.
 2. Store notarization credentials once:
-   `xcrun notarytool store-credentials summrise --apple-id <id> --team-id <team>`
-3. `cargo xtask bundle-macos --universal --sign "Developer ID Application: … (TEAMID)" --notarize summrise`
+   `xcrun notarytool store-credentials slicewise --apple-id <id> --team-id <team>`
+3. `cargo xtask bundle-macos --universal --sign "Developer ID Application: … (TEAMID)" --notarize slicewise`
 
 CI (`.github/workflows/package.yml`) signs when the `MACOS_CERT_P12` (base64 of the
 exported certificate), `MACOS_CERT_PASSWORD` and `MACOS_SIGNING_IDENTITY` repository

@@ -12,10 +12,10 @@ use std::time::Duration;
 
 use egui::{Button, DragValue, RichText, Ui};
 use egui_material_icons::icons::{ICON_COMPARE_ARROWS, ICON_PAUSE, ICON_PLAY_ARROW, ICON_REPEAT};
-use summrise_core::dicom::Series;
-use summrise_core::dicom::format::number;
-use summrise_core::{ImageSlot, SeriesData, SeriesKey, ViewKind, ViewState};
-use summrise_i18n::tr;
+use slicewise_core::dicom::Series;
+use slicewise_core::dicom::format::number;
+use slicewise_core::{ImageSlot, SeriesData, SeriesKey, ViewKind, ViewState};
+use slicewise_i18n::tr;
 
 use crate::theme;
 use crate::widgets::{icon, keep_together};
@@ -258,7 +258,7 @@ pub(crate) fn bar(
         let (glyph, name) = if cine.is_playing() { (ICON_PAUSE, tr!("Pause")) } else { (ICON_PLAY_ARROW, tr!("Play")) };
         let hint = match (cine.is_playing(), target, series.stacks().map(|s| s.kind)) {
             (true, ..) => tr!("Stop playing (Space)"),
-            (false, Target::Stacks, Some(summrise_core::dicom::StackKind::HeartPhase)) => {
+            (false, Target::Stacks, Some(slicewise_core::dicom::StackKind::HeartPhase)) => {
                 tr!("Play the heart phases at this position as a loop (Space)")
             }
             (false, Target::Stacks, _) => tr!("Play the time points at this position as a loop (Space)"),
@@ -327,10 +327,10 @@ mod tests {
     use std::sync::atomic::{AtomicBool, Ordering};
     use std::time::Instant;
 
-    use summrise_core::dicom::{DecodedInstance, DicomError, InstanceHeader, Media, Progress, scan};
-    use summrise_core::imaging::MprAxis;
-    use summrise_core::{DicomFiles, ImageSource, Session};
-    use summrise_testkit::stacks::{self as phantoms, write_stacks_study};
+    use slicewise_core::dicom::{DecodedInstance, DicomError, InstanceHeader, Media, Progress, scan};
+    use slicewise_core::imaging::MprAxis;
+    use slicewise_core::{DicomFiles, ImageSource, Session};
+    use slicewise_testkit::stacks::{self as phantoms, write_stacks_study};
 
     use super::*;
 

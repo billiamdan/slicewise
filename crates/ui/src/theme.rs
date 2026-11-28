@@ -8,8 +8,8 @@ use egui::epaint::text::{FontInsert, FontPriority, InsertFontFamily};
 use egui::{
     Color32, Context, CornerRadius, FontData, FontFamily, FontId, Margin, Shadow, Stroke, TextStyle, Theme, Ui, vec2,
 };
-use summrise_core::ViewKind;
-use summrise_core::imaging::MprAxis;
+use slicewise_core::ViewKind;
+use slicewise_core::imaging::MprAxis;
 
 #[derive(Debug, Clone, Copy)]
 pub(crate) struct Palette {

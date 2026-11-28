@@ -25,7 +25,7 @@ the Frame of Reference UID.
 ## Decisions
 
 ### D1 — Workspace and viewport model
-`Workspace { grid, viewports, active }` in `summrise-core`, with
+`Workspace { grid, viewports, active }` in `slicewise-core`, with
 `Viewport { series: Option<SeriesKey>, view: ViewKind, link }`. State that belongs to a
 series (contrast window, slice and crosshair position, slab) stays in the per-series
 `ViewState` and is shared by all viewports of that series; zoom and pan are per viewport.

@@ -1,12 +1,12 @@
 //! Packages for Windows and Linux, and what every package carries.
 //!
 //!   package-windows [--msi] [--sign <file.pfx>]
-//!       dist/SumMRIse-<version>-windows-x64.zip (and .msi with WiX 5 on PATH as `wix`);
+//!       dist/Slicewise-<version>-windows-x64.zip (and .msi with WiX 5 on PATH as `wix`);
 //!       with --sign, the executable and the installer are Authenticode-signed with
 //!       signtool (password in WINDOWS_CERT_PASSWORD, timestamp server in
 //!       WINDOWS_TIMESTAMP_URL or DigiCert's)
 //!   package-linux [--appimagetool <tool> --appimage-runtime <runtime>]
-//!       dist/SumMRIse-<version>-linux-x64.tar.gz (and the AppImage)
+//!       dist/Slicewise-<version>-linux-x64.tar.gz (and the AppImage)
 //!   release-notes <version> [--signed-macos] [--signed-windows]
 //!       the CHANGELOG.md section of <version> and what the downloads are
 
@@ -92,10 +92,10 @@ pub(crate) fn package_windows(args: &[String]) -> Result<()> {
             .arg("-d")
             .arg(format!("Stage={}", stage.display()))
             .arg("-d")
-            .arg(format!("Icon={}", root.join("packaging/windows/summrise.ico").display()))
+            .arg(format!("Icon={}", root.join("packaging/windows/slicewise.ico").display()))
             .arg("-o")
             .arg(&msi)
-            .arg(root.join("packaging/windows/SumMRIse.wxs")))?;
+            .arg(root.join("packaging/windows/Slicewise.wxs")))?;
         if let Some(pfx) = pfx {
             sign_windows(Path::new(pfx), &msi)?;
         }
@@ -289,7 +289,7 @@ fn notes(section: &str, version: &str, signed_macos: bool, signed_windows: bool)
         );
     }
     out.push_str(
-        "SumMRIse is not a medical device. It is intended for personal and educational viewing and must not \
+        "Slicewise is not a medical device. It is intended for personal and educational viewing and must not \
          be used for diagnosis.",
     );
     out
@@ -315,7 +315,7 @@ mod tests {
     fn notes_say_what_is_not_signed() {
         let unsigned = notes("- JPEG-LS.", "0.3.0", false, false);
         assert!(unsigned.starts_with("- JPEG-LS.\n\n## Downloads"));
-        assert!(unsigned.contains("SumMRIse-0.3.0-windows-x64.msi"));
+        assert!(unsigned.contains("Slicewise-0.3.0-windows-x64.msi"));
         assert!(unsigned.contains("not signed with a Developer ID"));
         assert!(unsigned.contains("not code-signed"));
         assert!(unsigned.ends_with("must not be used for diagnosis."));
@@ -335,16 +335,16 @@ mod tests {
         let dir = tempfile::tempdir().expect("tempdir");
         let stage = dir.path().join("stage");
         fs::create_dir_all(stage.join("doc")).expect("folders");
-        fs::write(stage.join("SumMRIse.exe"), b"MZ program").expect("file");
+        fs::write(stage.join("Slicewise.exe"), b"MZ program").expect("file");
         fs::write(stage.join("doc").join("LICENSE.txt"), b"MIT").expect("file");
         let zip = dir.path().join("out.zip");
-        write_zip(&stage, "SumMRIse", &zip).expect("written");
+        write_zip(&stage, "Slicewise", &zip).expect("written");
         let mut archive = zip::ZipArchive::new(fs::File::open(&zip).expect("open")).expect("archive");
         let mut names: Vec<String> = archive.file_names().map(|name| name.expect("name").into_owned()).collect();
         names.sort();
-        assert_eq!(names, ["SumMRIse/SumMRIse.exe", "SumMRIse/doc/LICENSE.txt"]);
+        assert_eq!(names, ["Slicewise/Slicewise.exe", "Slicewise/doc/LICENSE.txt"]);
         let mut text = String::new();
-        std::io::Read::read_to_string(&mut archive.by_name("SumMRIse/doc/LICENSE.txt").expect("entry"), &mut text)
+        std::io::Read::read_to_string(&mut archive.by_name("Slicewise/doc/LICENSE.txt").expect("entry"), &mut text)
             .expect("read");
         assert_eq!(text, "MIT");
     }

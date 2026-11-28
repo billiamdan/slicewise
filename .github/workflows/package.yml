@@ -84,8 +84,8 @@ jobs:
 
       - name: Check the bundle
         run: |
-          app=dist/macos/SumMRIse.app
-          exe="$app/Contents/MacOS/summrise"
+          app=dist/macos/Slicewise.app
+          exe="$app/Contents/MacOS/slicewise"
           archs="$(lipo -archs "$exe")"
           echo "architectures: $archs"
           [[ "$archs" == *x86_64* && "$archs" == *arm64* ]]
@@ -112,7 +112,7 @@ jobs:
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: SumMRIse-macos-universal
+          name: Slicewise-macos-universal
           path: dist/macos/*.dmg
           if-no-files-found: error
 
@@ -162,25 +162,25 @@ jobs:
 
       - name: Check the executable
         run: |
-          $exe = "dist\windows\SumMRIse\SumMRIse.exe"
-          $version = (cargo metadata --no-deps --format-version 1 | ConvertFrom-Json).packages | Where-Object name -eq summrise | Select-Object -ExpandProperty version
+          $exe = "dist\windows\Slicewise\Slicewise.exe"
+          $version = (cargo metadata --no-deps --format-version 1 | ConvertFrom-Json).packages | Where-Object name -eq slicewise | Select-Object -ExpandProperty version
           $info = (Get-Item $exe).VersionInfo
           Write-Output "ProductName=$($info.ProductName) ProductVersion=$($info.ProductVersion) FileVersion=$($info.FileVersion)"
-          if ($info.ProductName -ne 'SumMRIse' -or $info.ProductVersion -ne $version) { throw "version resource missing or wrong" }
+          if ($info.ProductName -ne 'Slicewise' -or $info.ProductVersion -ne $version) { throw "version resource missing or wrong" }
           # A GUI program: its output arrives only when redirected.
           $p = Start-Process -FilePath $exe -ArgumentList '--version' -Wait -PassThru -NoNewWindow -RedirectStandardOutput "$env:RUNNER_TEMP\version.txt"
           $said = Get-Content "$env:RUNNER_TEMP\version.txt"
           Write-Output $said
-          if ($p.ExitCode -ne 0 -or $said -ne "SumMRIse $version") { throw "SumMRIse.exe --version failed" }
+          if ($p.ExitCode -ne 0 -or $said -ne "Slicewise $version") { throw "Slicewise.exe --version failed" }
 
       - name: Install and remove the MSI
         run: |
           $msi = (Get-Item dist\*.msi).FullName
-          $installed = "$env:LOCALAPPDATA\Programs\SumMRIse\SumMRIse.exe"
-          $shortcut = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\SumMRIse.lnk"
+          $installed = "$env:LOCALAPPDATA\Programs\Slicewise\Slicewise.exe"
+          $shortcut = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Slicewise.lnk"
           $p = Start-Process msiexec.exe -ArgumentList '/i', "`"$msi`"", '/qn', '/l*v', "`"$env:RUNNER_TEMP\install.log`"" -Wait -PassThru
           if ($p.ExitCode -ne 0) { Get-Content "$env:RUNNER_TEMP\install.log" -Tail 60; throw "install failed: $($p.ExitCode)" }
-          foreach ($path in $installed, "$env:LOCALAPPDATA\Programs\SumMRIse\THIRD-PARTY-NOTICES.txt", $shortcut) {
+          foreach ($path in $installed, "$env:LOCALAPPDATA\Programs\Slicewise\THIRD-PARTY-NOTICES.txt", $shortcut) {
             if (-not (Test-Path $path)) { throw "not installed: $path" }
           }
           $p = Start-Process msiexec.exe -ArgumentList '/x', "`"$msi`"", '/qn' -Wait -PassThru
@@ -196,7 +196,7 @@ jobs:
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: SumMRIse-windows-x64
+          name: Slicewise-windows-x64
           path: |
             dist/*.zip
             dist/*.msi
@@ -231,25 +231,25 @@ jobs:
 
       - name: Validate the desktop entry and the AppStream metadata
         run: |
-          desktop-file-validate packaging/linux/com.summrise.Viewer.desktop
-          appstreamcli validate --no-net --explain packaging/linux/com.summrise.Viewer.metainfo.xml
+          desktop-file-validate packaging/linux/com.slicewise.Viewer.desktop
+          appstreamcli validate --no-net --explain packaging/linux/com.slicewise.Viewer.metainfo.xml
 
       - name: Package (tarball and AppImage)
         run: cargo xtask package-linux --appimagetool "$RUNNER_TEMP/appimagetool" --appimage-runtime "$RUNNER_TEMP/runtime-x86_64"
 
       - name: Check the packages
         run: |
-          ldd dist/linux/summrise/summrise
-          dist/linux/summrise/summrise --version
+          ldd dist/linux/slicewise/slicewise
+          dist/linux/slicewise/slicewise --version
           appimage=(dist/*.AppImage)
           chmod +x "${appimage[0]}"
           APPIMAGE_EXTRACT_AND_RUN=1 "${appimage[0]}" --version
           tar -tzf dist/*.tar.gz
-          test -f dist/linux/SumMRIse.AppDir/usr/share/doc/summrise/THIRD-PARTY-NOTICES.txt
+          test -f dist/linux/Slicewise.AppDir/usr/share/doc/slicewise/THIRD-PARTY-NOTICES.txt
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: SumMRIse-linux-x64
+          name: Slicewise-linux-x64
           path: |
             dist/*.tar.gz
             dist/*.AppImage

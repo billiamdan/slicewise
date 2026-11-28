@@ -14,7 +14,7 @@ For each validation study, orientation letters, image ordering and pixel values 
 agree with the viewer supplied on the disc.
 
 #### Scenario: CT value at a reference point
-- **WHEN** the pointer is placed on the same pixel in SumMRIse and in the disc's viewer
+- **WHEN** the pointer is placed on the same pixel in Slicewise and in the disc's viewer
 - **THEN** both show the same CT value within 1 HU
 
 ### Requirement: Enhanced multi-frame and JPEG 2000 objects

@@ -1,7 +1,7 @@
 //! Offscreen UI test of opening archives and disc images in the real app:
 //! the welcome screen offers it, a dropped ZIP archive or disc image opens
 //! like the folder, the recent list brings it back, and an archive that
-//! cannot be opened says why. Set `SUMMRISE_SNAPSHOT_DIR` to keep the
+//! cannot be opened says why. Set `SLICEWISE_SNAPSHOT_DIR` to keep the
 //! rendered PNGs for review.
 
 use std::path::{Path, PathBuf};
@@ -11,17 +11,17 @@ use std::time::{Duration, Instant};
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
 use egui_material_icons::icons::ICON_CLOSE;
-use summrise_testkit::archive::{IsoNames, ZipEntry, ZipMethod, iso_image, zip_archive, zip_folder};
-use summrise_testkit::{PhantomOptions, write_phantom_study};
-use summrise_ui::{AppOptions, SumMRIseApp};
+use slicewise_testkit::archive::{IsoNames, ZipEntry, ZipMethod, iso_image, zip_archive, zip_folder};
+use slicewise_testkit::{PhantomOptions, write_phantom_study};
+use slicewise_ui::{AppOptions, SlicewiseApp};
 
-type App<'a> = Harness<'a, SumMRIseApp>;
+type App<'a> = Harness<'a, SlicewiseApp>;
 
 fn app(open: Option<PathBuf>) -> App<'static> {
     Harness::builder()
         .with_size([1280.0, 800.0])
         .wgpu()
-        .build_eframe(move |cc| SumMRIseApp::new(cc, AppOptions { open, ..AppOptions::default() }))
+        .build_eframe(move |cc| SlicewiseApp::new(cc, AppOptions { open, ..AppOptions::default() }))
 }
 
 /// Runs UI frames until something labelled `label` is on screen.
@@ -42,7 +42,7 @@ fn wait_for(harness: &mut App<'_>, label: &str) {
 fn save(harness: &mut App<'_>, name: &str) {
     let image = harness.render().expect("wgpu render");
     assert!(image.width() > 0 && image.height() > 0);
-    if let Some(dir) = std::env::var_os("SUMMRISE_SNAPSHOT_DIR").map(PathBuf::from) {
+    if let Some(dir) = std::env::var_os("SLICEWISE_SNAPSHOT_DIR").map(PathBuf::from) {
         std::fs::create_dir_all(&dir).expect("snapshot dir");
         image.save(dir.join(format!("{name}.png"))).expect("save png");
     }
@@ -149,7 +149,7 @@ fn archive_that_cannot_be_opened_says_why() {
 
     // A disc image in a format that is not read.
     let udf = dir.path().join("dvd.iso");
-    std::fs::write(&udf, summrise_testkit::archive::udf_only_image()).expect("write");
+    std::fs::write(&udf, slicewise_testkit::archive::udf_only_image()).expect("write");
     drop_file(&mut harness, &udf);
     wait_for(&mut harness, "dvd.iso is a disc image in UDF format");
     save(&mut harness, "archive-7-udf");

@@ -12,9 +12,9 @@ use egui_material_icons::icons::{
     ICON_FLIP, ICON_RESTART_ALT, ICON_ROTATE_90_DEGREES_CCW, ICON_ROTATE_90_DEGREES_CW, ICON_SCREEN_ROTATION_ALT,
     ICON_SWAP_HORIZ, ICON_SWAP_VERT,
 };
-use summrise_core::imaging::MprAxis;
-use summrise_core::{ViewKind, ViewState};
-use summrise_i18n::tr;
+use slicewise_core::imaging::MprAxis;
+use slicewise_core::{ViewKind, ViewState};
+use slicewise_i18n::tr;
 
 use crate::theme;
 use crate::widgets::{alt_key, alt_shortcut, icon};

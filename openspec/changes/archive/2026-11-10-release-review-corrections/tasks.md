@@ -21,4 +21,4 @@
 ## 5. Specifications and documents
 
 - [x] 5.1 `dicom-conformance`: the JPEG-LS scenario says "Yes (release builds)"
-- [x] 5.2 Settings folder named correctly (`com.summrise.Viewer`), dead README link, print queue on macOS and Linux only, glibc 2.35, `--ignore-missing` for the checksums
+- [x] 5.2 Settings folder named correctly (`com.slicewise.Viewer`), dead README link, print queue on macOS and Linux only, glibc 2.35, `--ignore-missing` for the checksums

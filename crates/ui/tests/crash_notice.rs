@@ -4,24 +4,25 @@
 
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
-use summrise_ui::{AppOptions, SumMRIseApp};
+use slicewise_ui::{AppOptions, SlicewiseApp};
 
-fn shows(harness: &Harness<'_, SumMRIseApp>, text: &str) -> bool {
+fn shows(harness: &Harness<'_, SlicewiseApp>, text: &str) -> bool {
     harness.query_all_by_label_contains(text).next().is_some()
 }
 
 #[test]
 fn a_crash_of_the_last_run_is_told_at_the_next_start() {
-    let report = std::path::PathBuf::from("/home/someone/.local/state/summrise/crash-reports/SumMRIse-crash-2026.txt");
+    let report =
+        std::path::PathBuf::from("/home/someone/.local/state/slicewise/crash-reports/Slicewise-crash-2026.txt");
     let options = AppOptions { crash_report: Some(report.clone()), ..AppOptions::default() };
     let mut harness =
-        Harness::builder().with_size([960.0, 600.0]).build_eframe(move |cc| SumMRIseApp::new(cc, options));
+        Harness::builder().with_size([960.0, 600.0]).build_eframe(move |cc| SlicewiseApp::new(cc, options));
     harness.run_steps(4);
-    assert!(shows(&harness, "SumMRIse closed unexpectedly"));
+    assert!(shows(&harness, "Slicewise closed unexpectedly"));
     assert!(shows(&harness, "stopped because of a fault in the program"));
     assert!(shows(&harness, "It contains no patient data"));
     assert!(shows(&harness, &report.display().to_string()), "the path of the report");
-    if let Some(dir) = std::env::var_os("SUMMRISE_SNAPSHOT_DIR") {
+    if let Some(dir) = std::env::var_os("SLICEWISE_SNAPSHOT_DIR") {
         let dir = std::path::PathBuf::from(dir);
         std::fs::create_dir_all(&dir).expect("snapshot dir");
         if let Ok(image) = harness.render() {
@@ -30,16 +31,16 @@ fn a_crash_of_the_last_run_is_told_at_the_next_start() {
     }
     harness.get_by_label("Copy path").click();
     harness.run_steps(2);
-    assert!(shows(&harness, "SumMRIse closed unexpectedly"), "copying leaves it open");
+    assert!(shows(&harness, "Slicewise closed unexpectedly"), "copying leaves it open");
     harness.get_by_label("Close").click();
     harness.run_steps(3);
-    assert!(!shows(&harness, "SumMRIse closed unexpectedly"), "Close closes it");
+    assert!(!shows(&harness, "Slicewise closed unexpectedly"), "Close closes it");
 }
 
 #[test]
 fn without_a_crash_there_is_no_notice() {
     let mut harness =
-        Harness::builder().with_size([960.0, 600.0]).build_eframe(|cc| SumMRIseApp::new(cc, AppOptions::default()));
+        Harness::builder().with_size([960.0, 600.0]).build_eframe(|cc| SlicewiseApp::new(cc, AppOptions::default()));
     harness.run_steps(4);
     assert!(!shows(&harness, "closed unexpectedly"));
 }

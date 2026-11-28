@@ -28,7 +28,7 @@ details" for that export; the choice is not remembered.
 
 #### Scenario: Default export with annotations
 - **WHEN** the user saves "with annotations" without changing any option
-- **THEN** the picture shows the study and series texts but no patient name, ID or birth date, and the suggested file name has the form `SumMRIse-CT-S1-031.png`
+- **THEN** the picture shows the study and series texts but no patient name, ID or birth date, and the suggested file name has the form `Slicewise-CT-S1-031.png`
 
 #### Scenario: Details switched on once
 - **WHEN** the user ticks "Include patient details" for one export and later opens the export dialog again
@@ -115,7 +115,7 @@ name SHALL hold no patient details. The burned-in text warning SHALL apply to pr
 
 #### Scenario: Default print job
 - **WHEN** the user prints without changing any option
-- **THEN** the pages show no patient name, ID or birth date, the job title is `SumMRIse`, and the suggested PDF name has the form `SumMRIse-CT-S1.pdf`
+- **THEN** the pages show no patient name, ID or birth date, the job title is `Slicewise`, and the suggested PDF name has the form `Slicewise-CT-S1.pdf`
 
 #### Scenario: Details switched on once
 - **WHEN** the user ticks "Include patient details" for one print job and opens the print window again
@@ -135,7 +135,7 @@ system said, and nothing SHALL be retried by itself.
 
 #### Scenario: Printing on macOS or Linux with CUPS
 - **WHEN** the system lists the printers "Office" (the default) and "Home" and the user chooses "Home" and 2 copies
-- **THEN** `lp` receives the PDF on standard input with that printer, 2 copies and the title `SumMRIse`, and the application writes no file
+- **THEN** `lp` receives the PDF on standard input with that printer, 2 copies and the title `Slicewise`, and the application writes no file
 
 #### Scenario: No print system
 - **WHEN** `lp` does not exist on the computer, as on Windows

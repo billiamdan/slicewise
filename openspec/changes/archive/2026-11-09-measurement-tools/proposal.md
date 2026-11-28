@@ -19,7 +19,7 @@ compare it between two examinations.
 
 Patient safety: measurements are computed in patient millimetres from the DICOM
 geometry, are covered by tests against a phantom of known size, and are presented as
-approximate and not for diagnosis. SumMRIse remains a non-diagnostic viewer.
+approximate and not for diagnosis. Slicewise remains a non-diagnostic viewer.
 
 ## Capabilities
 

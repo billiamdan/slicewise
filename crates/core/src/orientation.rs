@@ -6,7 +6,7 @@
 //! else through the same orientation — edge letters, crosshair, the value
 //! under the pointer — so that what is on screen stays true.
 
-use summrise_imaging::DVec3;
+use slicewise_imaging::DVec3;
 
 use crate::view::ViewTransform;
 
@@ -171,8 +171,8 @@ impl ViewTransform {
 
 #[cfg(test)]
 mod tests {
-    use summrise_imaging::{EdgeLabels, MprAxis};
-    use summrise_testkit::PhantomOptions;
+    use slicewise_imaging::{EdgeLabels, MprAxis};
+    use slicewise_testkit::PhantomOptions;
 
     use super::*;
     use crate::series::testing::{load, phantom};

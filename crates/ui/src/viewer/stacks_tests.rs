@@ -1,7 +1,7 @@
 //! Series split into stacks and cine playback in the viewer, driven offscreen
 //! through the keyboard, the playback bar and the clock of the harness (every
 //! frame moves the UI clock on by the harness step, so no test depends on
-//! real time; only loading runs on threads). Set `SUMMRISE_SNAPSHOT_DIR` to
+//! real time; only loading runs on threads). Set `SLICEWISE_SNAPSHOT_DIR` to
 //! keep renderings for review.
 //!
 //! The data is the stacks study of the testkit: a marker sphere at L 40, A 35,
@@ -16,13 +16,13 @@ use std::time::{Duration, Instant};
 use egui::{Key, Theme};
 use egui_kittest::Harness;
 use egui_kittest::kittest::{NodeT, Queryable};
-use summrise_core::dicom::{DecodedInstance, DicomError, InstanceHeader, Media, Progress, scan};
-use summrise_core::imaging::{DVec3, Look, MprAxis, Quality, Window};
-use summrise_core::{
+use slicewise_core::dicom::{DecodedInstance, DicomError, InstanceHeader, Media, Progress, scan};
+use slicewise_core::imaging::{DVec3, Look, MprAxis, Quality, Window};
+use slicewise_core::{
     DicomFiles, ImageSource, Layout, SeriesData, SeriesKey, Session, Settings, ViewKind, ViewState, Waker,
 };
-use summrise_testkit::MARKER_POSITION;
-use summrise_testkit::stacks::{self as phantoms, write_stacks_study};
+use slicewise_testkit::MARKER_POSITION;
+use slicewise_testkit::stacks::{self as phantoms, write_stacks_study};
 
 use super::Viewer;
 use crate::app::{Action, Toasts};
@@ -52,7 +52,7 @@ struct Fixture {
 }
 
 fn snapshot_dir() -> Option<PathBuf> {
-    std::env::var_os("SUMMRISE_SNAPSHOT_DIR").map(PathBuf::from)
+    std::env::var_os("SLICEWISE_SNAPSHOT_DIR").map(PathBuf::from)
 }
 
 /// Holds back the images after the first time point (instance numbers above

@@ -1,14 +1,14 @@
 //! End-to-end import tests against the synthetic CD written by
-//! `summrise-testkit` (no real patient data involved).
+//! `slicewise-testkit` (no real patient data involved).
 
 use std::path::Path;
 
-use summrise_dicom::{
+use slicewise_dicom::{
     Acquisition, DiscoverySource, Media, Progress, SeriesImages, discover, format, load_series, read_metadata, scan,
     thumbnail,
 };
-use summrise_imaging::{AnatomicalPlane, DVec3, MprAxis, VolumeError, reslice};
-use summrise_testkit::{
+use slicewise_imaging::{AnatomicalPlane, DVec3, MprAxis, VolumeError, reslice};
+use slicewise_testkit::{
     CT_BONE_AXIS_MM, CT_BONE_HU, CT_MARKER_HU, CT_SOFT_TISSUE_HU, CT_VESSEL_AXIS_MM, CT_VESSEL_HU, CtPhantom,
     INSTITUTION, MARKER_POSITION, PATIENT_NAME, PhantomOptions, WrittenStudy, write_phantom_study,
 };

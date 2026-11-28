@@ -1,6 +1,6 @@
 ## Context
 
-`summrise_imaging::reslice` resamples a volume on one of three fixed planes
+`slicewise_imaging::reslice` resamples a volume on one of three fixed planes
 (`MprAxis::basis()`: screen-right, screen-down and viewing normal in patient space).
 `ViewState` holds the crosshair (a patient position); every reformat view shows the plane
 through it, and the viewport draws one horizontal and one vertical line for the two other

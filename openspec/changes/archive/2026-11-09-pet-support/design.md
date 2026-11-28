@@ -31,7 +31,7 @@ The session loads the displayed series and pauses or evicts the others.
 ## Decisions
 
 ### D1 — SUVbw: the QIBA calculation, happy path, as a pure function (binding)
-`summrise_dicom::pet::suv_bw(&PetHeader) -> Result<SuvScale, SuvRefusal>` follows the
+`slicewise_dicom::pet::suv_bw(&PetHeader) -> Result<SuvScale, SuvRefusal>` follows the
 vendor-neutral pseudo-code published by QIBA (UPICT/QIBA FDG-PET, "SUV calculation"):
 
 1. Units (0054,1001) must be `BQML`. `GML` (values stored as SUV by the scanner or a
@@ -142,7 +142,7 @@ Alternatives considered:
   patient, and the weight is patient data.
 
 ### D6 — Colour maps (binding)
-`summrise_imaging::colormap::Colormap` has four lookup tables of 256 RGB entries, indexed
+`slicewise_imaging::colormap::Colormap` has four lookup tables of 256 RGB entries, indexed
 by the display level (0 = the low end of the window, 255 = the high end):
 
 | Map | Entry 0 | Entry 255 | Between |
@@ -173,7 +173,7 @@ is attempted: positions come from the scanners. A PET in another Frame of Refere
 not offered at all. Positions are compared in patient coordinates (LPS) only.
 
 ### D8 — Resampling and blending, one helper per render path (binding)
-`summrise_imaging::fusion`:
+`slicewise_imaging::fusion`:
 - `PixelGrid`: the patient position of pixel (0, 0) of the displayed picture and the
   steps for one column and one row — from the acquired image's plane (Image Position,
   Orientation and Pixel Spacing) or from the reformat (`MprImage`).
@@ -323,6 +323,6 @@ API changes for code outside this change (no file-format or settings change):
   `is_pristine` include them.
 - `RenderCache::update` takes the overlay series (`Option<&SeriesData>`), and
   `Inspector::show` the uptake section, as one more argument each.
-- New: `summrise_dicom::pet`, `summrise_imaging::{colormap, fusion}`,
-  `summrise_core::pet`, `Session::{set_overlay, overlay, overlay_status,
-  overlay_candidates, underlay_candidates}`, `summrise_testkit::pet`.
+- New: `slicewise_dicom::pet`, `slicewise_imaging::{colormap, fusion}`,
+  `slicewise_core::pet`, `Session::{set_overlay, overlay, overlay_status,
+  overlay_candidates, underlay_candidates}`, `slicewise_testkit::pet`.

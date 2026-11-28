@@ -1,8 +1,8 @@
-//! Build automation for SumMRIse — `cargo xtask <command>`.
+//! Build automation for Slicewise — `cargo xtask <command>`.
 //!
 //! Commands:
 //!   icons                         Regenerate the app icon (PNG set, .icns, .ico)
-//!   bundle-macos [options]        Build SumMRIse.app (and optionally a .dmg), with JPEG-LS
+//!   bundle-macos [options]        Build Slicewise.app (and optionally a .dmg), with JPEG-LS
 //!       --universal               arm64 + x86_64 universal binary (default: host arch)
 //!       --sign <identity>         codesign identity (default: "-" = ad-hoc)
 //!       --dmg                     also create a compressed disk image
@@ -29,9 +29,9 @@ use image::{Rgba, RgbaImage};
 mod notices;
 mod package;
 
-const APP_NAME: &str = "SumMRIse";
-const BUNDLE_ID: &str = "com.summrise.Viewer";
-const BIN: &str = "summrise";
+const APP_NAME: &str = "Slicewise";
+const BUNDLE_ID: &str = "com.slicewise.Viewer";
+const BIN: &str = "slicewise";
 
 fn main() -> Result<()> {
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -176,10 +176,10 @@ fn icons() -> Result<()> {
             image::codecs::ico::IcoFrame::as_png(img.as_raw(), s, s, image::ExtendedColorType::Rgba8)
         })
         .collect::<Result<_, _>>()?;
-    image::codecs::ico::IcoEncoder::new(fs::File::create(ico_dir.join("summrise.ico"))?).encode_images(&frames)?;
+    image::codecs::ico::IcoEncoder::new(fs::File::create(ico_dir.join("slicewise.ico"))?).encode_images(&frames)?;
     // macOS .icns via iconutil
     if cfg!(target_os = "macos") {
-        let iconset = std::env::temp_dir().join("SumMRIse-AppIcon.iconset");
+        let iconset = std::env::temp_dir().join("Slicewise-AppIcon.iconset");
         let _ = fs::remove_dir_all(&iconset);
         fs::create_dir_all(&iconset)?;
         for (base, scale) in
@@ -334,8 +334,8 @@ fn bundle_macos(args: &[String]) -> Result<()> {
 
 fn fixtures(args: &[String]) -> Result<()> {
     let dir = args.iter().find(|a| !a.starts_with("--")).context("usage: cargo xtask fixtures <dir> [--small]")?;
-    let opts = if flag(args, "--small") { summrise_testkit::PhantomOptions::small() } else { Default::default() };
-    let study = summrise_testkit::write_phantom_study(Path::new(dir), &opts)?;
+    let opts = if flag(args, "--small") { slicewise_testkit::PhantomOptions::small() } else { Default::default() };
+    let study = slicewise_testkit::write_phantom_study(Path::new(dir), &opts)?;
     println!(
         "wrote {} series ({} files) to {dir}",
         study.series.len(),
@@ -379,7 +379,7 @@ const LISTED: usize = 25;
 /// dropped), then says per language what was added, removed, is
 /// untranslated or wrong.
 fn i18n() -> Result<()> {
-    use summrise_i18n::{po, tooling};
+    use slicewise_i18n::{po, tooling};
 
     let root = root();
     let messages = match tooling::scan_workspace(&root) {
@@ -403,7 +403,7 @@ fn i18n() -> Result<()> {
         println!("updated crates/i18n/locales/messages.pot");
     }
     let mut wrong = 0;
-    for language in summrise_i18n::translated_languages() {
+    for language in slicewise_i18n::translated_languages() {
         let path = locales.join(format!("{}.po", language.code));
         let text = fs::read_to_string(&path).unwrap_or_default();
         let existing = po::parse(&text).with_context(|| format!("{} cannot be read", path.display()))?;

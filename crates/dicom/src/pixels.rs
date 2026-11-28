@@ -17,8 +17,8 @@ use dicom_object::mem::InMemElement;
 use dicom_object::{DefaultDicomObject, InMemDicomObject};
 use dicom_pixeldata::{DecodedPixelData, PhotometricInterpretation, PixelRepresentation};
 use log::debug;
-use summrise_i18n::tr;
-use summrise_imaging::{
+use slicewise_i18n::tr;
+use slicewise_imaging::{
     Frame, FramePixels, GraphicsPlane, LookupTable, LutError, Padding, Palette, VoiLut, VoxelBuffer, auto_window,
 };
 
@@ -51,7 +51,7 @@ impl InstanceExtras {
 /// What one frame has besides its values.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct FrameExtras {
-    /// The values that are padding (see `summrise_imaging::padding`).
+    /// The values that are padding (see `slicewise_imaging::padding`).
     pub padding: Option<Padding>,
     /// The scanner graphics drawn over the frame, shared between frames when
     /// one plane applies to several.
@@ -125,10 +125,10 @@ pub(crate) fn decode_frames(
 }
 
 /// An automatic window from the values of `frame` that are not padding.
-pub(crate) fn auto_window_of(frame: &Frame, padding: Option<Padding>) -> Option<summrise_imaging::Window> {
+pub(crate) fn auto_window_of(frame: &Frame, padding: Option<Padding>) -> Option<slicewise_imaging::Window> {
     match &frame.pixels {
-        FramePixels::Gray(b) => auto_window(summrise_imaging::window::subsample(b.len(), 65_536, |i| {
-            summrise_imaging::padding::visible(b.get(i), padding)
+        FramePixels::Gray(b) => auto_window(slicewise_imaging::window::subsample(b.len(), 65_536, |i| {
+            slicewise_imaging::padding::visible(b.get(i), padding)
         })),
         FramePixels::Rgb(_) => None,
     }

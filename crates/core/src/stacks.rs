@@ -1,5 +1,5 @@
 //! The stack shown of a series that holds several sets of images at the same
-//! slice positions (`summrise_dicom::Stacks`), and the contrast window of each
+//! slice positions (`slicewise_dicom::Stacks`), and the contrast window of each
 //! stack.
 //!
 //! [`ViewState::slice`] counts inside the current stack; [`ViewState::slot_index`]
@@ -11,7 +11,7 @@
 //! through them does not flicker (`openspec/changes/multi-phase-cine/design.md`,
 //! D6 and D7).
 
-use summrise_imaging::Window;
+use slicewise_imaging::Window;
 
 use crate::series::SeriesData;
 use crate::view::ViewState;
@@ -141,10 +141,10 @@ impl ViewState {
 
 #[cfg(test)]
 mod tests {
-    use summrise_dicom::{Media, Progress, StudyIndex, decode_instance, plan_series, read_instance, scan};
-    use summrise_imaging::{DVec3, MprAxis, reslice_plane};
-    use summrise_testkit::stacks::{self as phantoms, write_stacks_study};
-    use summrise_testkit::{MARKER_POSITION, PhantomOptions};
+    use slicewise_dicom::{Media, Progress, StudyIndex, decode_instance, plan_series, read_instance, scan};
+    use slicewise_imaging::{DVec3, MprAxis, reslice_plane};
+    use slicewise_testkit::stacks::{self as phantoms, write_stacks_study};
+    use slicewise_testkit::{MARKER_POSITION, PhantomOptions};
 
     use super::*;
     use crate::series::testing::{load, phantom};

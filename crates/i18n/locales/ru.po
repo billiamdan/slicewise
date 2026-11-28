@@ -1,10 +1,10 @@
-# Russian translations of SumMRIse.
+# Russian translations of Slicewise.
 # Brought up to date with the source code by `cargo xtask i18n`; translators fill in the msgstr lines.
 # Rules for translators: design.md of the OpenSpec change `translations`.
 # Plural forms: msgstr[0] for 1, 21, 31, 41, 51, 61, …; msgstr[1] for 2, 3, 4, 22, 23, 24, …; msgstr[2] for 0, 5, 6, 7, 8, 9, ….
 msgid ""
 msgstr ""
-"Project-Id-Version: SumMRIse\n"
+"Project-Id-Version: Slicewise\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1099,8 +1099,8 @@ msgid "Not recorded"
 msgstr "Не указано"
 
 #: crates/core/src/pet.rs
-msgid "SUV (standardised uptake value by body weight), computed by SumMRIse; approximate"
-msgstr "SUV (стандартизированный уровень накопления по массе тела), вычислен программой SumMRIse; значение приблизительное"
+msgid "SUV (standardised uptake value by body weight), computed by Slicewise; approximate"
+msgstr "SUV (стандартизированный уровень накопления по массе тела), вычислен программой Slicewise; значение приблизительное"
 
 #: crates/core/src/pet.rs
 msgid "SUV, as stored in the images by the scanner or a workstation (g/ml)"
@@ -2928,8 +2928,8 @@ msgstr "Лимит памяти"
 
 #: crates/ui/src/app.rs
 #: crates/ui/src/welcome.rs
-msgid "About SumMRIse"
-msgstr "О программе SumMRIse"
+msgid "About Slicewise"
+msgstr "О программе Slicewise"
 
 #: crates/ui/src/app.rs
 msgid "Restore defaults"
@@ -3284,20 +3284,20 @@ msgid "Matching series of the studies of {earlier} and {later} side by side, the
 msgstr "Соответствующие серии исследований от {earlier} и {later} рядом, более раннее слева. Чтобы заменить одну из сторон, перетащите на неё другую серию."
 
 #: crates/ui/src/crash_notice.rs
-msgid "SumMRIse closed unexpectedly"
-msgstr "Работа SumMRIse неожиданно прервана"
+msgid "Slicewise closed unexpectedly"
+msgstr "Работа Slicewise неожиданно прервана"
 
 #: crates/ui/src/crash_notice.rs
-msgid "The last time SumMRIse was used, it stopped because of a fault in the program."
-msgstr "При последнем использовании работа SumMRIse была прервана из-за ошибки в программе."
+msgid "The last time Slicewise was used, it stopped because of a fault in the program."
+msgstr "При последнем использовании работа Slicewise была прервана из-за ошибки в программе."
 
 #: crates/ui/src/crash_notice.rs
 msgid "Something went wrong"
 msgstr "Что-то пошло не так"
 
 #: crates/ui/src/crash_notice.rs
-msgid "Part of SumMRIse stopped because of a fault in the program, and what it was doing may be incomplete. If something looks wrong, close SumMRIse and open it again."
-msgstr "Часть SumMRIse остановилась из-за ошибки в программе, и то, что она выполняла, может быть не завершено. Если что-то выглядит неправильно, закройте SumMRIse и откройте снова."
+msgid "Part of Slicewise stopped because of a fault in the program, and what it was doing may be incomplete. If something looks wrong, close Slicewise and open it again."
+msgstr "Часть Slicewise остановилась из-за ошибки в программе, и то, что она выполняла, может быть не завершено. Если что-то выглядит неправильно, закройте Slicewise и откройте снова."
 
 #: crates/ui/src/crash_notice.rs
 msgid "Copy path"
@@ -3308,16 +3308,16 @@ msgid "A report was saved. It contains no patient data: no names, IDs, dates of 
 msgstr "Отчёт сохранён. Он не содержит данных пациента: ни имён, ни идентификаторов, ни дат рождения, ни имён файлов, ни значений из изображений. Вы можете отправить его вместе с сообщением об ошибке, чтобы помочь её исправить."
 
 #: crates/ui/src/crash_notice.rs
-msgid "SumMRIse stopped because of a fault in the program."
-msgstr "Работа SumMRIse прервана из-за ошибки в программе."
+msgid "Slicewise stopped because of a fault in the program."
+msgstr "Работа Slicewise прервана из-за ошибки в программе."
 
 #: crates/ui/src/crash_notice.rs
 msgid "No report could be saved."
 msgstr "Не удалось сохранить отчёт."
 
 #: crates/ui/src/crash_notice.rs
-msgid "SumMRIse could not start"
-msgstr "Не удалось запустить SumMRIse"
+msgid "Slicewise could not start"
+msgstr "Не удалось запустить Slicewise"
 
 #: crates/ui/src/crash_notice.rs
 msgid "The window could not be opened: {reason}"
@@ -3458,8 +3458,8 @@ msgid "image not on this disc"
 msgstr "изображения нет на этом диске"
 
 #: crates/ui/src/documents.rs
-msgid "These are the values the scanner recorded. SumMRIse calculates nothing from them."
-msgstr "Это значения, записанные аппаратом. SumMRIse ничего по ним не рассчитывает."
+msgid "These are the values the scanner recorded. Slicewise calculates nothing from them."
+msgstr "Это значения, записанные аппаратом. Slicewise ничего по ним не рассчитывает."
 
 #. the columns of the table of a dose report. CTDIvol and DLP (dose-length product) are international abbreviations.
 #: crates/ui/src/documents.rs
@@ -3794,8 +3794,8 @@ msgid "The picture itself may show personal details"
 msgstr "Само изображение может показывать личные данные"
 
 #: crates/ui/src/export.rs
-msgid "Names or other personal details can be part of this picture, as in a scanned page or an ultrasound image. SumMRIse cannot remove them."
-msgstr "Имена или другие личные данные могут быть частью этого изображения, например на отсканированной странице или снимке УЗИ. SumMRIse не может их удалить."
+msgid "Names or other personal details can be part of this picture, as in a scanned page or an ultrasound image. Slicewise cannot remove them."
+msgstr "Имена или другие личные данные могут быть частью этого изображения, например на отсканированной странице или снимке УЗИ. Slicewise не может их удалить."
 
 #: crates/ui/src/export.rs
 msgid "Could not save the image: the picture is not available."
@@ -4008,8 +4008,8 @@ msgid "Third-party licences"
 msgstr "Лицензии сторонних компонентов"
 
 #: crates/ui/src/licences.rs
-msgid "SumMRIse is built with software by others. Their licences follow in their original wording, in English. The same text is in the file THIRD-PARTY-NOTICES.txt that comes with the application."
-msgstr "SumMRIse использует программное обеспечение других авторов. Их лицензии приведены ниже в оригинальной формулировке на английском языке. Тот же текст содержится в файле THIRD-PARTY-NOTICES.txt, который поставляется вместе с приложением."
+msgid "Slicewise is built with software by others. Their licences follow in their original wording, in English. The same text is in the file THIRD-PARTY-NOTICES.txt that comes with the application."
+msgstr "Slicewise использует программное обеспечение других авторов. Их лицензии приведены ниже в оригинальной формулировке на английском языке. Тот же текст содержится в файле THIRD-PARTY-NOTICES.txt, который поставляется вместе с приложением."
 
 #: crates/ui/src/licences.rs
 msgid "Scroll with the mouse or with Page Up, Page Down, Home and End."
@@ -4405,8 +4405,8 @@ msgid "The system's print queue may keep a copy until it has printed."
 msgstr "Очередь печати системы может хранить копию до окончания печати."
 
 #: crates/ui/src/print.rs
-msgid "This computer has no print system SumMRIse can use. Printing continues in the application that opens the PDF."
-msgstr "На этом компьютере нет системы печати, которую может использовать SumMRIse. Печать продолжается в приложении, которое откроет PDF."
+msgid "This computer has no print system Slicewise can use. Printing continues in the application that opens the PDF."
+msgstr "На этом компьютере нет системы печати, которую может использовать Slicewise. Печать продолжается в приложении, которое откроет PDF."
 
 #: crates/ui/src/print.rs
 msgid "Printer"
@@ -4904,8 +4904,8 @@ msgstr "Изображения обрабатываются только на э
 
 #. keep this statement unambiguous and at least as strong as the English.
 #: crates/ui/src/welcome.rs
-msgid "SumMRIse is intended for personal and educational viewing. It is not a medical device and must not be used for diagnosis — discuss your images with your doctor."
-msgstr "Программа SumMRIse предназначена для личного и учебного просмотра. Она не является медицинским изделием, и её нельзя использовать для диагностики — обсудите свои изображения с врачом."
+msgid "Slicewise is intended for personal and educational viewing. It is not a medical device and must not be used for diagnosis — discuss your images with your doctor."
+msgstr "Программа Slicewise предназначена для личного и учебного просмотра. Она не является медицинским изделием, и её нельзя использовать для диагностики — обсудите свои изображения с врачом."
 
 #. the names of modifier keys as printed on keyboards of your language (German: Strg).
 #: crates/ui/src/widgets.rs

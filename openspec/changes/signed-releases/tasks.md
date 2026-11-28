@@ -3,7 +3,7 @@
 - [ ] 1.1 Apple Developer ID Application certificate and notarization credentials (from `macos-distribution` 2.5) — needs an Apple Developer Program membership
 - [ ] 1.2 CI secrets and a notarize + staple step in the macOS package job — implemented (`package.yml` imports the certificate into a temporary keychain and `bundle-macos --notary-key` notarizes, staples and validates the DMG with an App Store Connect API key when `APPLE_API_KEY_P8`, `APPLE_API_KEY_ID` and `APPLE_API_ISSUER` exist), but never run: needs 1.1
 - [ ] 1.3 Verify `spctl --assess` on a second Mac — needs a signed, notarized build; the package job runs it when the signing and the notarization secrets exist
-- [ ] 1.4 Run the x86_64 slice on an Intel Mac or under Rosetta (from `macos-distribution` 2.4) — the package job starts `arch -x86_64 summrise --version` where the runner has Rosetta (it printed `SumMRIse 0.3.0` in CI run 42684689436); opening the synthetic CD needs the real window
+- [ ] 1.4 Run the x86_64 slice on an Intel Mac or under Rosetta (from `macos-distribution` 2.4) — the package job starts `arch -x86_64 slicewise --version` where the runner has Rosetta (it printed `Slicewise 0.3.0` in CI run 42684689436); opening the synthetic CD needs the real window
 
 ## 2. Publishing
 

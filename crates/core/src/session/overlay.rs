@@ -13,10 +13,10 @@
 
 use std::sync::Arc;
 
-use summrise_dicom::Series;
-use summrise_dicom::format::number;
-use summrise_i18n::tr;
-use summrise_imaging::VolumeError;
+use slicewise_dicom::Series;
+use slicewise_dicom::format::number;
+use slicewise_i18n::tr;
+use slicewise_imaging::VolumeError;
 
 use super::{SeriesKey, SeriesState, Session};
 use crate::pet;
@@ -132,7 +132,7 @@ impl Session {
     /// the displayed series.
     fn overlay_blocker(&self, key: SeriesKey) -> Option<OverlayProblem> {
         let series = self.series(key)?;
-        if let Some(issue) = summrise_dicom::plan_series(series).volume_issue {
+        if let Some(issue) = slicewise_dicom::plan_series(series).volume_issue {
             return Some(OverlayProblem::NoVolume(issue));
         }
         // What is loaded completely has its true size; the rest is estimated from the headers.
@@ -173,8 +173,8 @@ impl Session {
 mod tests {
     use std::time::{Duration, Instant};
 
-    use summrise_dicom::{Progress, StudyIndex, scan};
-    use summrise_testkit::pet::{self as phantom, PetStudyOptions, write_pet_study};
+    use slicewise_dicom::{Progress, StudyIndex, scan};
+    use slicewise_testkit::pet::{self as phantom, PetStudyOptions, write_pet_study};
 
     use super::*;
     use crate::session::SessionEvent;

@@ -1,5 +1,5 @@
 //! The language of the interface in the real app, with a German test
-//! catalogue in place of the compiled one (`summrise_i18n::with_catalogue`;
+//! catalogue in place of the compiled one (`slicewise_i18n::with_catalogue`;
 //! the active language is global, so these tests run one at a time, in a test
 //! binary of their own): the setting changes the text from the next frame
 //! on, "System language" follows the languages the system prefers, and
@@ -12,8 +12,8 @@ use egui::accesskit::Role;
 use egui::{Key, Modifiers};
 use egui_kittest::kittest::{NodeT, Queryable, by};
 use egui_material_icons::icons::{ICON_BADGE, ICON_CONTRAST};
-use summrise_i18n::{Catalogue, active_language, english_plural_form, with_catalogue};
-use summrise_testkit::{PhantomOptions, write_phantom_study};
+use slicewise_i18n::{Catalogue, active_language, english_plural_form, with_catalogue};
+use slicewise_testkit::{PhantomOptions, write_phantom_study};
 
 mod tour;
 
@@ -105,7 +105,7 @@ fn system_language_picks_the_base_language_and_falls_back_to_english() {
             assert_eq!(active_language(), expected, "a system that prefers {system}");
             // The welcome screen speaks that language: the test catalogue stands in for
             // German, the compiled catalogues give the others.
-            let welcome = summrise_i18n::tr!("Open folder or disc…");
+            let welcome = slicewise_i18n::tr!("Open folder or disc…");
             assert_eq!(welcome == "Open folder or disc…", expected == "en", "{system}: {welcome:?}");
             assert!(expected != "de" || welcome == "Ordner oder Datenträger öffnen…", "the test catalogue");
             assert!(shows(&app, welcome), "{system}: {welcome:?}");
@@ -127,7 +127,7 @@ fn privacy_mode_hides_the_patient_details_in_every_language() {
         tour::click(&mut app, ICON_BADGE.codepoint);
         settle(&mut app, Duration::from_millis(300));
         assert!(!shows(&app, "Patient (de)"), "the translated patient section is hidden");
-        assert!(!shows(&app, "SYNTHETIC PHANTOM") && !shows(&app, summrise_testkit::PATIENT_ID));
+        assert!(!shows(&app, "SYNTHETIC PHANTOM") && !shows(&app, slicewise_testkit::PATIENT_ID));
         assert!(shows(&app, "Untersuchung"), "the other sections stay");
     });
 }

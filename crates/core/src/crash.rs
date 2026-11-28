@@ -9,7 +9,7 @@
 //! about the computer (system, processor, time). A message composed while the
 //! program ran — which could quote a name, a file path or a value read from a
 //! disc — is withheld, never filtered. Expected panics, on damaged files, leave
-//! no report ([`summrise_dicom::panics`]).
+//! no report ([`slicewise_dicom::panics`]).
 //!
 //! The binary installs the hook with [`install`]; the interface asks for
 //! reports written while it runs with [`take_new_report`], and the binary asks
@@ -25,12 +25,12 @@ use std::path::{Path, PathBuf};
 use std::sync::{Mutex, OnceLock, PoisonError};
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use summrise_dicom::panics;
+use slicewise_dicom::panics;
 
 /// Reports kept in the folder; older ones are deleted.
 pub const KEPT: usize = 5;
 /// The beginning of the name of every report.
-const PREFIX: &str = "SumMRIse-crash-";
+const PREFIX: &str = "Slicewise-crash-";
 /// The file naming the report of a crash that ended the program and that the
 /// user has not been told about yet.
 const UNSEEN: &str = "unseen.txt";
@@ -42,18 +42,18 @@ static NEW: Mutex<Option<PathBuf>> = Mutex::new(None);
 /// The report of the fault that ended the program.
 static FATAL: Mutex<Option<PathBuf>> = Mutex::new(None);
 
-/// The folder for crash reports of this user: `~/Library/Logs/SumMRIse` on
-/// macOS, `%LOCALAPPDATA%\SumMRIse\Crash reports` on Windows and
-/// `$XDG_STATE_HOME/summrise/crash-reports` (`~/.local/state/…`) elsewhere.
+/// The folder for crash reports of this user: `~/Library/Logs/Slicewise` on
+/// macOS, `%LOCALAPPDATA%\Slicewise\Crash reports` on Windows and
+/// `$XDG_STATE_HOME/slicewise/crash-reports` (`~/.local/state/…`) elsewhere.
 pub fn default_folder() -> Option<PathBuf> {
     let var = |name: &str| std::env::var_os(name).map(PathBuf::from).filter(|p| p.is_absolute());
     if cfg!(target_os = "macos") {
-        Some(var("HOME")?.join("Library/Logs/SumMRIse"))
+        Some(var("HOME")?.join("Library/Logs/Slicewise"))
     } else if cfg!(windows) {
-        Some(var("LOCALAPPDATA")?.join("SumMRIse").join("Crash reports"))
+        Some(var("LOCALAPPDATA")?.join("Slicewise").join("Crash reports"))
     } else {
         let state = var("XDG_STATE_HOME").or_else(|| Some(var("HOME")?.join(".local/state")))?;
-        Some(state.join("summrise/crash-reports"))
+        Some(state.join("slicewise/crash-reports"))
     }
 }
 
@@ -117,7 +117,7 @@ fn record(mut text: String, fatal: bool) -> Option<PathBuf> {
     match write_report(folder, &text, SystemTime::now(), fatal) {
         Ok(path) => {
             // Only what the report holds; never the message of the panic.
-            log::error!("SumMRIse stopped because of a fault; crash report: {}", path.display());
+            log::error!("Slicewise stopped because of a fault; crash report: {}", path.display());
             let slot = if fatal { &FATAL } else { &NEW };
             *slot.lock().unwrap_or_else(PoisonError::into_inner) = Some(path.clone());
             Some(path)
@@ -230,9 +230,9 @@ impl Facts {
 /// The text of a report.
 pub(crate) fn compose(facts: &Facts) -> String {
     let mut text = String::new();
-    let _ = writeln!(text, "SumMRIse crash report\n=====================\n");
+    let _ = writeln!(text, "Slicewise crash report\n=====================\n");
     text.push_str(
-        "SumMRIse stopped because of a fault in the program. This report holds no patient data: no\n\
+        "Slicewise stopped because of a fault in the program. This report holds no patient data: no\n\
          names, IDs, dates of birth, names of files or folders, and no values read from the opened\n\
          files. It says where in the program the fault happened, so that it can be found and fixed.\n\
          You may attach it to a bug report.\n\n",
@@ -263,7 +263,7 @@ fn thread_label(name: Option<&str>) -> String {
         Some("main") => "main (the window)".to_owned(),
         Some(name)
             if name.len() <= 40
-                && name.strip_prefix("summrise-").is_some_and(|rest| {
+                && name.strip_prefix("slicewise-").is_some_and(|rest| {
                     !rest.is_empty() && rest.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
                 }) =>
         {
@@ -423,12 +423,12 @@ mod tests {
             "zip-9.4.0/src/read.rs"
         );
         assert_eq!(shorten_path("/rustc/abc123/library/core/src/option.rs"), "library/core/src/option.rs");
-        assert_eq!(shorten_path("/home/someone/sumMRIse/crates/ui/src/app.rs"), "crates/ui/src/app.rs");
+        assert_eq!(shorten_path("/home/someone/slicewise/crates/ui/src/app.rs"), "crates/ui/src/app.rs");
         assert_eq!(shorten_path("/somewhere/else/build.rs"), "build.rs");
-        let backtrace = "   0: summrise_core::session::open\n             at /home/x/sumMRIse/crates/core/src/session.rs:12:5\n   1: main";
+        let backtrace = "   0: slicewise_core::session::open\n             at /home/x/slicewise/crates/core/src/session.rs:12:5\n   1: main";
         assert_eq!(
             shorten_paths(backtrace),
-            "   0: summrise_core::session::open\n             at crates/core/src/session.rs:12:5\n   1: main"
+            "   0: slicewise_core::session::open\n             at crates/core/src/session.rs:12:5\n   1: main"
         );
         assert_eq!(shorten_paths("  at C:\\b\\crates\\ui\\src\\a.rs:3:4"), "  at crates/ui/src/a.rs:3:4");
         // Windows backtraces have no column.
@@ -439,9 +439,9 @@ mod tests {
     #[test]
     fn only_the_programs_own_thread_names_are_repeated() {
         assert_eq!(thread_label(Some("main")), "main (the window)");
-        assert_eq!(thread_label(Some("summrise-scan")), "summrise-scan");
-        assert_eq!(thread_label(Some("summrise-decode-3")), "summrise-decode-3");
-        assert_eq!(thread_label(Some("summrise-PHANTOM^SYNTHETIC")), "another thread");
+        assert_eq!(thread_label(Some("slicewise-scan")), "slicewise-scan");
+        assert_eq!(thread_label(Some("slicewise-decode-3")), "slicewise-decode-3");
+        assert_eq!(thread_label(Some("slicewise-PHANTOM^SYNTHETIC")), "another thread");
         assert_eq!(thread_label(Some("Doe, Jane")), "another thread");
         assert_eq!(thread_label(None), "another thread");
     }
@@ -450,20 +450,20 @@ mod tests {
     fn a_report_says_what_it_holds_and_withholds_a_composed_message() {
         let facts = Facts {
             time: at(1_794_258_192),
-            thread: "summrise-scan".to_owned(),
+            thread: "slicewise-scan".to_owned(),
             location: "crates/core/src/session.rs:12:5".to_owned(),
             message: None,
-            backtrace: "   0: summrise_core::session::open".to_owned(),
+            backtrace: "   0: slicewise_core::session::open".to_owned(),
         };
         let text = compose(&facts);
-        assert!(text.starts_with("SumMRIse crash report\n"));
+        assert!(text.starts_with("Slicewise crash report\n"));
         assert!(text.contains("holds no patient data"));
         assert!(text.contains(&format!("Version:  {}", env!("CARGO_PKG_VERSION"))));
         assert!(text.contains("Time:     2026-11-09 21:03:12 UTC"));
-        assert!(text.contains("Thread:   summrise-scan"));
+        assert!(text.contains("Thread:   slicewise-scan"));
         assert!(text.contains("Location: crates/core/src/session.rs:12:5"));
         assert!(text.contains("Message:  withheld"));
-        assert!(text.ends_with("   0: summrise_core::session::open"));
+        assert!(text.ends_with("   0: slicewise_core::session::open"));
         let literal = compose(&Facts { message: Some("called `Option::unwrap()` on a `None` value"), ..facts });
         assert!(literal.contains("Message:  called `Option::unwrap()` on a `None` value"));
     }
@@ -477,7 +477,7 @@ mod tests {
             written.push(write_report(&folder, "report", at(1_794_258_192 + i), false).expect("written"));
         }
         let again = write_report(&folder, "report", at(1_794_258_198), false).expect("same second");
-        assert!(again.ends_with("SumMRIse-crash-2026-11-09T21-03-18Z-2.txt"), "{}", again.display());
+        assert!(again.ends_with("Slicewise-crash-2026-11-09T21-03-18Z-2.txt"), "{}", again.display());
         assert!(again.exists(), "the newer of two in the same second is kept");
         let mut names: Vec<String> = fs::read_dir(&folder)
             .expect("folder")
@@ -485,7 +485,7 @@ mod tests {
             .collect();
         names.sort();
         assert_eq!(names.len(), KEPT, "{names:?}");
-        assert_eq!(names[0], "SumMRIse-crash-2026-11-09T21-03-15Z.txt", "the oldest are gone");
+        assert_eq!(names[0], "Slicewise-crash-2026-11-09T21-03-15Z.txt", "the oldest are gone");
         assert_eq!(fs::read_to_string(&written[6]).expect("text"), "report\n");
         assert_eq!(report_of_last_run(&folder), None, "nothing fatal yet");
 
@@ -512,11 +512,11 @@ mod tests {
         assert!(folder.is_absolute());
         let text = folder.to_string_lossy();
         if cfg!(target_os = "macos") {
-            assert!(text.ends_with("Library/Logs/SumMRIse"), "{text}");
+            assert!(text.ends_with("Library/Logs/Slicewise"), "{text}");
         } else if cfg!(windows) {
-            assert!(text.ends_with("SumMRIse\\Crash reports"), "{text}");
+            assert!(text.ends_with("Slicewise\\Crash reports"), "{text}");
         } else {
-            assert!(text.ends_with("summrise/crash-reports"), "{text}");
+            assert!(text.ends_with("slicewise/crash-reports"), "{text}");
         }
     }
 }

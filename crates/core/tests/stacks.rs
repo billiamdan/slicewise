@@ -2,18 +2,18 @@
 //! progressive loading (first image after one decode, nothing moves, final
 //! state equal to loading without the background loader) hold for them, and
 //! the session knows the stacks of every series before any is loaded.
-//! Synthetic data only (`summrise_testkit::stacks`).
+//! Synthetic data only (`slicewise_testkit::stacks`).
 
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::{Duration, Instant};
 
-use summrise_core::dicom::{
+use slicewise_core::dicom::{
     DecodedInstance, DicomError, InstanceHeader, LoadedSeries, Media, Progress, StackKind, StudyIndex, load_series,
     scan,
 };
-use summrise_core::{DicomFiles, ImageSlot, ImageSource, SeriesKey, Session, SessionEvent, ViewKind, ViewState};
-use summrise_testkit::stacks::{self as phantoms, write_stacks_study};
+use slicewise_core::{DicomFiles, ImageSlot, ImageSource, SeriesKey, Session, SessionEvent, ViewKind, ViewState};
+use slicewise_testkit::stacks::{self as phantoms, write_stacks_study};
 
 fn stacks_study() -> (tempfile::TempDir, StudyIndex) {
     let dir = tempfile::tempdir().expect("tempdir");

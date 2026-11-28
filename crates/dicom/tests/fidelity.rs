@@ -2,14 +2,14 @@
 //! palette colour, contrast tables, a Modality LUT, masking to Bits Stored,
 //! pixel padding, overlay planes and the facts read with the headers.
 
-use summrise_dicom::{
+use slicewise_dicom::{
     DecodedInstance, FrameRef, Progress, SeriesImages, StudyIndex, decode_instance, load_series, plan_series,
     read_instance, read_metadata, scan,
 };
-use summrise_imaging::window::subsample;
-use summrise_imaging::{FramePixels, MprAxis, Padding, auto_window, reslice};
-use summrise_testkit::fidelity::{self as fx, write_fidelity_study};
-use summrise_testkit::{PhantomOptions, write_phantom_study};
+use slicewise_imaging::window::subsample;
+use slicewise_imaging::{FramePixels, MprAxis, Padding, auto_window, reslice};
+use slicewise_testkit::fidelity::{self as fx, write_fidelity_study};
+use slicewise_testkit::{PhantomOptions, write_phantom_study};
 
 fn study() -> (tempfile::TempDir, StudyIndex) {
     let dir = tempfile::tempdir().expect("tempdir");
@@ -26,7 +26,7 @@ fn decode(index: &StudyIndex, series: usize, file: usize) -> DecodedInstance {
     decode_instance(read_instance(&index.media, header).expect("read")).expect("decode")
 }
 
-fn grey(decoded: &DecodedInstance, frame: usize) -> &summrise_imaging::VoxelBuffer {
+fn grey(decoded: &DecodedInstance, frame: usize) -> &slicewise_imaging::VoxelBuffer {
     match &decoded.frames[frame].pixels {
         FramePixels::Gray(b) => b,
         FramePixels::Rgb(_) => panic!("a grey-scale frame"),
@@ -202,7 +202,7 @@ fn padding_is_left_out_of_statistics_and_reformats() {
         let padding = decoded.extras.padding(0);
         assert_eq!(padding, Some(Padding::new(-3024.0, -3024.0)), "slice at S {z} mm");
         let values = grey(&decoded, 0);
-        assert!(matches!(values, summrise_imaging::VoxelBuffer::I16(_)), "no second copy, no wider type");
+        assert!(matches!(values, slicewise_imaging::VoxelBuffer::I16(_)), "no second copy, no wider type");
         let inside: Vec<f32> =
             (0..n * n).filter(|&i| !fx::padded_ct_is_padding(i % n, i / n)).map(|i| values.get(i as usize)).collect();
         // The automatic window equals that of the pixels inside the circle.
@@ -227,7 +227,7 @@ fn padding_is_left_out_of_statistics_and_reformats() {
     let coronal = reslice(volume, MprAxis::Coronal, 0.0, None, 256);
     assert!(coronal.values.iter().any(|v| v.is_finite()));
     assert!(coronal.values.iter().all(|v| !v.is_finite() || (-1000.0..=700.0).contains(v)), "no −3024 HU");
-    let corner = summrise_imaging::DVec3::new(-118.0, -118.0, -2.0);
+    let corner = slicewise_imaging::DVec3::new(-118.0, -118.0, -2.0);
     assert_eq!(volume.value_at_patient(corner), None, "padding reads as outside");
 }
 
@@ -251,7 +251,7 @@ fn lossy_burned_in_and_inverse_facts_are_read_with_the_headers() {
     assert!(!plan_series(&index.studies[0].series[fx::LOSSY]).monochrome1);
 
     // The inspector says the same, also when only the transfer syntax tells.
-    let row = |metadata: &summrise_dicom::InstanceMetadata, label: &str| {
+    let row = |metadata: &slicewise_dicom::InstanceMetadata, label: &str| {
         metadata.summary.iter().flat_map(|s| &s.rows).find(|r| r.label == label).map(|r| r.value.clone())
     };
     let metadata = read_metadata(&index.media, &header(fx::LOSSY).path).expect("metadata");

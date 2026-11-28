@@ -10,9 +10,9 @@ use std::collections::HashMap;
 use std::sync::Arc;
 use std::sync::mpsc::{self, Receiver, TryRecvError};
 
-use summrise_dicom::documents::{DoseReport, PlainText, ReportStatus, StructuredReport};
-use summrise_dicom::{DocumentContent, DocumentKind, DocumentRef, Media, StudyIndex};
-use summrise_i18n::tr;
+use slicewise_dicom::documents::{DoseReport, PlainText, ReportStatus, StructuredReport};
+use slicewise_dicom::{DocumentContent, DocumentKind, DocumentRef, Media, StudyIndex};
+use slicewise_i18n::tr;
 
 use crate::jobs::Waker;
 use crate::series::SeriesData;
@@ -36,11 +36,11 @@ impl<T: Send + 'static> Task<T> {
     pub(crate) fn spawn(waker: Option<Waker>, work: impl FnOnce() -> T + Send + 'static) -> Self {
         let (tx, rx) = mpsc::channel();
         let spawned = std::thread::Builder::new()
-            .name("summrise-document".to_owned())
+            .name("slicewise-document".to_owned())
             .stack_size(TASK_STACK_BYTES)
             .spawn(move || {
                 // Documents come from the disc: a parser stopping on a damaged one is a failed task, not a crash.
-                let result = summrise_dicom::panics::catch(work).ok();
+                let result = slicewise_dicom::panics::catch(work).ok();
                 let _ = tx.send(result);
                 if let Some(wake) = waker {
                     wake();
@@ -83,7 +83,7 @@ enum Loaded {
 }
 
 fn load(media: &Media, reference: &DocumentRef) -> Loaded {
-    match summrise_dicom::read_document(media, reference) {
+    match slicewise_dicom::read_document(media, reference) {
         Ok(DocumentContent::Pdf { bytes, status }) => {
             let bytes = Arc::new(bytes);
             match pdf::inspect(&bytes) {
@@ -123,7 +123,7 @@ impl OpenDocument {
     /// Starts reading `reference` from `media`, unless it is too large to read.
     pub fn open(media: &Media, reference: DocumentRef, study: usize, waker: Option<Waker>) -> Self {
         let (state, task) = if reference.too_large {
-            (DocumentState::Failed(summrise_dicom::documents::too_large_message()), None)
+            (DocumentState::Failed(slicewise_dicom::documents::too_large_message()), None)
         } else {
             let (media, wanted) = (media.clone(), reference.clone());
             let task = Task::spawn(waker.clone(), move || load(&media, &wanted));
@@ -245,9 +245,9 @@ pub fn settle_image(session: &Session, views: &mut HashMap<SeriesKey, ViewState>
 mod tests {
     use std::time::{Duration, Instant};
 
-    use summrise_dicom::{Progress, scan};
-    use summrise_testkit::PhantomOptions;
-    use summrise_testkit::reports::{self, MISSING_IMAGE_UID, REFERENCED_MR_INSTANCE, write_reports_cd};
+    use slicewise_dicom::{Progress, scan};
+    use slicewise_testkit::PhantomOptions;
+    use slicewise_testkit::reports::{self, MISSING_IMAGE_UID, REFERENCED_MR_INSTANCE, write_reports_cd};
 
     use super::*;
 

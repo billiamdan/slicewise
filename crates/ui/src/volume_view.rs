@@ -2,7 +2,7 @@
 //! and the arrow keys, its toolbar controls (look and standard views), its
 //! overlays, its keys and its status-bar hint.
 //!
-//! Pictures come from `summrise_core::VolumePictures`: a preview while the
+//! Pictures come from `slicewise_core::VolumePictures`: a preview while the
 //! user turns or zooms, the full picture from a background job afterwards.
 //! Everything drawn over the picture — the edge letters above all — comes
 //! from the camera of the picture actually shown, so it describes what is on
@@ -19,12 +19,12 @@ use egui::{
     TextureOptions, Ui, Vec2, WidgetInfo, pos2, vec2,
 };
 use egui_material_icons::icons::ICON_3D_ROTATION;
-use summrise_core::export::Picture;
-use summrise_core::imaging::colormap::Colormap;
-use summrise_core::imaging::render3d::{Look, Quality, StandardView, Style};
-use summrise_core::imaging::{DVec3, EdgeLabels, Rendering, Volume};
-use summrise_core::{PictureRequest, SeriesData, SeriesKey, Ticket, ViewKind, ViewState, VolumePictures, Waker};
-use summrise_i18n::tr;
+use slicewise_core::export::Picture;
+use slicewise_core::imaging::colormap::Colormap;
+use slicewise_core::imaging::render3d::{Look, Quality, StandardView, Style};
+use slicewise_core::imaging::{DVec3, EdgeLabels, Rendering, Volume};
+use slicewise_core::{PictureRequest, SeriesData, SeriesKey, Ticket, ViewKind, ViewState, VolumePictures, Waker};
+use slicewise_i18n::tr;
 
 use crate::theme::{self, VIEWPORT_BG};
 use crate::viewport::{ViewportInput, ViewportResult};
@@ -82,7 +82,7 @@ impl VolumeView {
 
     /// The picture on screen, its camera and its quality (for tests).
     #[cfg(test)]
-    pub(crate) fn shown(&self) -> Option<&summrise_core::Shown<Arc<summrise_core::imaging::Rendering>>> {
+    pub(crate) fn shown(&self) -> Option<&slicewise_core::Shown<Arc<slicewise_core::imaging::Rendering>>> {
         self.slot.as_ref()?.pictures.shown()
     }
 
@@ -308,7 +308,7 @@ fn contrast_lines(series: &SeriesData, state: &ViewState, style: &Style) -> Vec<
         if style.look == Look::Mip && style.invert {
             lines.push(tr!("Inverted").to_owned());
         }
-        if style.look == Look::Mip && summrise_core::pet::has_colormaps(series.modality()) {
+        if style.look == Look::Mip && slicewise_core::pet::has_colormaps(series.modality()) {
             lines.push(tr!("Colours: {map}", map = state.colormap().label()));
         }
     }

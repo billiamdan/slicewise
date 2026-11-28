@@ -1,4 +1,4 @@
-//! DICOM media import for SumMRIse.
+//! DICOM media import for Slicewise.
 //!
 //! * [`scan`] — find files on a CD/DVD/folder (DICOMDIR first, folder scan as
 //!   fallback) and index their headers into studies and series.

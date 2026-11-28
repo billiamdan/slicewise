@@ -37,8 +37,8 @@ pixel deltas scaled by row and column spacing.
 Alternative considered: storing screen or pixel coordinates only — rejected: wrong under
 non-square pixels and unusable on another view of the same plane.
 
-The code keeps the layers: the maths in `summrise_imaging::measure`, the model and the wording in
-`summrise_core::measure`, the pointer and the drawing in `ui/measure.rs`. The UI speaks to the
+The code keeps the layers: the maths in `slicewise_imaging::measure`, the model and the wording in
+`slicewise_core::measure`, the pointer and the drawing in `ui/measure.rs`. The UI speaks to the
 model in fractional pixels of the picture, obtained from `Placement`; screen positions never
 reach the model.
 

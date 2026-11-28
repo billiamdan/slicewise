@@ -16,7 +16,7 @@ macOS menu-bar integration (tracked in `macos-distribution`).
 
 - **eframe `App::ui` + panels.** Top toolbar, left browser, right inspector, bottom
   status bar and a central viewport grid (`egui::Panel`, `CentralPanel`). Immediate
-  mode keeps view state in plain structs owned by `summrise-core`.
+  mode keeps view state in plain structs owned by `slicewise-core`.
 - **Background jobs with a waker.** `core::jobs::Job`/`Stream` run work on named
   threads (rayon inside) and call `ctx.request_repaint()` when done; the UI polls once
   per frame. No async runtime.

@@ -1,15 +1,22 @@
 # Changelog
 
-What changed in each version of SumMRIse, newest first. The format follows
+What changed in each version of Slicewise, newest first. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/). Each version names the OpenSpec changes it
 contains (`openspec/changes/archive/`). The release workflow takes the release notes from
 the section of the tagged version.
 
-SumMRIse is not a medical device. It is intended for personal and educational viewing and
+Slicewise is not a medical device. It is intended for personal and educational viewing and
 must not be used for diagnosis.
 
 ## [Unreleased]
+
+### Changed
+
+- The project is now called Slicewise, after its repository. The application, its
+  packages, its identifier `com.slicewise.Viewer` (also the name of its settings folder),
+  its environment variables (`SLICEWISE_*`) and its crates (`slicewise-*`) carry the new
+  name.
 
 ## [0.3.0] — 2026-11-10
 
@@ -20,16 +27,16 @@ The first version with downloadable packages.
 - **Downloads for macOS, Windows and Linux**: a universal DMG for macOS 11 or later, a
   per-user MSI installer and a portable zip for Windows 10 or later, and an AppImage and a
   tarball for Linux (glibc 2.35 or later), with a `SHA256SUMS` file, for each tagged version
-  (`signed-releases`, `windows-distribution`, `linux-distribution`). `SumMRIse.exe` carries
+  (`signed-releases`, `windows-distribution`, `linux-distribution`). `Slicewise.exe` carries
   its icon and version information. Signing and notarization run when the certificates are
   configured; until then the packages are unsigned, and the release notes say so.
 - **JPEG-LS** Lossless and Near-Lossless images are decoded (CharLS) in the release
   packages (`jpeg-ls-support`).
-- **Crash reports without patient data**: if SumMRIse stops because of a fault, it says so
+- **Crash reports without patient data**: if Slicewise stops because of a fault, it says so
   and saves a short report that holds no names, IDs, dates of birth, file names or values
   from the images (`crash-reports`). If only part of the program stopped, the screen that
   was waiting for it says so instead of waiting for ever.
-- **Third-party licences**: the licences of the software SumMRIse is built with — the
+- **Third-party licences**: the licences of the software Slicewise is built with — the
   crates, the Rust standard library, bundled fonts and CharLS — are shown under About ▸
   Third-party licences and come with every package as `THIRD-PARTY-NOTICES.txt`
   (`third-party-notices`).
@@ -84,6 +91,6 @@ quality gates (`ci-quality-gates`). Not published as a download.
 
 The first prototype, before the rebuild.
 
-[Unreleased]: https://github.com/billiamdan/sumMRIse/compare/v0.3.0...HEAD
-[0.3.0]: https://github.com/billiamdan/sumMRIse/releases/tag/v0.3.0
-[0.2.0]: https://github.com/billiamdan/sumMRIse/tree/9d64f17
+[Unreleased]: https://github.com/billiamdan/slicewise/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/billiamdan/slicewise/releases/tag/v0.3.0
+[0.2.0]: https://github.com/billiamdan/slicewise/tree/9d64f17

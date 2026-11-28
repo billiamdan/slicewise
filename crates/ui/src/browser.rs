@@ -7,9 +7,9 @@ use egui::{
     TextureOptions, Ui, vec2,
 };
 use egui_material_icons::icons::{ICON_ERROR, ICON_LAYERS, ICON_WARNING};
-use summrise_core::dicom::{Study, format};
-use summrise_core::{SeriesKey, SeriesState, Session, Settings, Waker};
-use summrise_i18n::{tr, tr_n};
+use slicewise_core::dicom::{Study, format};
+use slicewise_core::{SeriesKey, SeriesState, Session, Settings, Waker};
+use slicewise_i18n::{tr, tr_n};
 
 use crate::documents::{self, DocumentPane};
 use crate::theme;
@@ -150,7 +150,7 @@ pub(crate) fn show(
                     ui.set_width(ui.available_width());
                     ui.add(Label::new(RichText::new(series.title()).strong()).truncate());
                     if settings.show_explanations
-                        && let Some(line) = summrise_core::guide::series_line(series)
+                        && let Some(line) = slicewise_core::guide::series_line(series)
                     {
                         // What the series is, in plain language.
                         ui.add(Label::new(RichText::new(line).small().color(p.text)).wrap());

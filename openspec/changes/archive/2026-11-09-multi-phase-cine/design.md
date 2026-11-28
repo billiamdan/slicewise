@@ -227,7 +227,7 @@ viewport's accessible label name the stack; the inspector has an "Image set" row
 "Image" row counts inside the stack.
 
 ### D11 — The session knows the stacks of every series
-`Session` computes `summrise_dicom::series_stacks` once per series when it is created
+`Session` computes `slicewise_dicom::series_stacks` once per series when it is created
 (headers only; the same function `plan_series` uses), so that the browser can say which
 series have stacks before any of them is loaded: `Session::stacks(key)`.
 
@@ -252,7 +252,7 @@ seven series of the stacks study in `crates/core/tests/stacks.rs` (time points, 
 b-values, parts, an Enhanced object, and the two series that are not split).
 
 ### D14 — Synthetic data
-`summrise_testkit::stacks::write_stacks_study` writes seven MR series on a 48 × 48 axial
+`slicewise_testkit::stacks::write_stacks_study` writes seven MR series on a 48 × 48 axial
 grid of 5 mm pixels (origin −120, −120 mm): (a) 3 time points × 12 slices (S 20 to 75 mm,
 5 mm apart) with Temporal Position Identifier and Trigger Time, a marker sphere at L 40,
 A 35, S 50 mm (`MARKER_POSITION`) of 600, 900 and 1200; (b) two echoes (Echo Number 1/2,
@@ -289,4 +289,4 @@ API changes for code outside this change (no file-format or settings change):
 - `ViewState::slice` is the image inside the current stack; `ViewState::slot_index` is
   the index into `SeriesData::frames`. `ViewState::presets(series)` gives the presets of
   stack 0, `ViewState::presets_for(series, stack)` those of any stack.
-- New: `summrise_dicom::series_stacks`, `Session::stacks`.
+- New: `slicewise_dicom::series_stacks`, `Session::stacks`.

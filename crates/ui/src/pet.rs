@@ -3,7 +3,7 @@
 //! F, the colour map and the overlay in the render paths, what the viewport
 //! says, and the read-out of both values.
 //!
-//! What is fused and how is view state (`summrise_core::pet`); the session
+//! What is fused and how is view state (`slicewise_core::pet`); the session
 //! keeps the overlay series loaded (`Session::set_overlay`). The overlay is
 //! drawn into the picture of the view, so `placement.rs` zooms, pans, turns
 //! and mirrors both series alike, and the read-out samples the overlay at the
@@ -18,14 +18,14 @@ use egui::{
     Rect, RichText, Sense, Slider, Stroke, StrokeKind, Ui, pos2, vec2,
 };
 use egui_material_icons::icons::ICON_LAYERS;
-use summrise_core::dicom::FrameRef;
-use summrise_core::dicom::format::number;
-use summrise_core::imaging::colormap::{self, Colormap};
-use summrise_core::imaging::fusion::{self, PixelGrid};
-use summrise_core::imaging::{DVec3, ImagePlane, MprImage, OverlayLook, Window};
-use summrise_core::pet::{self as uptake, Fusion, has_colormaps, value_text};
-use summrise_core::{OverlayStatus, SeriesData, SeriesKey, Session, ViewState};
-use summrise_i18n::tr;
+use slicewise_core::dicom::FrameRef;
+use slicewise_core::dicom::format::number;
+use slicewise_core::imaging::colormap::{self, Colormap};
+use slicewise_core::imaging::fusion::{self, PixelGrid};
+use slicewise_core::imaging::{DVec3, ImagePlane, MprImage, OverlayLook, Window};
+use slicewise_core::pet::{self as uptake, Fusion, has_colormaps, value_text};
+use slicewise_core::{OverlayStatus, SeriesData, SeriesKey, Session, ViewState};
+use slicewise_i18n::tr;
 
 use crate::orient;
 use crate::theme;
@@ -214,7 +214,7 @@ fn scale_label(session: &Session, fusion: &Fusion) -> String {
         return tr!("custom").to_owned();
     };
     let stored = session.data(fusion.series).is_some_and(|data| data.presets().iter().any(|p| p.name == name));
-    if stored { name.to_owned() } else { summrise_core::imaging::window::builtin_label(name).to_owned() }
+    if stored { name.to_owned() } else { slicewise_core::imaging::window::builtin_label(name).to_owned() }
 }
 
 /// Annotation lines of a view about the PET display: the colour map of a PET

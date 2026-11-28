@@ -36,7 +36,7 @@ use std::time::SystemTime;
 use dicom_core::Tag;
 use dicom_object::file::ReadPreamble;
 use dicom_object::{DefaultDicomObject, OpenFileOptions};
-use summrise_i18n::{tr, tr_n};
+use slicewise_i18n::{tr, tr_n};
 use zip::read::ZipArchiveMetadata;
 
 use crate::discovery::normalise_name;
@@ -789,8 +789,8 @@ fn sniff(file: &mut File, len: u64, path: &Path) -> io::Result<Sniffed> {
 
 #[cfg(test)]
 mod tests {
-    use summrise_testkit::archive::{IsoNames, iso_image, zip_folder};
-    use summrise_testkit::{PhantomOptions, write_phantom_study};
+    use slicewise_testkit::archive::{IsoNames, iso_image, zip_folder};
+    use slicewise_testkit::{PhantomOptions, write_phantom_study};
 
     use super::*;
     use crate::decode::load_series;

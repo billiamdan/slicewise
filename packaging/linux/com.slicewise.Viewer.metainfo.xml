@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>com.summrise.Viewer</id>
+  <id>com.slicewise.Viewer</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT</project_license>
-  <name>SumMRIse</name>
+  <name>Slicewise</name>
   <summary>View MRI, CT and PET scans from hospital discs</summary>
   <description>
     <p>
-      SumMRIse opens the DICOM images that hospitals hand out on CDs, DVDs and USB
+      Slicewise opens the DICOM images that hospitals hand out on CDs, DVDs and USB
       sticks, and the ZIP files and disc images they send. It shows every series with
       correct anatomical orientation, contrast presets, multiplanar reformatting, a 3D
       view, PET uptake values, measurements and the reports on the disc, and explains
       in plain language what each series is. All processing happens on the computer:
       nothing is uploaded.
     </p>
-    <p>SumMRIse is not a medical device and must not be used for diagnosis.</p>
+    <p>Slicewise is not a medical device and must not be used for diagnosis.</p>
   </description>
-  <launchable type="desktop-id">com.summrise.Viewer.desktop</launchable>
-  <url type="homepage">https://github.com/billiamdan/sumMRIse</url>
+  <launchable type="desktop-id">com.slicewise.Viewer.desktop</launchable>
+  <url type="homepage">https://github.com/billiamdan/slicewise</url>
   <categories>
     <category>MedicalSoftware</category>
     <category>Viewer</category>

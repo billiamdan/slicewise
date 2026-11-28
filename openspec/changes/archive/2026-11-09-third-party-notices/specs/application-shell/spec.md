@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Third-party licences
-The About dialog SHALL name SumMRIse's licence and offer "Third-party licences…", which
+The About dialog SHALL name Slicewise's licence and offer "Third-party licences…", which
 shows the text of `THIRD-PARTY-NOTICES.txt` from within the application in place of the
 dialog; Close and Escape SHALL close it.
 

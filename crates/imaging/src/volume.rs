@@ -3,7 +3,7 @@
 use std::sync::Arc;
 
 use glam::{DMat3, DVec3};
-use summrise_i18n::tr;
+use slicewise_i18n::tr;
 
 use crate::geometry::ImagePlane;
 use crate::padding::Padding;

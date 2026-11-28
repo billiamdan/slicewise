@@ -3,8 +3,8 @@
 use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
-use summrise_dicom::StudyIndex;
-use summrise_i18n::{tr, tr_n};
+use slicewise_dicom::StudyIndex;
+use slicewise_i18n::{tr, tr_n};
 
 use crate::view::Layout;
 
@@ -37,7 +37,7 @@ pub struct Settings {
     /// Plain-language explanations: the description of each series, the
     /// explanations of parameters and presets and the position figure.
     pub show_explanations: bool,
-    /// The language of the interface (a code of `summrise_i18n::LANGUAGES`,
+    /// The language of the interface (a code of `slicewise_i18n::LANGUAGES`,
     /// such as `"de"`); `None` follows the language of the system.
     pub language: Option<String>,
     /// The notice that measurements are approximate and not for diagnosis was
@@ -111,7 +111,7 @@ pub fn recent_label(index: &StudyIndex) -> String {
         return tr!("DICOM folder").to_owned();
     };
     let mut parts = vec![study.title()];
-    if let Some(date) = study.date.as_deref().and_then(summrise_dicom::format::date) {
+    if let Some(date) = study.date.as_deref().and_then(slicewise_dicom::format::date) {
         parts.push(date);
     }
     let modalities: Vec<&str> = index
@@ -178,10 +178,11 @@ mod tests {
     #[test]
     fn recent_label_contains_no_patient_identifiers() {
         let dir = tempfile::tempdir().expect("tempdir");
-        summrise_testkit::write_phantom_study(dir.path(), &summrise_testkit::PhantomOptions::small()).expect("fixture");
-        let index = summrise_dicom::scan(dir.path(), &summrise_dicom::Progress::new()).expect("scan");
+        slicewise_testkit::write_phantom_study(dir.path(), &slicewise_testkit::PhantomOptions::small())
+            .expect("fixture");
+        let index = slicewise_dicom::scan(dir.path(), &slicewise_dicom::Progress::new()).expect("scan");
         let label = recent_label(&index);
         assert_eq!(label, "Synthetic phantom study · 2026-01-15 · CT, MR, OT");
-        assert!(!label.contains("PHANTOM^") && !label.contains(summrise_testkit::PATIENT_ID));
+        assert!(!label.contains("PHANTOM^") && !label.contains(slicewise_testkit::PATIENT_ID));
     }
 }

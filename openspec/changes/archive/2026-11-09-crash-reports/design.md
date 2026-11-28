@@ -1,7 +1,7 @@
 ## Context
 
 Every panic in a Rust program runs the panic hook first, whether or not something
-catches it later. SumMRIse catches panics on purpose where damaged files meet library
+catches it later. Slicewise catches panics on purpose where damaged files meet library
 code (header reading, decoding, documents); those must not look like crashes. rayon runs
 parallel work on worker threads and passes a worker's panic on to the thread that started
 the work with `resume_unwind`, which does not run the hook again. winit catches a panic in
@@ -13,11 +13,11 @@ it reaches `main`.
 - **D1 Report only what is fixed in the program.** The message is kept only when its
   payload is a `&'static str` (`panic!("text")`, `unwrap()` on `None`); everything composed
   at run time (`format!`, `expect`, the `Debug` of an error) is withheld. Thread names are
-  kept only when they are the program's own (`main`, `summrise-<lowercase>`). Source paths
+  kept only when they are the program's own (`main`, `slicewise-<lowercase>`). Source paths
   are cut to the crate's folder. *Rejected:* filtering messages for names, IDs and paths —
   a filter can only find what it knows to look for, and a patient's name can be any
   word. *Rejected:* recent log lines — they hold paths.
-- **D2 Expected panics are marked.** `summrise_dicom::panics::catch` counts, per thread,
+- **D2 Expected panics are marked.** `slicewise_dicom::panics::catch` counts, per thread,
   the catches that are running; the hook leaves a panic alone while the count is above
   zero. It lives in the lowest crate that catches panics. *Rejected:* writing a report
   for every panic — a damaged disc would fill the folder and the user would be told about

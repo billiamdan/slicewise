@@ -5,22 +5,22 @@
 use egui::{Key, Modifiers};
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
-use summrise_ui::{AppOptions, SumMRIseApp};
+use slicewise_ui::{AppOptions, SlicewiseApp};
 
-fn steps(harness: &mut Harness<'_, SumMRIseApp>, frames: usize) {
+fn steps(harness: &mut Harness<'_, SlicewiseApp>, frames: usize) {
     for _ in 0..frames {
         harness.step();
     }
 }
 
-fn shows(harness: &Harness<'_, SumMRIseApp>, text: &str) -> bool {
+fn shows(harness: &Harness<'_, SlicewiseApp>, text: &str) -> bool {
     harness.query_all_by_label_contains(text).next().is_some()
 }
 
 #[test]
 fn the_display_check_opens_from_the_settings_and_the_about_dialog() {
     let mut harness =
-        Harness::builder().with_size([1280.0, 800.0]).build_eframe(|cc| SumMRIseApp::new(cc, AppOptions::default()));
+        Harness::builder().with_size([1280.0, 800.0]).build_eframe(|cc| SlicewiseApp::new(cc, AppOptions::default()));
     steps(&mut harness, 5);
     assert!(!shows(&harness, "It is not a calibration"));
 

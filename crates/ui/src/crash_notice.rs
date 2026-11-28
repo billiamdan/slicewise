@@ -9,7 +9,7 @@
 use std::path::{Path, PathBuf};
 
 use egui::{Id, RichText};
-use summrise_i18n::tr;
+use slicewise_i18n::tr;
 
 use crate::theme;
 
@@ -36,13 +36,13 @@ impl CrashNotice {
             ui.set_width(480.0);
             let (title, text) = match self.when {
                 When::LastRun => (
-                    tr!("SumMRIse closed unexpectedly"),
-                    tr!("The last time SumMRIse was used, it stopped because of a fault in the program."),
+                    tr!("Slicewise closed unexpectedly"),
+                    tr!("The last time Slicewise was used, it stopped because of a fault in the program."),
                 ),
                 When::ThisRun => (
                     tr!("Something went wrong"),
-                    tr!("Part of SumMRIse stopped because of a fault in the program, and what it was doing may be \
-                         incomplete. If something looks wrong, close SumMRIse and open it again."),
+                    tr!("Part of Slicewise stopped because of a fault in the program, and what it was doing may be \
+                         incomplete. If something looks wrong, close Slicewise and open it again."),
                 ),
             };
             ui.heading(title);
@@ -77,8 +77,8 @@ fn report_text() -> &'static str {
 /// The title and text of the message box after a fault closed the window;
 /// `report` is where the report is, if it could be written.
 pub fn fatal_message(report: Option<&Path>) -> (String, String) {
-    let title = tr!("SumMRIse closed unexpectedly").to_owned();
-    let mut text = tr!("SumMRIse stopped because of a fault in the program.").to_owned();
+    let title = tr!("Slicewise closed unexpectedly").to_owned();
+    let mut text = tr!("Slicewise stopped because of a fault in the program.").to_owned();
     match report {
         Some(path) => {
             text.push_str("\n\n");
@@ -97,7 +97,7 @@ pub fn fatal_message(report: Option<&Path>) -> (String, String) {
 /// The title and text of the message box when the window cannot be opened;
 /// `reason` is what the graphics system said.
 pub fn start_failure_message(reason: &str) -> (String, String) {
-    (tr!("SumMRIse could not start").to_owned(), tr!("The window could not be opened: {reason}", reason = reason))
+    (tr!("Slicewise could not start").to_owned(), tr!("The window could not be opened: {reason}", reason = reason))
 }
 
 #[cfg(test)]
@@ -106,16 +106,16 @@ mod tests {
 
     #[test]
     fn the_message_after_a_crash_says_where_the_report_is() {
-        let path = Path::new("/home/someone/.local/state/summrise/crash-reports/SumMRIse-crash-x.txt");
+        let path = Path::new("/home/someone/.local/state/slicewise/crash-reports/Slicewise-crash-x.txt");
         let (title, text) = fatal_message(Some(path));
-        assert_eq!(title, "SumMRIse closed unexpectedly");
-        assert!(text.starts_with("SumMRIse stopped because of a fault in the program."));
+        assert_eq!(title, "Slicewise closed unexpectedly");
+        assert!(text.starts_with("Slicewise stopped because of a fault in the program."));
         assert!(text.contains("no patient data"));
         assert!(text.ends_with(&path.display().to_string()));
         let (_, text) = fatal_message(None);
         assert!(text.ends_with("No report could be saved."));
         let (title, text) = start_failure_message("no suitable graphics adapter");
-        assert_eq!(title, "SumMRIse could not start");
+        assert_eq!(title, "Slicewise could not start");
         assert!(text.contains("no suitable graphics adapter"));
     }
 }

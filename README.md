@@ -1,4 +1,4 @@
-# SumMRIse
+# Slicewise
 
 A native desktop viewer for the **MRI, CT and PET scans hospitals give patients on CDs,
 DVDs and USB sticks**. Open the disc — or the ZIP file or disc image you were sent — see
@@ -10,7 +10,7 @@ in plain language.
 Runs on **macOS** (Apple Silicon and Intel, macOS 11+), **Windows** and **Linux** from a
 single Rust code base. Everything happens on your computer — nothing is uploaded.
 
-> **SumMRIse is not a medical device.** It is intended for personal and educational
+> **Slicewise is not a medical device.** It is intended for personal and educational
 > viewing and must not be used for diagnosis. Discuss your images with your doctor.
 
 ![Viewer showing a synthetic CT phantom](docs/screenshots/viewer-ct.png)
@@ -83,7 +83,7 @@ single Rust code base. Everything happens on your computer — nothing is upload
   pages to the system's print queue (which may keep a copy until they are printed) without
   a temporary file of the app's own; on Windows the pages are saved as a PDF where you
   choose and opened there. Privacy mode for screenshots, with a warning on images whose
-  pixels contain patient details. Minimal recent-studies list. If SumMRIse stops because of
+  pixels contain patient details. Minimal recent-studies list. If Slicewise stops because of
   a fault, it says so and saves a crash report without patient data.
 - **Five languages** — English, German, Spanish, French and Russian; the interface
   follows the language of the system and can be changed in the settings. Text from the
@@ -96,19 +96,19 @@ single Rust code base. Everything happens on your computer — nothing is upload
 ## Download
 
 From version 0.3.0 on, packages for every version are on the
-[releases page](https://github.com/billiamdan/sumMRIse/releases), with a `SHA256SUMS` file
+[releases page](https://github.com/billiamdan/slicewise/releases), with a `SHA256SUMS` file
 to check them:
 
 | System | Package |
 | --- | --- |
-| macOS 11 or later (Apple silicon and Intel) | `SumMRIse-<version>-macos-universal.dmg` |
-| Windows 10 or later | `SumMRIse-<version>-windows-x64.msi` (installs for you only, no administrator rights) or the portable `…-windows-x64.zip` |
-| Linux (x86-64, glibc 2.35 or later: Ubuntu 22.04, Debian 12, Fedora 36 and newer) | `SumMRIse-<version>-linux-x64.AppImage` or `…-linux-x64.tar.gz` |
+| macOS 11 or later (Apple silicon and Intel) | `Slicewise-<version>-macos-universal.dmg` |
+| Windows 10 or later | `Slicewise-<version>-windows-x64.msi` (installs for you only, no administrator rights) or the portable `…-windows-x64.zip` |
+| Linux (x86-64, glibc 2.35 or later: Ubuntu 22.04, Debian 12, Fedora 36 and newer) | `Slicewise-<version>-linux-x64.AppImage` or `…-linux-x64.tar.gz` |
 
 Until the project has an Apple Developer ID and a Windows code-signing certificate, the
 packages are not signed: macOS asks you to allow the app in System Settings ▸ Privacy &
 Security the first time, and Windows SmartScreen may warn about an unknown publisher. The
-release notes explain both. See [SECURITY.md](SECURITY.md) for what SumMRIse promises about
+release notes explain both. See [SECURITY.md](SECURITY.md) for what Slicewise promises about
 privacy.
 
 ## Build
@@ -119,15 +119,15 @@ JPEG-LS with CharLS, a C++ library: building with `--features jpeg-ls` needs CMa
 C++ compiler.
 
 ```bash
-cargo run --release -p summrise                 # run the app
-cargo run --release -p summrise -- /Volumes/CD  # open a disc/folder directly
-cargo run --release -p summrise --features jpeg-ls   # with JPEG-LS, as released
+cargo run --release -p slicewise                 # run the app
+cargo run --release -p slicewise -- /Volumes/CD  # open a disc/folder directly
+cargo run --release -p slicewise --features jpeg-ls   # with JPEG-LS, as released
 ```
 
 ### Packages
 
 ```bash
-cargo xtask bundle-macos --universal --dmg     # macOS: dist/macos/SumMRIse.app and the DMG
+cargo xtask bundle-macos --universal --dmg     # macOS: dist/macos/Slicewise.app and the DMG
 cargo xtask package-windows --msi              # Windows: zip and per-user MSI (needs WiX 5)
 cargo xtask package-linux                      # Linux: tarball (AppImage: see the CI workflow)
 ```
@@ -143,7 +143,7 @@ Linux needs the usual X11/Wayland development packages (Debian/Ubuntu:
 `libxkbcommon-dev libwayland-dev libx11-dev libxcursor-dev libxrandr-dev libxi-dev libgl1-mesa-dev`).
 Desktop entry and AppStream metadata live in `packaging/linux`.
 
-## Using SumMRIse
+## Using Slicewise
 
 | Action | Mouse / trackpad | Keyboard |
 | --- | --- | --- |
@@ -172,8 +172,8 @@ On Windows and Linux, Ctrl takes the place of ⌘.
 ## Architecture
 
 ```text
-sumMRIse/
-├── apps/desktop/        summrise binary: window, logging, CLI argument
+slicewise/
+├── apps/desktop/        slicewise binary: window, logging, CLI argument
 ├── crates/
 │   ├── i18n/            translation macros, PO catalogues (de, es, fr, ru), completeness checks
 │   ├── imaging/         pure maths: LPS geometry, volumes, MPR, 3D rendering, VOI windowing, colour maps, measuring
@@ -203,7 +203,7 @@ cargo xtask fixtures /tmp/test-cd   # write a synthetic patient CD for manual te
 cargo xtask icons                   # regenerate app icons
 cargo xtask i18n                    # update the PO catalogues after changing interface text
 cargo xtask notices                 # update THIRD-PARTY-NOTICES.txt after changing dependencies
-SUMMRISE_SNAPSHOT_DIR=/tmp/shots cargo test -p summrise-ui --test smoke   # keep UI renders
+SLICEWISE_SNAPSHOT_DIR=/tmp/shots cargo test -p slicewise-ui --test smoke   # keep UI renders
 ```
 
 Never commit real imaging data — `.gitignore` blocks `DICOMDIR` and `*.dcm`; use the

@@ -15,8 +15,8 @@ use std::path::{Path, PathBuf};
 use image::ImageEncoder as _;
 use image::codecs::jpeg::JpegEncoder;
 use image::codecs::png::PngEncoder;
-use summrise_dicom::{InstanceHeader, Progress, Series};
-use summrise_i18n::tr;
+use slicewise_dicom::{InstanceHeader, Progress, Series};
+use slicewise_i18n::tr;
 
 use crate::orientation::DisplayOrientation;
 
@@ -271,9 +271,9 @@ fn series_tag(modality: &str, number: Option<i32>) -> String {
     }
 }
 
-/// The neutral name suggested for one saved image: `SumMRIse-CT-S1-031.png`.
+/// The neutral name suggested for one saved image: `Slicewise-CT-S1-031.png`.
 /// `view` tells a reformat or the 3D view from the acquired images, whose
-/// numbers would otherwise coincide: `SumMRIse-CT-S1-MPR-012.png`.
+/// numbers would otherwise coincide: `Slicewise-CT-S1-MPR-012.png`.
 pub fn image_file_name(
     modality: &str,
     series: Option<i32>,
@@ -281,7 +281,7 @@ pub fn image_file_name(
     number: Option<usize>,
     format: ImageFormat,
 ) -> String {
-    let mut name = format!("SumMRIse-{}", series_tag(modality, series));
+    let mut name = format!("Slicewise-{}", series_tag(modality, series));
     if let Some(view) = view {
         name.push('-');
         name.push_str(view);
@@ -297,12 +297,12 @@ pub fn image_file_name(
 pub fn series_file_names(modality: &str, series: Option<i32>, count: usize, format: ImageFormat) -> Vec<String> {
     let width = count.to_string().len().max(3);
     let tag = series_tag(modality, series);
-    (1..=count).map(|n| format!("SumMRIse-{tag}-{n:0width$}.{}", format.extension())).collect()
+    (1..=count).map(|n| format!("Slicewise-{tag}-{n:0width$}.{}", format.extension())).collect()
 }
 
-/// The neutral name suggested for a PDF of a series: `SumMRIse-CT-S1.pdf`.
+/// The neutral name suggested for a PDF of a series: `Slicewise-CT-S1.pdf`.
 pub fn pdf_file_name(modality: &str, series: Option<i32>) -> String {
-    format!("SumMRIse-{}.pdf", series_tag(modality, series))
+    format!("Slicewise-{}.pdf", series_tag(modality, series))
 }
 
 /// `path` with the extension of `format`, unless it already has one of its
@@ -401,7 +401,7 @@ pub fn write_file(path: &Path, name: &str, bytes: &[u8]) -> Result<(), ExportErr
 
 #[cfg(test)]
 mod tests {
-    use summrise_dicom::Fidelity;
+    use slicewise_dicom::Fidelity;
 
     use super::*;
 
@@ -532,21 +532,21 @@ mod tests {
 
     #[test]
     fn suggested_names_are_neutral() {
-        assert_eq!(image_file_name("CT", Some(1), None, Some(31), ImageFormat::Png), "SumMRIse-CT-S1-031.png");
-        assert_eq!(image_file_name("MR", None, None, Some(1234), ImageFormat::Jpeg), "SumMRIse-MR-1234.jpg");
+        assert_eq!(image_file_name("CT", Some(1), None, Some(31), ImageFormat::Png), "Slicewise-CT-S1-031.png");
+        assert_eq!(image_file_name("MR", None, None, Some(1234), ImageFormat::Jpeg), "Slicewise-MR-1234.jpg");
         assert_eq!(
             image_file_name("CT", Some(1), Some("MPR"), Some(12), ImageFormat::Png),
-            "SumMRIse-CT-S1-MPR-012.png"
+            "Slicewise-CT-S1-MPR-012.png"
         );
-        assert_eq!(image_file_name("CT", Some(1), Some("3D"), None, ImageFormat::Png), "SumMRIse-CT-S1-3D.png");
-        assert_eq!(pdf_file_name("CT", Some(1)), "SumMRIse-CT-S1.pdf");
+        assert_eq!(image_file_name("CT", Some(1), Some("3D"), None, ImageFormat::Png), "Slicewise-CT-S1-3D.png");
+        assert_eq!(pdf_file_name("CT", Some(1)), "Slicewise-CT-S1.pdf");
         // Whatever the disc holds, only letters and digits of the modality come through.
-        assert_eq!(pdf_file_name("../ü/\\", Some(-2)), "SumMRIse-IMG.pdf");
+        assert_eq!(pdf_file_name("../ü/\\", Some(-2)), "Slicewise-IMG.pdf");
 
         let names = series_file_names("CT", Some(1), 60, ImageFormat::Png);
-        assert_eq!((names[0].as_str(), names[59].as_str()), ("SumMRIse-CT-S1-001.png", "SumMRIse-CT-S1-060.png"));
+        assert_eq!((names[0].as_str(), names[59].as_str()), ("Slicewise-CT-S1-001.png", "Slicewise-CT-S1-060.png"));
         let names = series_file_names("CT", Some(1), 1000, ImageFormat::Jpeg);
-        assert_eq!((names[0].as_str(), names[999].as_str()), ("SumMRIse-CT-S1-0001.jpg", "SumMRIse-CT-S1-1000.jpg"));
+        assert_eq!((names[0].as_str(), names[999].as_str()), ("Slicewise-CT-S1-0001.jpg", "Slicewise-CT-S1-1000.jpg"));
 
         let path = |p: &str| PathBuf::from(p);
         assert_eq!(with_extension(path("/a/b"), ImageFormat::Png), path("/a/b.png"));

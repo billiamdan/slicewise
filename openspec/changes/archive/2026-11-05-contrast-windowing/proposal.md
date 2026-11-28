@@ -8,7 +8,7 @@ rescale was ignored, CT windows in Hounsfield units could not work at all.
 ## What Changes
 
 - Implement the DICOM VOI LUT functions LINEAR, LINEAR_EXACT and SIGMOID (PS3.3
-  C.11.2.1.2) in `summrise-imaging`.
+  C.11.2.1.2) in `slicewise-imaging`.
 - Start each series with the first window stored in the files (with its explanation),
   otherwise a robust automatic window (0.5–99.5 percentile, background excluded).
 - Presets: stored DICOM windows, clinical CT windows (only for Hounsfield data), Auto and

@@ -3,7 +3,7 @@
 Reading tomography is comparative: T1 next to T2, before and after contrast, an axial
 series next to a sagittal one, today's examination next to an earlier one. Every
 professional viewer shows several series at once with synchronised scrolling and
-cross-reference lines. SumMRIse shows one series at a time, so a user cannot see the same
+cross-reference lines. Slicewise shows one series at a time, so a user cannot see the same
 anatomy in two series or tell where a slice sits on another view.
 
 ## What Changes

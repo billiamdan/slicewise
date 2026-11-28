@@ -3,7 +3,7 @@
 //! and the explanations of the contrast presets.
 //!
 //! What is said, and the geometry behind the figure, come from
-//! `summrise_core::guide`; this module only lays it out and draws it. The
+//! `slicewise_core::guide`; this module only lays it out and draws it. The
 //! figure is a schematic and says so: where a scan lies inside the body is
 //! not known, only where the image on screen lies inside the scanned block.
 
@@ -12,11 +12,11 @@ use egui::{
     RichText, Role, Sense, Shape, Stroke, StrokeKind, Tooltip, Ui, Vec2, WidgetInfo, pos2, vec2,
 };
 use egui_material_icons::icons::ICON_INFO;
-use summrise_core::dicom::{Series, SummaryRow};
-use summrise_core::guide::{self, Block, BodyRegion, Placement, ScreenPlane, SeriesGuide};
-use summrise_core::imaging::{DVec3, WindowPreset, orientation_label};
-use summrise_core::{DisplayOrientation, Session, Settings, ViewKind};
-use summrise_i18n::tr;
+use slicewise_core::dicom::{Series, SummaryRow};
+use slicewise_core::guide::{self, Block, BodyRegion, Placement, ScreenPlane, SeriesGuide};
+use slicewise_core::imaging::{DVec3, WindowPreset, orientation_label};
+use slicewise_core::{DisplayOrientation, Session, Settings, ViewKind};
+use slicewise_i18n::tr;
 
 use crate::render::{Displayed, RenderCache};
 use crate::theme::{self, Palette};
@@ -123,7 +123,7 @@ pub(crate) struct Panel {
 
 impl Panel {
     fn describe(&mut self, series: &Series) -> &Described {
-        let language = summrise_i18n::active_language();
+        let language = slicewise_i18n::active_language();
         let stale = self.described.as_ref().is_none_or(|d| d.series_uid != series.uid || d.language != language);
         if stale {
             self.described = None;
@@ -670,7 +670,7 @@ impl PresetHint for Response {
 }
 
 /// The guide in the viewer, driven offscreen on the synthetic CD. Set
-/// `SUMMRISE_SNAPSHOT_DIR` to keep renderings (`guide-*.png`).
+/// `SLICEWISE_SNAPSHOT_DIR` to keep renderings (`guide-*.png`).
 #[cfg(test)]
 mod tests {
     use std::path::PathBuf;
@@ -680,12 +680,12 @@ mod tests {
     use egui::{Key, Modifiers, Theme};
     use egui_kittest::Harness;
     use egui_kittest::kittest::{Queryable, by};
-    use summrise_core::dicom::{Progress, scan};
-    use summrise_core::{SeriesKey, Waker};
-    use summrise_testkit::{PATIENT_ID, PhantomOptions, write_phantom_study};
+    use slicewise_core::dicom::{Progress, scan};
+    use slicewise_core::{SeriesKey, Waker};
+    use slicewise_testkit::{PATIENT_ID, PhantomOptions, write_phantom_study};
 
     use super::*;
-    use crate::app::{Action, AppOptions, SumMRIseApp, Toasts};
+    use crate::app::{Action, AppOptions, SlicewiseApp, Toasts};
     use crate::viewer::Viewer;
 
     const CT: SeriesKey = SeriesKey { study: 0, series: 0 };
@@ -714,7 +714,7 @@ mod tests {
     }
 
     fn snapshot_dir() -> Option<PathBuf> {
-        std::env::var_os("SUMMRISE_SNAPSHOT_DIR").map(PathBuf::from)
+        std::env::var_os("SLICEWISE_SNAPSHOT_DIR").map(PathBuf::from)
     }
 
     /// Keeps a rendering of what the harness shows, when snapshots are asked for.
@@ -1018,9 +1018,9 @@ mod tests {
             builder = builder.wgpu();
         }
         let mut harness = builder
-            .build_eframe(move |cc| SumMRIseApp::new(cc, AppOptions { open: Some(path), ..AppOptions::default() }));
+            .build_eframe(move |cc| SlicewiseApp::new(cc, AppOptions { open: Some(path), ..AppOptions::default() }));
         let shows =
-            |harness: &Harness<'_, SumMRIseApp>, label: &str| harness.query_all_by_label(label).next().is_some();
+            |harness: &Harness<'_, SlicewiseApp>, label: &str| harness.query_all_by_label(label).next().is_some();
         let start = Instant::now();
         while !(shows(&harness, "About this series") && shows(&harness, "Identifiers")) {
             assert!(start.elapsed() < Duration::from_secs(30), "timed out waiting for the viewer");

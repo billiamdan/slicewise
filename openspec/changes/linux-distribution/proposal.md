@@ -6,8 +6,8 @@ distributions (AppImage and/or Flatpak), on both X11 and Wayland.
 
 ## What Changes
 
-- Desktop entry `com.summrise.Viewer.desktop` and AppStream
-  `com.summrise.Viewer.metainfo.xml`; the window app id matches for taskbar grouping —
+- Desktop entry `com.slicewise.Viewer.desktop` and AppStream
+  `com.slicewise.Viewer.metainfo.xml`; the window app id matches for taskbar grouping —
   implemented.
 - CI tarball with binary, desktop entry, metainfo and icon — configured.
 - AppImage built in CI (oldest supported glibc runner).

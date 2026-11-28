@@ -4713,6 +4713,122 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
 
 [[package]]
+name = "slicewise"
+version = "0.3.0"
+dependencies = [
+ "anyhow",
+ "eframe",
+ "env_logger",
+ "log",
+ "rfd",
+ "slicewise-core",
+ "slicewise-dicom",
+ "slicewise-ui",
+ "winresource",
+]
+
+[[package]]
+name = "slicewise-core"
+version = "0.3.0"
+dependencies = [
+ "flate2",
+ "glam",
+ "hayro",
+ "image",
+ "log",
+ "rayon",
+ "serde",
+ "slicewise-dicom",
+ "slicewise-i18n",
+ "slicewise-imaging",
+ "slicewise-testkit",
+ "tempfile",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "slicewise-dicom"
+version = "0.3.0"
+dependencies = [
+ "dicom-core",
+ "dicom-dictionary-std",
+ "dicom-encoding",
+ "dicom-object",
+ "dicom-parser",
+ "dicom-pixeldata",
+ "dicom-transfer-syntax-registry",
+ "encoding_rs",
+ "glam",
+ "log",
+ "rayon",
+ "slicewise-i18n",
+ "slicewise-imaging",
+ "slicewise-testkit",
+ "tempfile",
+ "thiserror 2.0.21",
+ "walkdir",
+ "zip",
+]
+
+[[package]]
+name = "slicewise-i18n"
+version = "0.3.0"
+dependencies = [
+ "log",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "slicewise-imaging"
+version = "0.3.0"
+dependencies = [
+ "glam",
+ "rayon",
+ "serde",
+ "slicewise-i18n",
+ "slicewise-testkit",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "slicewise-testkit"
+version = "0.3.0"
+dependencies = [
+ "dicom-core",
+ "dicom-dictionary-std",
+ "dicom-encoding",
+ "dicom-object",
+ "dicom-pixeldata",
+ "dicom-transfer-syntax-registry",
+ "epaint_default_fonts",
+ "flate2",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "slicewise-ui"
+version = "0.3.0"
+dependencies = [
+ "eframe",
+ "egui",
+ "egui_extras",
+ "egui_kittest",
+ "egui_material_icons",
+ "glam",
+ "image",
+ "log",
+ "rfd",
+ "serde",
+ "slicewise-core",
+ "slicewise-dicom",
+ "slicewise-i18n",
+ "slicewise-imaging",
+ "slicewise-testkit",
+ "sys-locale",
+ "tempfile",
+]
+
+[[package]]
 name = "slotmap"
 version = "1.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4855,122 +4971,6 @@ name = "strict-num"
 version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6637bab7722d379c8b41ba849228d680cc12d0a45ba1fa2b48f2a30577a06731"
-
-[[package]]
-name = "summrise"
-version = "0.3.0"
-dependencies = [
- "anyhow",
- "eframe",
- "env_logger",
- "log",
- "rfd",
- "summrise-core",
- "summrise-dicom",
- "summrise-ui",
- "winresource",
-]
-
-[[package]]
-name = "summrise-core"
-version = "0.3.0"
-dependencies = [
- "flate2",
- "glam",
- "hayro",
- "image",
- "log",
- "rayon",
- "serde",
- "summrise-dicom",
- "summrise-i18n",
- "summrise-imaging",
- "summrise-testkit",
- "tempfile",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "summrise-dicom"
-version = "0.3.0"
-dependencies = [
- "dicom-core",
- "dicom-dictionary-std",
- "dicom-encoding",
- "dicom-object",
- "dicom-parser",
- "dicom-pixeldata",
- "dicom-transfer-syntax-registry",
- "encoding_rs",
- "glam",
- "log",
- "rayon",
- "summrise-i18n",
- "summrise-imaging",
- "summrise-testkit",
- "tempfile",
- "thiserror 2.0.21",
- "walkdir",
- "zip",
-]
-
-[[package]]
-name = "summrise-i18n"
-version = "0.3.0"
-dependencies = [
- "log",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "summrise-imaging"
-version = "0.3.0"
-dependencies = [
- "glam",
- "rayon",
- "serde",
- "summrise-i18n",
- "summrise-testkit",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "summrise-testkit"
-version = "0.3.0"
-dependencies = [
- "dicom-core",
- "dicom-dictionary-std",
- "dicom-encoding",
- "dicom-object",
- "dicom-pixeldata",
- "dicom-transfer-syntax-registry",
- "epaint_default_fonts",
- "flate2",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "summrise-ui"
-version = "0.3.0"
-dependencies = [
- "eframe",
- "egui",
- "egui_extras",
- "egui_kittest",
- "egui_material_icons",
- "glam",
- "image",
- "log",
- "rfd",
- "serde",
- "summrise-core",
- "summrise-dicom",
- "summrise-i18n",
- "summrise-imaging",
- "summrise-testkit",
- "sys-locale",
- "tempfile",
-]
 
 [[package]]
 name = "syn"
@@ -6233,8 +6233,8 @@ dependencies = [
  "anyhow",
  "image",
  "serde_json",
- "summrise-i18n",
- "summrise-testkit",
+ "slicewise-i18n",
+ "slicewise-testkit",
  "tempfile",
  "zip",
 ]

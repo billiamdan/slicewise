@@ -6,9 +6,9 @@ use std::sync::Arc;
 
 use egui::{CollapsingHeader, Label, RichText, ScrollArea, TextEdit, Ui};
 use egui_material_icons::icons::ICON_SEARCH;
-use summrise_core::dicom::{InstanceMetadata, Media, SummarySection, TagNode, read_metadata};
-use summrise_core::{Job, Waker};
-use summrise_i18n::{tr, tr_n};
+use slicewise_core::dicom::{InstanceMetadata, Media, SummarySection, TagNode, read_metadata};
+use slicewise_core::{Job, Waker};
+use slicewise_i18n::{tr, tr_n};
 
 use crate::guide;
 use crate::theme;
@@ -39,7 +39,7 @@ pub(crate) struct Inspector {
 impl Inspector {
     fn ensure_loaded(&mut self, file: Option<(&Media, &Path)>, waker: &Waker) {
         let path = file.map(|(_, path)| path);
-        let language = summrise_i18n::active_language();
+        let language = slicewise_i18n::active_language();
         if self.path.as_deref() == path && self.language == language {
             return;
         }
@@ -60,7 +60,7 @@ impl Inspector {
 
     /// `file` is the file of the displayed image, with the media of the open
     /// study it is read from. `uptake` is the section on the uptake values of
-    /// a PET series (`summrise_core::pet::uptake_section`).
+    /// a PET series (`slicewise_core::pet::uptake_section`).
     #[allow(clippy::too_many_arguments)]
     pub(crate) fn show(
         &mut self,

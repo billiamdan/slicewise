@@ -13,7 +13,7 @@ sample set (`image-decoding-and-volumes` 4.3), VoiceOver check (`adopt-cross-pla
 
 ## Goals / Non-Goals
 
-**Goals:** evidence that SumMRIse opens and displays real patient media correctly and is
+**Goals:** evidence that Slicewise opens and displays real patient media correctly and is
 usable with assistive technology and by non-experts.
 
 **Non-Goals:** clinical validation or any diagnostic claim; collecting data beyond what

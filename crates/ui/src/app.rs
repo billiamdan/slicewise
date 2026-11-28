@@ -6,9 +6,9 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use egui::{Align2, Color32, Frame, Id, Key, KeyboardShortcut, Margin, Modifiers, RichText, Ui, vec2};
-use summrise_core::dicom::{DicomError, StudyIndex};
-use summrise_core::{Appearance, Job, MediaWatcher, RecentStudies, Session, Settings, Waker, recent_label};
-use summrise_i18n::{tr, tr_ctx, tr_n};
+use slicewise_core::dicom::{DicomError, StudyIndex};
+use slicewise_core::{Appearance, Job, MediaWatcher, RecentStudies, Session, Settings, Waker, recent_label};
+use slicewise_i18n::{tr, tr_ctx, tr_n};
 
 use crate::crash_notice::{CrashNotice, When};
 use crate::display_check::{self, DisplayCheckScreen};
@@ -32,7 +32,7 @@ pub struct AppOptions {
     /// one the interface has. Empty (the default, and in tests): English.
     pub system_languages: Vec<String>,
     /// The crash report of a fault that ended the previous run, which the user
-    /// has not been told about (`summrise_core::crash::report_of_last_run`).
+    /// has not been told about (`slicewise_core::crash::report_of_last_run`).
     pub crash_report: Option<PathBuf>,
 }
 
@@ -131,7 +131,7 @@ enum Screen {
     Viewer(Box<Viewer>),
 }
 
-pub struct SumMRIseApp {
+pub struct SlicewiseApp {
     settings: Settings,
     recent: RecentStudies,
     screen: Screen,
@@ -153,7 +153,7 @@ pub struct SumMRIseApp {
     system_languages: Vec<String>,
 }
 
-impl SumMRIseApp {
+impl SlicewiseApp {
     pub fn new(cc: &eframe::CreationContext<'_>, options: AppOptions) -> Self {
         theme::install(&cc.egui_ctx);
         let settings: Settings = cc.storage.and_then(|s| eframe::get_value(s, SETTINGS_KEY)).unwrap_or_default();
@@ -232,7 +232,7 @@ impl SumMRIseApp {
         log::debug!("opening {}", path.display());
         let p = path.clone();
         let job =
-            Job::spawn("scan", Some(self.waker.clone()), move |progress| summrise_core::dicom::scan(&p, progress));
+            Job::spawn("scan", Some(self.waker.clone()), move |progress| slicewise_core::dicom::scan(&p, progress));
         self.screen = Screen::Scanning { path, job };
     }
 
@@ -307,8 +307,8 @@ impl SumMRIseApp {
 
     fn update_title(&mut self, ctx: &egui::Context) {
         let title = match &self.screen {
-            Screen::Viewer(v) => format!("SumMRIse — {}", v.title()),
-            _ => "SumMRIse".to_owned(),
+            Screen::Viewer(v) => format!("Slicewise — {}", v.title()),
+            _ => "Slicewise".to_owned(),
         };
         if title != self.title {
             ctx.send_viewport_cmd(egui::ViewportCommand::Title(title.clone()));
@@ -386,20 +386,20 @@ impl SumMRIseApp {
                     ui.label(tr!("Display"));
                     ui.checkbox(&mut s.smooth_interpolation, tr!("Smooth (bilinear) magnification"));
                     ui.end_row();
-                    ui.label(summrise_i18n::tr!("Explanations"));
+                    ui.label(slicewise_i18n::tr!("Explanations"));
                     ui.checkbox(
                         &mut s.show_explanations,
-                        summrise_i18n::tr!("Show explanations of series, values and the viewing position"),
+                        slicewise_i18n::tr!("Show explanations of series, values and the viewing position"),
                     )
-                    .on_hover_text(summrise_i18n::tr!(
+                    .on_hover_text(slicewise_i18n::tr!(
                         "Shows what each series is, what the values in the image information mean and where the image on screen lies in the body."
                     ));
                     ui.end_row();
                     ui.label(tr!("Recent studies"));
                     ui.vertical(|ui| {
-                        ui.checkbox(&mut s.remember_recent, summrise_i18n::tr!("Remember opened folders and archives"));
+                        ui.checkbox(&mut s.remember_recent, slicewise_i18n::tr!("Remember opened folders and archives"));
                         ui.label(
-                            RichText::new(summrise_i18n::tr!(
+                            RichText::new(slicewise_i18n::tr!(
                                 "Stores the path of the folder or archive, the study description and date only."
                             ))
                             .small()
@@ -418,7 +418,7 @@ impl SumMRIseApp {
                 }
                 ui.separator();
                 ui.horizontal(|ui| {
-                    if ui.button(tr!("About SumMRIse")).clicked() {
+                    if ui.button(tr!("About Slicewise")).clicked() {
                         self.show_about = true;
                     }
                     if ui.button(tr!("Restore defaults")).clicked() {
@@ -443,7 +443,7 @@ impl SumMRIseApp {
             ui.vertical_centered(|ui| {
                 let (logo, _) = ui.allocate_exact_size(vec2(64.0, 64.0), egui::Sense::hover());
                 paint_logo(ui.painter(), logo);
-                ui.heading("SumMRIse");
+                ui.heading("Slicewise");
                 ui.label(RichText::new(tr!("Version {version}", version = env!("CARGO_PKG_VERSION"))).weak());
             });
             ui.add_space(8.0);
@@ -516,7 +516,7 @@ fn open_shortcut(ctx: &egui::Context) -> Option<Action> {
     }
 }
 
-impl eframe::App for SumMRIseApp {
+impl eframe::App for SlicewiseApp {
     fn ui(&mut self, ui: &mut Ui, _frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
         language::apply(&ctx, &self.settings, &self.system_languages);
@@ -568,7 +568,7 @@ impl eframe::App for SumMRIseApp {
         }
         // A fault that stopped part of the program while the window lives on.
         if self.crash_notice.is_none()
-            && let Some(report) = summrise_core::crash::take_new_report()
+            && let Some(report) = slicewise_core::crash::take_new_report()
         {
             self.crash_notice = Some(CrashNotice { when: When::ThisRun, report });
         }
@@ -604,8 +604,9 @@ mod tests {
     /// welcome screen is back.
     #[test]
     fn a_scan_that_died_goes_back_to_the_welcome_screen() {
-        let mut harness =
-            Harness::builder().with_size([960.0, 600.0]).build_eframe(|cc| SumMRIseApp::new(cc, AppOptions::default()));
+        let mut harness = Harness::builder()
+            .with_size([960.0, 600.0])
+            .build_eframe(|cc| SlicewiseApp::new(cc, AppOptions::default()));
         harness.run_steps(2);
         // The thread ends as after a panic, without the noise of one in the test output.
         let job = Job::spawn("test", None, |_| -> Result<StudyIndex, DicomError> {

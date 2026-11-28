@@ -54,10 +54,10 @@ every language, and a test covers it with a translated title.
 - `crates/imaging`, `crates/dicom`, `crates/core`, `crates/ui`, `apps/desktop`: every
   user-visible string goes through `tr!`, `tr_n!` or `tr_ctx!`.
 - API: `Settings::language`, `AppOptions::system_languages`,
-  `summrise_ui::system_languages()`, `SummarySection::key`, `WindowPreset::label`,
+  `slicewise_ui::system_languages()`, `SummarySection::key`, `WindowPreset::label`,
   `window::builtin_label`, `ViewState::preset_label` / `contrast_label`,
   `ContrastChoice::label`; `DicomError` and `VolumeError` display translated text.
-- New dependency of `summrise-ui`: `sys-locale` 0.3 (MIT OR Apache-2.0), already in the
+- New dependency of `slicewise-ui`: `sys-locale` 0.3 (MIT OR Apache-2.0), already in the
   dependency tree through eframe.
 - Settings gain a field (`language`, absent in stored settings = system language); no
   other file-format change.

@@ -1,10 +1,10 @@
-## 1. Maths (`summrise-imaging`)
+## 1. Maths (`slicewise-imaging`)
 
 - [x] 1.1 Distance and angle in patient space; unit tests with Pixel Spacing 1.0 \ 0.5 (50.0 mm, 100.0 mm, 90.0°)
 - [x] 1.2 Ellipse and rectangle rasterisation by pixel centres; area; mean, standard deviation, minimum and maximum over modality values, ignoring values outside a reformat
 - [x] 1.3 Calibration ladder (Pixel Spacing, Imager Pixel Spacing, none) with the source recorded in the index
 
-## 2. Model (`summrise-core`)
+## 2. Model (`slicewise-core`)
 
 - [x] 2.1 Measurement type (kind, points in patient or pixel coordinates, owning image or plane), kept per series for the session only
 - [x] 2.2 Tool state: create, select, move handle, move whole, delete, clear all; Esc cancels

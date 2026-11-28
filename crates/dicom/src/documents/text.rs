@@ -1,7 +1,7 @@
 //! Plain text: what a text file, an RTF and an HTML file become.
 
 use encoding_rs::{Encoding, UTF_8, WINDOWS_1252};
-use summrise_i18n::tr;
+use slicewise_i18n::tr;
 
 /// Most characters shown of one document. A report is a few thousand; the
 /// limit bounds what a hostile file can make the text layout do.

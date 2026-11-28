@@ -9,10 +9,10 @@ use egui::{
     Align2, Color32, CursorIcon, FontId, Id, PointerButton, Pos2, Rect, Role, Sense, Stroke, StrokeKind, Ui,
     WidgetInfo, pos2, vec2,
 };
-use summrise_core::dicom::{Series, Study, format};
-use summrise_core::imaging::DVec3;
-use summrise_core::{Gesture, SeriesData, SeriesKey, Settings, Tool, ViewKind, ViewState};
-use summrise_i18n::tr;
+use slicewise_core::dicom::{Series, Study, format};
+use slicewise_core::imaging::DVec3;
+use slicewise_core::{Gesture, SeriesData, SeriesKey, Settings, Tool, ViewKind, ViewState};
+use slicewise_i18n::tr;
 
 use crate::crosshair;
 use crate::fidelity;
@@ -577,7 +577,7 @@ fn draw_overlays(
                 }
                 if let Some(plane) = info.plane {
                     let n = plane.normal();
-                    let label = summrise_core::imaging::orientation_label(n);
+                    let label = slicewise_core::imaging::orientation_label(n);
                     lines.push(format!("{label} {} mm", one_decimal(plane.position.dot(n))));
                 }
             }
@@ -607,7 +607,7 @@ fn draw_overlays(
     let table = state.active_lut(series).filter(|_| input.kind == ViewKind::Stack);
     if let Some(table) = table.filter(|_| !series.is_color()) {
         // A contrast table applies to the acquired images only; reformats show their window.
-        lines.push(summrise_i18n::tr!("Contrast table").to_owned());
+        lines.push(slicewise_i18n::tr!("Contrast table").to_owned());
         lines.push(table.name.clone());
     } else if !series.is_color() {
         lines.push(crate::pet::window_annotation(series.units(), &state.window));

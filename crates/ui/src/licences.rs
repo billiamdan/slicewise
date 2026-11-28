@@ -6,7 +6,7 @@
 use std::sync::OnceLock;
 
 use egui::{Id, Key, Modifiers, RichText, TextStyle};
-use summrise_i18n::tr;
+use slicewise_i18n::tr;
 
 /// The notices, as generated.
 pub(crate) const NOTICES: &str = include_str!("../../../THIRD-PARTY-NOTICES.txt");
@@ -50,7 +50,7 @@ pub(crate) fn show(ctx: &egui::Context) -> bool {
         ui.heading(tr!("Third-party licences"));
         ui.add_space(4.0);
         ui.label(tr!(
-            "SumMRIse is built with software by others. Their licences follow in their original wording, in \
+            "Slicewise is built with software by others. Their licences follow in their original wording, in \
              English. The same text is in the file THIRD-PARTY-NOTICES.txt that comes with the application."
         ));
         ui.label(RichText::new(tr!("Scroll with the mouse or with Page Up, Page Down, Home and End.")).small().weak());
@@ -108,7 +108,7 @@ mod tests {
     /// of the JPEG-LS decoder, and the acknowledgement the IJG licence asks for.
     #[test]
     fn the_notices_name_what_the_application_is_built_with() {
-        assert!(NOTICES.starts_with("SumMRIse third-party notices"));
+        assert!(NOTICES.starts_with("Slicewise third-party notices"));
         for component in ["egui", "eframe", "wgpu", "dicom-object", "dicom-pixeldata", "charls-sys", "hayro", "zip"] {
             assert!(NOTICES.lines().any(|line| line.starts_with(&format!("{component} — "))), "{component} is listed");
         }

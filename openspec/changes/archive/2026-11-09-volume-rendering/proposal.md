@@ -2,7 +2,7 @@
 
 Professional viewers show a CT or MR volume as a 3D object: the skeleton, the outline of
 the body, contrast-filled vessels. For a patient this is the most intuitive picture of
-what was scanned and where. SumMRIse shows slices and reformats only.
+what was scanned and where. Slicewise shows slices and reformats only.
 
 ## What Changes
 
@@ -45,7 +45,7 @@ the 3D view is saved except the layout choice that is saved for every layout.
 ### New Capabilities
 - `volume-rendering`: the 3D layout; the ray-cast picture of a volume with looks, turning,
   standard views, zoom and pan; quick and full pictures; truthful edge letters, viewing
-  direction and caption; the renderer's API in `summrise-imaging`.
+  direction and caption; the renderer's API in `slicewise-imaging`.
 
 ### Modified Capabilities
 <!-- None: the 3D layout follows the availability rule of the reformat layouts without

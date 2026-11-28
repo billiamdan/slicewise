@@ -1,19 +1,19 @@
-## 1. Synthetic data (`summrise-testkit`)
+## 1. Synthetic data (`slicewise-testkit`)
 
 - [x] 1.1 `pet::write_pet_study`: the phantom CT and, in its Frame of Reference, a PET of 60 × 60 × 50 voxels of 4 mm (BQML, ATTN/DECY, decay correction START, F-18 half-life 6586.2 s, 370 MBq injected one half-life before the series time, 70 kg, per-slice rescale slopes) with a hot sphere of SUV 5 (13 214.3 Bq/ml) at the marker; a PET without attenuation correction; options for a PET in another Frame of Reference, a missing slice and a missing weight; tests: the numbers give SUV 5, the series are written
 
-## 2. Uptake values (`summrise-dicom`)
+## 2. Uptake values (`slicewise-dicom`)
 
 - [x] 2.1 `pet` module: `PetHeader::read`, date and time parsing (DA, TM, DT), `suv_bw` with every refusal as a variant and its sentence; unit tests: SUV 5.0 for 13 214.3 Bq/ml, each refusal, GML passed through, negative time difference refused, series time after acquisition refused, more than ten half-lives refused
-- [x] 2.2 Index: `Series::frame_of_reference` and `Series::pet` read in `read_header`, merged over the files (one Frame of Reference for all files, earliest acquisition time); tests on the PET study (`summrise-core` `pet` and `session::overlay` tests)
+- [x] 2.2 Index: `Series::frame_of_reference` and `Series::pet` read in `read_header`, merged over the files (one Frame of Reference for all files, earliest acquisition time); tests on the PET study (`slicewise-core` `pet` and `session::overlay` tests)
 - [x] 2.3 `SeriesPlan::suv`, units "SUV" or the stored unit, value-range estimate scaled; `SuvScale::apply` (frames and stored windows, never narrower than the minimum width) called from `load_series`; test: plan and `load_series` agree, the hot sphere reads SUV 5 in the volume
 
-## 3. Colour maps and blending (`summrise-imaging`)
+## 3. Colour maps and blending (`slicewise-imaging`)
 
 - [x] 3.1 `colormap`: four 256-entry tables with documented end points, re-colouring of a grey picture that keeps non-finite pixels black; tests for the end points and the control points
 - [x] 3.2 `fusion`: `PixelGrid` of a frame plane or a reformat, trilinear `resample`, `blend` with window, colour map, opacity and threshold; tests: a single bright voxel lands on its patient position in any grid orientation, opacity 0 changes nothing, values below the threshold are transparent
 
-## 4. View state, session, guide (`summrise-core`)
+## 4. View state, session, guide (`slicewise-core`)
 
 - [x] 4.1 `SeriesData::fill` applies the SUV factor; `SeriesData::units` reports SUV; test: progressive loading equals `load_series` for every series of the PET study (pixels, value range, presets, units)
 - [x] 4.2 `ViewState`: colour map (inverted grey for PT and NM) and `Fusion` (series, opacity, colour map, colour scale, threshold) with reset, `is_pristine`, settling of the colour scale (SUV 0–5 for a PET in SUV); SUV presets in `presets_for`; tests
@@ -22,7 +22,7 @@
 - [x] 4.5 Uptake section of the inspector (inputs, result, reason, weight hidden in privacy mode) and explanations of its keys (`SUVbw` in two sentences); SUV presets explained; tests that the texts are plain and short
 - [x] 4.6 Test: the PET maximum lies within one PET voxel of the CT marker on the acquired CT image, on each reformat and on a tilted plane (measured: 0.2–0.7 mm)
 
-## 5. Viewer (`summrise-ui`)
+## 5. Viewer (`slicewise-ui`)
 
 - [x] 5.1 `pet::compose_frame` / `compose_reformat` called from one line in `render_frame` and `render_mpr`; render key includes the colour map and the overlay; overlay from the session passed to the render cache
 - [x] 5.2 Toolbar menu "PET colours and fusion" (colour maps with colour strips; PET overlay with status, opacity, colour map, colour scale, threshold and the note; "Show over …" from the PET); keys C and F; accessible names and tooltips

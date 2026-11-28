@@ -6,7 +6,7 @@ use dicom_core::Tag;
 use dicom_core::value::Value;
 use dicom_dictionary_std::tags;
 use dicom_object::InMemDicomObject;
-use summrise_i18n::tr;
+use slicewise_i18n::tr;
 
 use super::text::{MAX_TEXT_CHARS, clean};
 use crate::attrs;
@@ -308,7 +308,7 @@ pub(super) fn read(obj: &InMemDicomObject) -> StructuredReport {
 mod tests {
     use dicom_dictionary_std::uids;
     use dicom_object::OpenFileOptions;
-    use summrise_testkit::reports::{ReportNode, ReportSpec, write_structured_report};
+    use slicewise_testkit::reports::{ReportNode, ReportSpec, write_structured_report};
 
     use super::*;
 
@@ -458,7 +458,7 @@ mod tests {
     /// not shown and shows the rest.
     #[test]
     fn a_tree_deeper_than_the_limit_is_cut_off_and_says_so() {
-        let bytes = summrise_testkit::reports::deeply_nested_report(MAX_TREE_DEPTH + 10, "Too deep").expect("bytes");
+        let bytes = slicewise_testkit::reports::deeply_nested_report(MAX_TREE_DEPTH + 10, "Too deep").expect("bytes");
         let file = OpenFileOptions::new().from_reader(bytes.as_slice()).expect("parse");
         let report = read(&file);
         assert!(report.cut_short);
@@ -469,7 +469,7 @@ mod tests {
                 .any(|item| matches!(&item.content, ReportContent::Paragraph { text, .. } if text == "Too deep"))
         );
         // Within the limit: all of it.
-        let bytes = summrise_testkit::reports::deeply_nested_report(10, "Deep enough").expect("bytes");
+        let bytes = slicewise_testkit::reports::deeply_nested_report(10, "Deep enough").expect("bytes");
         let file = OpenFileOptions::new().from_reader(bytes.as_slice()).expect("parse");
         let report = read(&file);
         assert!(!report.cut_short);

@@ -4,7 +4,7 @@
 //! Such panics are caught and become errors ("the image could not be
 //! decoded"): they are an expected outcome, not a crash. [`catch`] runs code
 //! whose panics are expected, so that the hook that writes crash reports
-//! (`summrise_core::crash`) can tell them from faults that stop the program.
+//! (`slicewise_core::crash`) can tell them from faults that stop the program.
 //!
 //! Panics on the worker threads of rayon are a special case: rayon passes them
 //! on to the thread that started the parallel work, without calling the hook
@@ -42,7 +42,7 @@ pub fn catch<R>(work: impl FnOnce() -> R) -> std::thread::Result<R> {
 /// The reason given when a reader stopped on damaged data.
 pub fn damaged() -> &'static str {
     // Translators: why a file or a disc could not be read: the reader stopped on damaged data.
-    summrise_i18n::tr!("the reader stopped on damaged data")
+    slicewise_i18n::tr!("the reader stopped on damaged data")
 }
 
 /// Whether a panic on this thread now would be caught by [`catch`].

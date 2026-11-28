@@ -9,7 +9,7 @@
 //! about its own normal, so tilting in a view turns the two other planes and
 //! leaves the view itself as it is.
 
-use summrise_imaging::{AnatomicalPlane, DQuat, DVec3, MprAxis, PlaneBasis};
+use slicewise_imaging::{AnatomicalPlane, DQuat, DVec3, MprAxis, PlaneBasis};
 
 use crate::view::ViewState;
 
@@ -81,8 +81,8 @@ impl ViewState {
 
 #[cfg(test)]
 mod tests {
-    use summrise_imaging::{EdgeLabels, MprExtent};
-    use summrise_testkit::PhantomOptions;
+    use slicewise_imaging::{EdgeLabels, MprExtent};
+    use slicewise_testkit::PhantomOptions;
 
     use super::*;
     use crate::series::SeriesData;

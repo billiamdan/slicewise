@@ -9,7 +9,7 @@ use std::collections::HashMap;
 
 use egui::epaint::{ImageData, ImageDelta, Primitive, Vertex};
 use egui::{ClippedPrimitive, Color32, TextureFilter, TextureId, TexturesDelta};
-use summrise_core::export::Picture;
+use slicewise_core::export::Picture;
 
 struct Texture {
     width: usize,

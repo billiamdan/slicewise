@@ -1,6 +1,6 @@
 ## Context
 
-`summrise-i18n` sits below every other crate and already offered `tr!`, `tr_n!` and
+`slicewise-i18n` sits below every other crate and already offered `tr!`, `tr_n!` and
 `tr_ctx!` (gettext style: the English text is the key), an in-memory `Catalogue` and
 `with_catalogue` for tests, but no catalogue files, no way to choose a language and no
 check that catalogues match the code. The features of the last rounds (archive import,
@@ -25,7 +25,7 @@ plane names, preset names, modality names, summary labels, warnings, errors).
 
 ## Decisions
 
-### D1 — Gettext style on `summrise-i18n` (binding)
+### D1 — Gettext style on `slicewise-i18n` (binding)
 The English text is the key; `tr!`, `tr_n!` and `tr_ctx!` are the only entry points;
 values go in named placeholders (`tr!("Image {number} / {count}", …)`), numbers are
 formatted before they are passed in. `tr_ctx!` now also takes values.
@@ -47,7 +47,7 @@ Alternatives considered:
 
 ### D2 — PO catalogues compiled in, a parser of our own, plural rules in code (binding)
 `crates/i18n/locales/{de,es,fr,ru}.po` are compiled in with `include_str!` and read the
-first time a language is used (`summrise_i18n::catalogue`); the parsed catalogue is kept
+first time a language is used (`slicewise_i18n::catalogue`); the parsed catalogue is kept
 for the rest of the program (its strings are leaked once per language, which bounds the
 memory to the size of the catalogues). The parser (`po.rs`) reads msgctxt, msgid,
 msgid_plural, msgstr, msgstr[n], strings over several lines, C escapes and every comment
@@ -73,13 +73,13 @@ Alternatives considered:
 
 ### D3 — The language setting and the system language
 `Settings::language: Option<String>`: `None` is "System language" (also for settings
-stored before the field existed), `Some(code)` a language of `summrise_i18n::LANGUAGES`;
+stored before the field existed), `Some(code)` a language of `slicewise_i18n::LANGUAGES`;
 an unknown code (from a later version) counts as "System language". The settings window
 lists "System language (Deutsch)" — naming the language it stands for — then every
 language under its own name, never translated, so that everyone finds theirs.
 
 The system's preferred languages come from `sys-locale` in the UI layer
-(`summrise_ui::system_languages()`), called by the binary and passed in
+(`slicewise_ui::system_languages()`), called by the binary and passed in
 `AppOptions::system_languages`, most preferred first. The first one whose base language
 the interface has wins (`de-AT`, `de_CH.UTF-8` → German; Ukrainian then Russian →
 Russian, as the platforms choose for their own applications); none (`pt-BR`, `zh-Hans`,
@@ -95,7 +95,7 @@ progress, warnings), which must speak the same language as the UI.
 Alternatives considered:
 - An enum of languages in the settings — rejected: settings stored by a later version
   with another language would fail to load as a whole.
-- Detecting the system language inside `SumMRIseApp::new` — rejected: the tests build
+- Detecting the system language inside `SlicewiseApp::new` — rejected: the tests build
   the app the same way and would follow the developer's system language.
 - A thread-local language — rejected: background threads produce user-visible text.
 
@@ -154,7 +154,7 @@ rejected: a restructuring of the import code for a rare action (changing the lan
 with a study open); reopening the study gives the new language.
 
 ### D7 — Completeness test and `cargo xtask i18n` (binding)
-The tooling (`summrise_i18n::tooling`) scans the Rust sources under `src/` of every crate
+The tooling (`slicewise_i18n::tooling`) scans the Rust sources under `src/` of every crate
 and app except the testkit, with a small tokenizer (comments, raw and escaped string
 literals over several lines, characters and lifetimes). `#[cfg(test)]` items and test
 modules (and the modules they declare) are left out. It checks every use: string
@@ -191,12 +191,12 @@ kittest panics on a missing glyph. Until the catalogues are filled this checks t
 language names and English.
 
 ### D9 — Snapshot helper for translators (binding)
-`crates/ui/tests/translation_snapshots.rs` does nothing unless `SUMMRISE_LANGUAGE` is set;
+`crates/ui/tests/translation_snapshots.rs` does nothing unless `SLICEWISE_LANGUAGE` is set;
 then it shows the app in that language on a system that prefers it (the welcome screen,
 the settings, the display check, the About dialog, the viewer with inspector and guide
 for the CT, axial and MPR, the toolbar at 1440, 1280 and 960 points with reformats and a
 thick slab and with the 3D view, the PET menu, an archive that cannot be opened, the
-playback bar of a series with time points) and, with `SUMMRISE_SNAPSHOT_DIR`, saves each
+playback bar of a series with time points) and, with `SLICEWISE_SNAPSHOT_DIR`, saves each
 as `<code>-<screen>.png`. It fails, after saving, when a toolbar control is cut off or
 covers another. The tour is shared with the glyph test (`tests/tour/mod.rs`).
 
@@ -209,7 +209,7 @@ covers another. The tour is shared with the glyph test (`tests/tour/mod.rs`).
 - Keep placeholders (`{name}`), units, numbers and DICOM terms intact. Placeholders may
   move within the sentence; `{n}` must appear in every plural form that more than one
   count uses (the test says which).
-- The statements that SumMRIse is not a medical device and not for diagnosis must stay
+- The statements that Slicewise is not a medical device and not for diagnosis must stay
   unambiguous and at least as strong as in English.
 - Keep labels short enough for the toolbar and the buttons; look at the layouts with the
   snapshot helper and shorten where a label does not fit.

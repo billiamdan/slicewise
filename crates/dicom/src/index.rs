@@ -8,8 +8,8 @@ use dicom_dictionary_std::tags;
 use dicom_object::InMemDicomObject;
 use log::{debug, warn};
 use rayon::prelude::*;
-use summrise_i18n::{tr, tr_n};
-use summrise_imaging::{AnatomicalPlane, Calibration, ImagePlane};
+use slicewise_i18n::{tr, tr_n};
+use slicewise_imaging::{AnatomicalPlane, Calibration, ImagePlane};
 
 use crate::acquisition::Acquisition;
 use crate::attrs;

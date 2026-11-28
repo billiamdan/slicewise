@@ -1,10 +1,10 @@
 //! Unusual but standard images in the viewer (display-fidelity), driven
 //! offscreen: palette colour, contrast tables, scanner graphics, the lossy
 //! mark next to the "Mirrored" badge, the burned-in text notice of privacy
-//! mode and the read-out over padding. Set `SUMMRISE_SNAPSHOT_DIR` to keep
+//! mode and the read-out over padding. Set `SLICEWISE_SNAPSHOT_DIR` to keep
 //! renderings for review.
 //!
-//! The data is the fidelity study of the testkit (`summrise_testkit::fidelity`).
+//! The data is the fidelity study of the testkit (`slicewise_testkit::fidelity`).
 
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -13,10 +13,10 @@ use std::time::{Duration, Instant};
 use egui::{ColorImage, Key, Theme};
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
-use summrise_core::dicom::{Progress, scan};
-use summrise_core::imaging::graphics::GRAPHICS_COLOR;
-use summrise_core::{DicomFiles, SeriesData, SeriesKey, Session, Settings, ViewKind, ViewState, Waker};
-use summrise_testkit::fidelity::{self as fx, write_fidelity_study};
+use slicewise_core::dicom::{Progress, scan};
+use slicewise_core::imaging::graphics::GRAPHICS_COLOR;
+use slicewise_core::{DicomFiles, SeriesData, SeriesKey, Session, Settings, ViewKind, ViewState, Waker};
+use slicewise_testkit::fidelity::{self as fx, write_fidelity_study};
 
 use super::Viewer;
 use crate::app::{Action, Toasts};
@@ -40,7 +40,7 @@ struct Fixture {
 }
 
 fn snapshot_dir() -> Option<PathBuf> {
-    std::env::var_os("SUMMRISE_SNAPSHOT_DIR").map(PathBuf::from)
+    std::env::var_os("SLICEWISE_SNAPSHOT_DIR").map(PathBuf::from)
 }
 
 /// The viewer on the fidelity study with series `series` loaded completely,

@@ -443,8 +443,8 @@ fn volume_descriptor(folders: &[IsoFolder], tree: usize, sectors: u32, tables: (
     d[0] = if tree == JOLIET { 2 } else { 1 };
     d[1..6].copy_from_slice(b"CD001");
     d[6] = 1;
-    d[8..40].copy_from_slice(&padded("SUMMRISE", 32, tree));
-    d[40..72].copy_from_slice(&padded("SUMMRISE_TEST", 32, tree));
+    d[8..40].copy_from_slice(&padded("SLICEWISE", 32, tree));
+    d[40..72].copy_from_slice(&padded("SLICEWISE_TEST", 32, tree));
     d[80..88].copy_from_slice(&both_endian_32(sectors));
     if tree == JOLIET {
         // UCS-2 level 3.
@@ -636,7 +636,7 @@ mod tests {
 
     /// The synthetic CD in a folder `CD` of a temporary folder (which is returned).
     fn synthetic_cd(tag: &str) -> PathBuf {
-        let dir = std::env::temp_dir().join(format!("summrise-testkit-{tag}-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("slicewise-testkit-{tag}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         crate::write_phantom_study(&dir.join("CD"), &crate::PhantomOptions::small()).expect("fixture");
         dir

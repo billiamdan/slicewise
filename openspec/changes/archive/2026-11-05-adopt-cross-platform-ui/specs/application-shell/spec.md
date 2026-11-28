@@ -10,7 +10,7 @@ as the first command-line argument, or picked from the recent and detected-disc 
 - **THEN** a "Drop to open" overlay is shown while hovering and the folder is scanned after the drop
 
 #### Scenario: Command-line path
-- **WHEN** the app is launched as `summrise /Volumes/MRI_CD`
+- **WHEN** the app is launched as `slicewise /Volumes/MRI_CD`
 - **THEN** it starts scanning that path without showing the welcome screen first
 
 ### Requirement: Responsive loading with progress and cancel

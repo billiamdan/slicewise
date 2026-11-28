@@ -4,8 +4,8 @@
 //! from the next frame on.
 
 use egui::{ComboBox, Response, Ui};
-use summrise_core::Settings;
-use summrise_i18n::{LANGUAGES, Language, tr};
+use slicewise_core::Settings;
+use slicewise_i18n::{LANGUAGES, Language, tr};
 
 /// The languages the operating system prefers, most preferred first, as
 /// BCP 47 tags (`de-AT`). Given to the application at start-up.
@@ -20,16 +20,16 @@ pub(crate) fn wanted(settings: &Settings, system: &[String]) -> &'static Languag
     settings
         .language
         .as_deref()
-        .and_then(summrise_i18n::language)
-        .unwrap_or_else(|| summrise_i18n::match_language(system.iter().map(String::as_str)))
+        .and_then(slicewise_i18n::language)
+        .unwrap_or_else(|| slicewise_i18n::match_language(system.iter().map(String::as_str)))
 }
 
 /// Shows the interface in the language of `settings` from the next frame on.
 pub(crate) fn apply(ctx: &egui::Context, settings: &Settings, system: &[String]) {
     let wanted = wanted(settings, system);
-    if summrise_i18n::active_language() != wanted.code {
+    if slicewise_i18n::active_language() != wanted.code {
         log::info!("interface language: {}", wanted.code);
-        summrise_i18n::set_language(wanted.code);
+        slicewise_i18n::set_language(wanted.code);
         ctx.request_repaint();
     }
 }
@@ -38,9 +38,9 @@ pub(crate) fn apply(ctx: &egui::Context, settings: &Settings, system: &[String])
 /// for, then every language under its own name (never translated, so that
 /// everyone finds theirs).
 pub(crate) fn choice(ui: &mut Ui, language: &mut Option<String>, system: &[String]) -> Response {
-    let system_language = summrise_i18n::match_language(system.iter().map(String::as_str));
+    let system_language = slicewise_i18n::match_language(system.iter().map(String::as_str));
     let system_entry = tr!("System language ({language})", language = system_language.name);
-    let selected = match language.as_deref().and_then(summrise_i18n::language) {
+    let selected = match language.as_deref().and_then(slicewise_i18n::language) {
         Some(chosen) => chosen.name.to_owned(),
         None => system_entry.clone(),
     };

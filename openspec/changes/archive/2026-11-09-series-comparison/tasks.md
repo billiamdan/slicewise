@@ -1,6 +1,6 @@
 ## 1. Viewport model (refactor, no behaviour change)
 
-- [x] 1.1 `Workspace` and `Viewport` types in `summrise-core`; Images, MPR, 2 × 2 and 3D expressed as presets of one series
+- [x] 1.1 `Workspace` and `Viewport` types in `slicewise-core`; Images, MPR, 2 × 2 and 3D expressed as presets of one series
 - [x] 1.2 Render cache and session pinning for every series on screen (keyed by series, view kind and tile image; see design D1, D8); every displayed series stays loaded
 - [x] 1.3 Existing unit tests and the offscreen UI smoke test pass unchanged
 
@@ -14,7 +14,7 @@
 ## 3. Synchronisation and cross-reference lines
 
 - [x] 3.1 Index the Frame of Reference UID per series (it is: `Series::frame_of_reference`; the test of task 4.1 relies on it)
-- [x] 3.2 `summrise-imaging`: nearest slice to a patient position and plane–image intersection segment, with unit tests in millimetres
+- [x] 3.2 `slicewise-imaging`: nearest slice to a patient position and plane–image intersection segment, with unit tests in millimetres
 - [x] 3.3 Automatic link for series in the same frame of reference within 30°; per-viewport link toggle; "outside range" state
 - [x] 3.4 Manual "link from here" with a constant offset
 - [x] 3.5 Cross-reference lines in every other viewport, hidden with annotations

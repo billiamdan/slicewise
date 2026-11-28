@@ -18,16 +18,16 @@ use egui_material_icons::icons::{
     ICON_ARROW_BACK, ICON_ARTICLE, ICON_CHEVRON_LEFT, ICON_CHEVRON_RIGHT, ICON_DESCRIPTION, ICON_FIT_WIDTH,
     ICON_FOLDER_OPEN, ICON_MONITORING, ICON_PICTURE_AS_PDF, ICON_ZOOM_IN, ICON_ZOOM_OUT,
 };
-use summrise_core::dicom::documents::{
+use slicewise_core::dicom::documents::{
     DoseReport, PlainText, ReportContent, ReportItem, ReportStatus, StructuredReport,
 };
-use summrise_core::dicom::{DocumentKind, DocumentRef, MediaKind};
-use summrise_core::documents::{
+use slicewise_core::dicom::{DocumentKind, DocumentRef, MediaKind};
+use slicewise_core::documents::{
     DocumentState, ImageLinks, ImageTarget, MAX_PAGES, OpenDocument, PageImage, PdfPages, PdfProblem, bounded_scale,
     go_to_image, settle_image,
 };
-use summrise_core::{SeriesKey, Session, Settings, ViewState, Waker};
-use summrise_i18n::tr;
+use slicewise_core::{SeriesKey, Session, Settings, ViewState, Waker};
+use slicewise_i18n::tr;
 
 use crate::theme;
 use crate::widgets::{icon, section_title};
@@ -447,7 +447,7 @@ impl DocumentPane {
                     return;
                 }
                 ui.add_space(6.0);
-                let note = tr!("These are the values the scanner recorded. SumMRIse calculates nothing from them.");
+                let note = tr!("These are the values the scanner recorded. Slicewise calculates nothing from them.");
                 ui.add(Label::new(RichText::new(note).small().color(p.text_weak)).wrap());
                 ui.add_space(6.0);
                 egui::Grid::new("dose table").num_columns(3).striped(true).spacing([24.0, 6.0]).show(ui, |ui| {
