@@ -19,6 +19,7 @@ slicewise-core = { path = "crates/core" }
 slicewise-dicom = { path = "crates/dicom" }
 slicewise-i18n = { path = "crates/i18n" }
 slicewise-imaging = { path = "crates/imaging" }
+slicewise-platform-macos = { path = "crates/platform-macos" }
 slicewise-testkit = { path = "crates/testkit" }
 slicewise-ui = { path = "crates/ui" }
 
@@ -39,6 +40,9 @@ eframe = { version = "0.37", features = ["persistence"] }
 egui = "0.37"
 egui_extras = "0.37"
 egui_material_icons = { version = "0.9", default-features = false, features = ["outline"] }
+# The native menu bar of macOS (macos-integration), the menu library of Tauri. Its default
+# feature is GTK for Linux, where Slicewise has no menu bar; the desktop app uses it on macOS only.
+muda = { version = "0.22.0", default-features = false }
 rfd = "0.17"
 
 # General purpose

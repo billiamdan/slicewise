@@ -4,6 +4,7 @@
 mod app;
 mod browser;
 mod cine;
+mod commands;
 mod compare;
 mod crash_notice;
 mod crosshair;
@@ -31,6 +32,7 @@ mod welcome;
 mod widgets;
 
 pub use app::{AppOptions, SlicewiseApp};
+pub use commands::{Command, Inbox, Menu, MenuEntry, MenuState, Request, Standard};
 pub use crash_notice::{fatal_message, start_failure_message};
 pub use language::system_languages;
 
