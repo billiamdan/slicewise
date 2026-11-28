@@ -5,7 +5,9 @@
 //! on, "System language" follows the languages the system prefers, and
 //! privacy mode hides the patient details whatever the language.
 
+use std::cell::RefCell;
 use std::path::PathBuf;
+use std::rc::Rc;
 use std::time::Duration;
 
 use egui::accesskit::Role;
@@ -14,6 +16,7 @@ use egui_kittest::kittest::{NodeT, Queryable, by};
 use egui_material_icons::icons::{ICON_BADGE, ICON_CONTRAST};
 use slicewise_i18n::{Catalogue, active_language, english_plural_form, with_catalogue};
 use slicewise_testkit::{PhantomOptions, write_phantom_study};
+use slicewise_ui::Command;
 
 mod tour;
 
@@ -84,6 +87,30 @@ fn choosing_a_language_in_the_settings_changes_the_toolbar_in_the_next_frame() {
         assert_eq!(active_language(), "en");
         assert!(app.query_all_by_label(&contrast_tool("Contrast")).next().is_some());
         assert!(!shows(&app, "Kontrast") && shows(&app, "Restore defaults"));
+    });
+}
+
+/// The menu bar of macOS is told when the language changes, and takes its
+/// labels in the new language from then on (macos-integration).
+#[test]
+fn the_menu_bar_is_told_of_a_new_language() {
+    with_catalogue(Some(german()), || {
+        let mut app = tour::app("", None, [1280.0, 800.0], false);
+        let told = Rc::new(RefCell::new(Vec::new()));
+        let record = told.clone();
+        app.state_mut()
+            .set_menu_bar(move |state| record.borrow_mut().push((state.language, Command::OpenFolder.label())));
+        settle(&mut app, Duration::from_millis(100));
+        assert_eq!(*told.borrow(), [("en", "Open folder or disc…")]);
+
+        app.key_press_modifiers(Modifiers::COMMAND, Key::Comma);
+        wait_for(&mut app, "Restore defaults");
+        choose(&mut app, "Language", "Deutsch");
+        settle(&mut app, Duration::from_millis(100));
+        assert_eq!(told.borrow().last(), Some(&("de", "Ordner oder Datenträger öffnen…")));
+        choose(&mut app, "Sprache", "English");
+        settle(&mut app, Duration::from_millis(100));
+        assert_eq!(told.borrow().last(), Some(&("en", "Open folder or disc…")));
     });
 }
 

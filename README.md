@@ -165,7 +165,7 @@ Desktop entry and AppStream metadata live in `packaging/linux`.
 | Documents | click one in the series browser | Esc back to the images, Page Up/Down |
 | Save, copy, print | share icon in the toolbar | ⌘S save image, ⇧⌘S export series, ⌘C copy image, ⌘P print |
 | Panels | | ⌘B browser, ⌘I inspector, O annotations, ⌘, settings, F1 about |
-| Open | drop a folder, ZIP or disc image on the window | ⌘O folder or disc, ⇧⌘O archive or disc image |
+| Open | drop a folder, ZIP or disc image on the window; on macOS also on the Dock icon, or choose Slicewise under "Open With" in Finder | ⌘O folder or disc, ⇧⌘O archive or disc image (on macOS also in the File menu) |
 
 On Windows and Linux, Ctrl takes the place of ⌘.
 
@@ -240,7 +240,7 @@ See [CHANGELOG.md](CHANGELOG.md).
 | `windows-distribution` | Executable resources, per-user MSI, Authenticode signing | Built; needs a code-signing certificate and checks on Windows 10 and 11 desktops |
 | `linux-distribution` | AppImage, tarball, Flatpak | AppImage and tarball built; Flatpak manifest and checks on GNOME and KDE left |
 | `field-validation` | Real vendor discs, screen readers, usability sessions, log and crash-report privacy review, and every check of the shipped features that needs the real window, a drive, a printer or people | Needs people, discs and machines |
-| `macos-integration` | Native menu bar; open folders from the Dock and Finder ("Open With") | Not started |
+| `macos-integration` | Native menu bar; open folders from the Dock and Finder ("Open With") | Built: menu bar, Dock and "Open With" handling, document types; tried through LaunchServices and Finder on one Mac. Left: a drag onto the Dock icon and Finder's "Open With" for folders and DICOMDIR, by hand |
 
 Later ideas (not yet proposed): de-identified DICOM export, and — only with
 de-identification and explicit consent — AI explanations.

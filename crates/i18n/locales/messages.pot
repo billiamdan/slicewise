@@ -2830,6 +2830,7 @@ msgid "Light"
 msgstr ""
 
 #: crates/ui/src/app.rs
+#: crates/ui/src/commands.rs
 msgid "Annotations"
 msgstr ""
 
@@ -2884,6 +2885,7 @@ msgid "Memory limit"
 msgstr ""
 
 #: crates/ui/src/app.rs
+#: crates/ui/src/commands.rs
 #: crates/ui/src/welcome.rs
 msgid "About Slicewise"
 msgstr ""
@@ -3052,6 +3054,95 @@ msgstr ""
 
 #: crates/ui/src/cine.rs
 msgid "Waiting for images to load"
+msgstr ""
+
+#: crates/ui/src/commands.rs
+#: crates/ui/src/welcome.rs
+msgid "Open folder or disc…"
+msgstr ""
+
+#: crates/ui/src/commands.rs
+#: crates/ui/src/welcome.rs
+msgid "Open archive or disc image…"
+msgstr ""
+
+#: crates/ui/src/commands.rs
+#: crates/ui/src/viewer.rs
+msgid "Close study"
+msgstr ""
+
+#: crates/ui/src/commands.rs
+msgid "Series browser"
+msgstr ""
+
+#: crates/ui/src/commands.rs
+msgid "Image information"
+msgstr ""
+
+#: crates/ui/src/commands.rs
+msgid "Settings…"
+msgstr ""
+
+#. the items of the macOS menu bar; use the words of macOS in your language.
+#: crates/ui/src/commands.rs
+msgctxt "menu bar"
+msgid "Services"
+msgstr ""
+
+#: crates/ui/src/commands.rs
+msgctxt "menu bar"
+msgid "Hide Slicewise"
+msgstr ""
+
+#: crates/ui/src/commands.rs
+msgctxt "menu bar"
+msgid "Hide Others"
+msgstr ""
+
+#: crates/ui/src/commands.rs
+msgctxt "menu bar"
+msgid "Show All"
+msgstr ""
+
+#: crates/ui/src/commands.rs
+msgctxt "menu bar"
+msgid "Quit Slicewise"
+msgstr ""
+
+#: crates/ui/src/commands.rs
+msgctxt "menu bar"
+msgid "Minimize"
+msgstr ""
+
+#: crates/ui/src/commands.rs
+msgctxt "menu bar"
+msgid "Zoom"
+msgstr ""
+
+#: crates/ui/src/commands.rs
+msgctxt "menu bar"
+msgid "Bring All to Front"
+msgstr ""
+
+#. the menus of the macOS menu bar; use the words of macOS in your language.
+#: crates/ui/src/commands.rs
+msgctxt "menu bar"
+msgid "File"
+msgstr ""
+
+#: crates/ui/src/commands.rs
+msgctxt "menu bar"
+msgid "View"
+msgstr ""
+
+#: crates/ui/src/commands.rs
+msgctxt "menu bar"
+msgid "Window"
+msgstr ""
+
+#: crates/ui/src/commands.rs
+msgctxt "menu bar"
+msgid "Help"
 msgstr ""
 
 #. the link indicator of a viewport: it moves with the active viewport.
@@ -4725,10 +4816,6 @@ msgid "Privacy: hide patient name, ID and birth date"
 msgstr ""
 
 #: crates/ui/src/viewer.rs
-msgid "Close study"
-msgstr ""
-
-#: crates/ui/src/viewer.rs
 #: crates/ui/src/welcome.rs
 msgid "Open"
 msgstr ""
@@ -4800,14 +4887,6 @@ msgstr ""
 
 #: crates/ui/src/welcome.rs
 msgid "View the MRI and CT scans from your hospital CD, DVD or USB stick"
-msgstr ""
-
-#: crates/ui/src/welcome.rs
-msgid "Open folder or disc…"
-msgstr ""
-
-#: crates/ui/src/welcome.rs
-msgid "Open archive or disc image…"
 msgstr ""
 
 #: crates/ui/src/welcome.rs
