@@ -79,11 +79,7 @@ fn cd_sized(settings: Settings, size: [f32; 2], theme: Theme) -> Fixture {
     write_reports_cd(dir.path(), &PhantomOptions::small()).expect("fixture");
     let open = dir.path().to_path_buf();
     let mut f = start(dir, open, settings, size, theme);
-    // The whole series, not only its first image: while it loads, the image on screen is
-    // labelled "Loading image 13 / 24", and the tests that go back to the images look for
-    // "Image 13 / 24". (They failed on slow runners, where the series was still loading.)
-    f.run_until("the CT", |f| f.viewer().session.data(CT).is_some_and(|series| series.is_complete()));
-    f.steps(3);
+    f.wait_for_the_ct();
     f
 }
 
@@ -96,6 +92,20 @@ fn record_reveal(path: &Path) -> std::io::Result<()> {
 }
 
 impl Fixture {
+    /// Waits for the whole CT, not only its first image. While it loads, the screen changes
+    /// from frame to frame:
+    /// - the image is labelled "Loading image 13 / 24", while the tests that go back to the
+    ///   images look for "Image 13 / 24";
+    /// - entries move in the browser, and egui_kittest clicks where an entry was when it was
+    ///   looked up, so a click can land on the entry next to it ("Deep report" opened an
+    ///   image of the CT).
+    ///
+    /// Both failed on slow runners, where the series was still loading.
+    fn wait_for_the_ct(&mut self) {
+        self.run_until("the CT", |f| f.viewer().session.data(CT).is_some_and(|series| series.is_complete()));
+        self.steps(3);
+    }
+
     fn run_until(&mut self, what: &str, done: impl Fn(&Self) -> bool) {
         let start = Instant::now();
         while !done(self) {
@@ -437,6 +447,7 @@ fn a_file_in_an_archive_offers_no_folder() {
     let zip = dir.path().join("study.zip");
     std::fs::write(&zip, zip_folder(&folder, "CD").expect("zip")).expect("write");
     let mut f = start(dir, zip, Settings::default(), [1280.0, 800.0], Theme::Dark);
+    f.wait_for_the_ct();
     f.open("REPORT.PDF");
     f.run_until("the page", |f| f.page_scale(0).is_some());
     assert!(!f.shows("Show in folder"));
@@ -476,6 +487,7 @@ fn an_oversized_file_is_listed_as_too_large_and_not_loaded() {
     file.set_len(slicewise_core::dicom::documents::MAX_DOCUMENT_BYTES + 1).expect("set length");
     let open = dir.path().to_path_buf();
     let mut f = start(dir, open, Settings::default(), [1280.0, 800.0], Theme::Dark);
+    f.wait_for_the_ct();
     assert!(f.shows("too large to display"));
     f.click("HUGE.PDF");
     assert!(f.shows("This document could not be displayed."));
@@ -588,6 +600,7 @@ fn a_report_nested_too_deeply_says_what_is_missing() {
     std::fs::write(dir.path().join("DEEP"), deeply_nested_report(100, "Deep down").expect("bytes")).expect("write");
     let open = dir.path().to_path_buf();
     let mut f = start(dir, open, Settings::default(), [1280.0, 800.0], Theme::Dark);
+    f.wait_for_the_ct();
     f.open("Deep report");
     // Waited for, not looked for once: on a slow runner the report can arrive a few frames
     // after "Loading the document…" has gone.
