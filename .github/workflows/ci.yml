@@ -54,17 +54,40 @@ jobs:
           SLICEWISE_REQUIRE_TOOLS: ${{ runner.os == 'Linux' && 'mkisofs,zip' || runner.os == 'macOS' && 'ditto,hdiutil,zip' || '' }}
 
   supply-chain:
-    name: Licences & advisories
+    name: Licences & notices
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # Licences, advisories, sources, and the ban on network client crates (deny.toml).
-      - uses: EmbarkStudios/cargo-deny-action@70f81531115945ba6eb6b941ec9d39d063438eb9 # v2.1.2
       - name: Toolchain (from rust-toolchain.toml)
         run: rustup show active-toolchain || rustup toolchain install
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: Third-party notices up to date
         run: cargo xtask notices --check
+      # Licences, sources, and the ban on network client crates (deny.toml); also when the
+      # notices are out of date, so that one run reports both.
+      - uses: EmbarkStudios/cargo-deny-action@70f81531115945ba6eb6b941ec9d39d063438eb9 # v2.1.2
+        if: ${{ !cancelled() }}
+        with:
+          command: check bans licenses sources
+
+  # Security advisories and yanked crates (deny.toml). The advisory database changes without
+  # this repository changing, so an advisory against a crate already on main would fail every
+  # pull request: on a pull request it is a warning, and pushes to main, manual runs, the daily
+  # check (dependencies.yml, which also opens the update that fixes it) and releases fail on it.
+  advisories:
+    name: Advisories
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: deny
+        uses: EmbarkStudios/cargo-deny-action@70f81531115945ba6eb6b941ec9d39d063438eb9 # v2.1.2
+        continue-on-error: ${{ github.event_name == 'pull_request' }}
+        with:
+          command: check advisories
+      - name: Advisories reported as a warning
+        if: steps.deny.outcome == 'failure'
+        run: |
+          echo "::warning title=Security advisory or yanked crate::cargo deny found a security advisory or a yanked crate in Cargo.lock (log of the step above). If main has it too, the Dependencies workflow opens the update that fixes it; if this pull request brings it in, fix it here. Pushes to main and releases fail on it."
 
   package:
     name: Package

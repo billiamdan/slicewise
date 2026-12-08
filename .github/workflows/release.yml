@@ -4,7 +4,8 @@ name: Release
 # DMG, the Windows MSI and zip, the Linux AppImage and tarball, and SHA256SUMS. Nothing
 # is public until the maintainer has looked at the draft and published it on the
 # releases page. The tag must name the version in Cargo.toml, be on main, have a section
-# in CHANGELOG.md, and CI must have passed for its commit.
+# in CHANGELOG.md, CI must have passed for its commit, and `cargo deny check` must pass
+# against the advisory database as it is when the tag is pushed.
 #
 # Signing: with the repository secrets MACOS_CERT_P12, MACOS_CERT_PASSWORD,
 # MACOS_SIGNING_IDENTITY (and APPLE_API_KEY_P8, APPLE_API_KEY_ID, APPLE_API_ISSUER for
@@ -51,6 +52,10 @@ jobs:
             exit 1
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
+      # Licences, sources, banned crates, and the advisory database as it is today: an
+      # advisory published after CI ran for this commit stops the release too.
+      - name: Supply chain at the time of the tag
+        uses: EmbarkStudios/cargo-deny-action@70f81531115945ba6eb6b941ec9d39d063438eb9 # v2.1.2
       - name: CI passed for this commit
         env:
           GH_TOKEN: ${{ github.token }}

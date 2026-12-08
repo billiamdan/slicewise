@@ -54,6 +54,29 @@ A pull request should:
 3. add a line to the `Unreleased` section of `CHANGELOG.md` for anything a user notices;
 4. say plainly what was and was not verified, and on which systems.
 
+## Dependencies
+
+Every Monday the Dependencies workflow (`.github/workflows/dependencies.yml`) runs
+`cargo update`, which moves every crate in `Cargo.lock`, including those the workspace
+depends on only indirectly, to the newest version its requirement in `Cargo.toml` allows,
+regenerates `THIRD-PARTY-NOTICES.txt`, and opens or refreshes the pull request
+`deps/cargo-update`. That pull request also lists newer versions that need a change to
+`Cargo.toml` (a new egui, a new major version): make those by hand, in a pull request of
+their own, with `cargo xtask notices`. Dependabot updates the GitHub Actions only.
+
+Security advisories and yanked crates are checked against the RustSec database as it is on
+the day of the run, so they can appear without any change to the repository. On a pull
+request they show as a warning in the Advisories job; a push to `main` and a release fail
+on them. The Dependencies workflow checks `main` every day: when an advisory appears, the
+run fails and opens the update pull request, which fixes it if a compatible version does.
+If none does, update the crate by hand or, if Slicewise is not affected, record it with
+its reason under `[advisories] ignore` in `deny.toml`.
+
+The workflow opens pull requests with a GitHub App, so that CI runs on them: an App with
+the repository permissions Contents and Pull requests set to "Read and write", installed
+on this repository, its client ID in the repository variable `DEPENDENCIES_APP_CLIENT_ID`
+and a private key in the secret `DEPENDENCIES_APP_PRIVATE_KEY`.
+
 ## Releases
 
 1. Move the `Unreleased` entries of `CHANGELOG.md` into a section `## [x.y.z] — date`, set
