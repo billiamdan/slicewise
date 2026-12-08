@@ -1,6 +1,6 @@
 ## 1. Advisories in CI and releases
 
-- [x] 1.1 `ci.yml`: `supply-chain` runs `cargo deny check bans licenses sources` and the notices check, each even when the other failed; a new `advisories` job runs `cargo deny check advisories`, with `continue-on-error` and a warning annotation on pull requests only — actionlint passes; on this change's own pull request, opened while `main` still had the serde_json advisories, the Advisories job passed with the warning
+- [x] 1.1 `ci.yml`: `supply-chain` runs `cargo deny check bans licenses sources` and the notices check, each even when the other failed; a new `advisories` job runs `cargo deny check advisories`, with `continue-on-error` and a warning annotation on pull requests only — actionlint passes; on this change's pull request (#23), opened while `main` still had the serde_json advisories, cargo deny failed and the Advisories job passed with the warning "Security advisory or yanked crate"
 - [x] 1.2 `release.yml`: the `verify` job runs `cargo deny check` before anything is built — actionlint passes; runs at the next tag
 
 ## 2. Dependencies workflow
