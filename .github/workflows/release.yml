@@ -55,7 +55,7 @@ jobs:
       # Licences, sources, banned crates, and the advisory database as it is today: an
       # advisory published after CI ran for this commit stops the release too.
       - name: Supply chain at the time of the tag
-        uses: EmbarkStudios/cargo-deny-action@70f81531115945ba6eb6b941ec9d39d063438eb9 # v2.1.2
+        uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
       - name: CI passed for this commit
         env:
           GH_TOKEN: ${{ github.token }}
