@@ -208,7 +208,8 @@ SLICEWISE_SNAPSHOT_DIR=/tmp/shots cargo test -p slicewise-ui --test smoke   # ke
 
 Never commit real imaging data — `.gitignore` blocks `DICOMDIR` and `*.dcm`; use the
 testkit fixtures instead. Licences, advisories and the ban on network client crates are
-checked with `cargo deny check`. See [CONTRIBUTING.md](CONTRIBUTING.md) and
+checked with `cargo deny check`; `Cargo.lock` is updated by a weekly pull request
+(`.github/workflows/dependencies.yml`). See [CONTRIBUTING.md](CONTRIBUTING.md) and
 [CHANGELOG.md](CHANGELOG.md).
 
 ## Plan (OpenSpec)
