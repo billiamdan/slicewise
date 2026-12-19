@@ -13,9 +13,10 @@ drifted (101 crates behind).
 
 ## What Changes
 
-- Security advisories and yanked crates no longer fail a pull request: they are reported
-  on it as a warning. They still fail a push to `main`, a manual run and the release
-  workflow, so nothing is merged unnoticed or released with a known advisory.
+- Security advisories and yanked crates no longer fail CI, on a pull request or on `main`:
+  they are reported as a warning. They fail the daily check of `main` and the release
+  workflow, so nothing stays unnoticed for more than a day or is released with a known
+  advisory.
 - A daily scheduled check of `main` against the advisory database fails, and notifies the
   maintainer, the day an advisory is published.
 - A new Dependencies workflow runs `cargo update` every week and whenever the daily check
@@ -46,7 +47,6 @@ drifted (101 crates behind).
 
 `.github/workflows/ci.yml`, `.github/workflows/release.yml`, a new
 `.github/workflows/dependencies.yml`, `.github/dependabot.yml`, CONTRIBUTING.md and
-README.md. The Dependencies workflow needs a GitHub App (client ID as a repository
-variable, private key as a secret) with read and write access to contents and pull
-requests: pull requests opened with the workflow's own token do not start CI, and this
-repository does not allow that token to open pull requests. No application code changes.
+README.md. Without setup the Dependencies workflow pushes the update branch and links to
+the page that opens the pull request; a GitHub App (client ID as a repository variable,
+private key as a secret) lets it open the pull request itself. No application code changes.
