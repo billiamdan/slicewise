@@ -70,10 +70,11 @@ jobs:
         with:
           command: check bans licenses sources
 
-  # Security advisories and yanked crates (deny.toml). The advisory database changes without
-  # this repository changing, so an advisory against a crate already on main would fail every
-  # pull request: on a pull request it is a warning, and pushes to main, manual runs, the daily
-  # check (dependencies.yml, which also opens the update that fixes it) and releases fail on it.
+  # Security advisories and yanked crates (deny.toml). The advisory database and the yanks
+  # on crates.io change without this repository changing, so an advisory against a crate in
+  # Cargo.lock says nothing about the commit being checked: here it is a warning, on pull
+  # requests and on main alike. The daily check (dependencies.yml), which also prepares the
+  # update that fixes it, and the release workflow fail on it.
   advisories:
     name: Advisories
     runs-on: ubuntu-24.04
@@ -81,13 +82,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - id: deny
         uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
-        continue-on-error: ${{ github.event_name == 'pull_request' }}
+        continue-on-error: true
         with:
           command: check advisories
       - name: Advisories reported as a warning
         if: steps.deny.outcome == 'failure'
         run: |
-          echo "::warning title=Security advisory or yanked crate::cargo deny found a security advisory or a yanked crate in Cargo.lock (log of the step above). If main has it too, the Dependencies workflow opens the update that fixes it; if this pull request brings it in, fix it here. Pushes to main and releases fail on it."
+          echo "::warning title=Security advisory or yanked crate::cargo deny found a security advisory or a yanked crate in Cargo.lock (log of the step above). If main has it too, the Dependencies workflow prepares the update that fixes it; if this change brings it in, fix it here. The daily Dependencies run and releases fail on it."
 
   package:
     name: Package

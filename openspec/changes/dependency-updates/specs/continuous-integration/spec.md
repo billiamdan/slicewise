@@ -5,9 +5,10 @@ CI SHALL fail a pull request, a push and a manual run when a dependency has a di
 licence, is a banned crate, or comes from an unknown registry or git source, or when
 `THIRD-PARTY-NOTICES.txt` is not what `cargo xtask notices` generates; one run SHALL report
 both the `cargo deny` and the notices result. A known security advisory or a yanked version
-in `Cargo.lock` SHALL fail a push to `main`, a manual run and the release workflow, and on
-a pull request SHALL be reported as a warning without failing it, because the advisory
-database changes independently of the pull request.
+in `Cargo.lock` SHALL fail the daily check of `main` and the release workflow, and in CI,
+on a pull request, a push or a manual run, SHALL be reported as a warning without failing
+the run, because the advisory database and the yanks on crates.io change independently of
+the commit being checked.
 
 #### Scenario: Unmaintained transitive dependency
 - **WHEN** a crate pulled in only through another dependency is declared unmaintained (e.g. `encoding` via dicom-rs)
@@ -19,11 +20,15 @@ database changes independently of the pull request.
 
 #### Scenario: Advisory published against a crate already on main
 - **WHEN** RustSec publishes an advisory against serde_json 1.0.154, which is in `Cargo.lock` on `main`, and a pull request that changes only documentation runs CI
-- **THEN** the pull request's checks pass, its `Advisories` job shows a warning naming the problem, and the next push to `main` fails
+- **THEN** the pull request's checks pass and its `Advisories` job shows a warning naming the problem
+
+#### Scenario: Crate yanked while main is unchanged
+- **WHEN** serde 1.0.229, which is in `Cargo.lock` on `main`, is yanked from crates.io, and a pull request is then merged to `main`
+- **THEN** the CI run of that push passes with a warning in its `Advisories` job, and the daily check fails until the update is merged
 
 #### Scenario: Notices and an advisory fail together
 - **WHEN** a pushed commit both drops a crate from the release graph without regenerating the notices and has a yanked crate in `Cargo.lock`
-- **THEN** the run reports the out-of-date `THIRD-PARTY-NOTICES.txt` and the yanked crate, not only the first of them
+- **THEN** the run fails on the out-of-date `THIRD-PARTY-NOTICES.txt` and also shows the warning about the yanked crate, not only the first of them
 
 #### Scenario: Tag with a known advisory
 - **WHEN** a version tag is pushed for a commit whose `Cargo.lock` has a crate with a RustSec advisory, even though CI passed for that commit before the advisory was published
@@ -43,10 +48,13 @@ advisory or a yanked crate.
 ### Requirement: Dependency update pull requests
 Every week, and on the day the daily advisory check fails, a workflow SHALL update every
 crate in `Cargo.lock`, direct or indirect, to the newest version its requirement and the
-workspace's `rust-version` allow, regenerate `THIRD-PARTY-NOTICES.txt`, and open or update
-a single pull request with both files. The pull request SHALL list the crates updated,
-added and removed, and the newer versions of direct dependencies that would need a change
-to `Cargo.toml`; CI SHALL run on it like on any other pull request. Code from the updated
+workspace's `rust-version` allow, regenerate `THIRD-PARTY-NOTICES.txt`, and put both files
+on the branch `deps/cargo-update` for a single pull request, also when its advisory check
+failed. The pull request SHALL list the crates updated, added and removed, and the newer
+versions of direct dependencies that would need a change to `Cargo.toml`; CI SHALL run on
+it like on any other pull request. With a GitHub App configured the workflow SHALL open
+and update the pull request itself; without one it SHALL push the branch and fail with a
+link that opens the pull request. Code from the updated
 crates SHALL not run in a job whose token can write to the repository. Dependabot SHALL
 update GitHub Actions only.
 
@@ -56,7 +64,11 @@ update GitHub Actions only.
 
 #### Scenario: Fix for an advisory
 - **WHEN** the daily check fails because of an advisory against serde_json 1.0.154 and serde_json 1.0.157 fixes it
-- **THEN** the same run opens or updates the pull request with serde_json 1.0.157, and its `Advisories` job passes
+- **THEN** the same run, although its advisory check failed, puts serde_json 1.0.157 on `deps/cargo-update`, and the `Advisories` job of its pull request passes without a warning
+
+#### Scenario: No GitHub App configured
+- **WHEN** the update is ready and the repository has no `DEPENDENCIES_APP_CLIENT_ID`
+- **THEN** the branch `deps/cargo-update` is pushed with the list of updates in its commit message, the run fails with a link that opens the pull request, and CI starts when the maintainer opens it
 
 #### Scenario: Breaking update available
 - **WHEN** egui 0.38.0 is published while `Cargo.toml` requires egui 0.37
