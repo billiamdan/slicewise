@@ -23,7 +23,8 @@ drifted (101 crates behind).
   fails: every crate in `Cargo.lock`, direct or not, moves to the newest version its
   requirement allows, `THIRD-PARTY-NOTICES.txt` is regenerated, and the result comes as
   one pull request that lists what changed and which newer, breaking versions would need a
-  change to `Cargo.toml`.
+  change to `Cargo.toml`. The workflow opens and updates it; CI on it starts when the
+  maintainer approves the run, or by itself with a GitHub App.
 - Dependabot keeps GitHub Actions only. **BREAKING** for the maintainer's routine: breaking
   Cargo updates (egui 0.38, a new major version) are no longer opened as pull requests by
   Dependabot; the weekly pull request lists them. Dependabot's ignore rules cannot drop the
@@ -47,6 +48,8 @@ drifted (101 crates behind).
 
 `.github/workflows/ci.yml`, `.github/workflows/release.yml`, a new
 `.github/workflows/dependencies.yml`, `.github/dependabot.yml`, CONTRIBUTING.md and
-README.md. Without setup the Dependencies workflow pushes the update branch and links to
-the page that opens the pull request; a GitHub App (client ID as a repository variable,
-private key as a secret) lets it open the pull request itself. No application code changes.
+README.md. To open the pull request with its own token, the Dependencies workflow needs the
+repository setting "Allow GitHub Actions to create and approve pull requests"; while that is
+off, it pushes the update branch and links to the page that opens the pull request. With a
+GitHub App (client ID as a repository variable, private key as a secret) it needs neither
+the setting nor an approval of each CI run. No application code changes.
