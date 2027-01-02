@@ -59,25 +59,30 @@ A pull request should:
 Every Monday the Dependencies workflow (`.github/workflows/dependencies.yml`) runs
 `cargo update`, which moves every crate in `Cargo.lock`, including those the workspace
 depends on only indirectly, to the newest version its requirement in `Cargo.toml` allows,
-regenerates `THIRD-PARTY-NOTICES.txt`, and puts both on the branch `deps/cargo-update` for
-one pull request. That pull request also lists newer versions that need a change to
-`Cargo.toml` (a new egui, a new major version): make those by hand, in a pull request of
-their own, with `cargo xtask notices`. Dependabot updates the GitHub Actions only.
+regenerates `THIRD-PARTY-NOTICES.txt`, and opens one pull request with both from the branch
+`deps/cargo-update`, or updates the open one. That pull request also lists newer versions
+that need a change to `Cargo.toml` (a new egui, a new major version): make those by hand, in
+a pull request of their own, with `cargo xtask notices`. Dependabot updates the GitHub
+Actions only.
 
 Security advisories and yanked crates are checked against the RustSec database and
 crates.io as they are on the day of the run, so they can appear without any change to the
 repository. In CI, on pull requests and on `main`, they show as a warning in the Advisories
 job; the daily check and a release fail on them. The Dependencies workflow checks `main`
-every day: when an advisory or a yank appears, the run fails and prepares the update, which
-fixes it if a compatible version does.
+every day: when an advisory or a yank appears, the run fails and opens or updates the same
+pull request, which fixes it if a compatible version does.
 If none does, update the crate by hand or, if Slicewise is not affected, record it with
 its reason under `[advisories] ignore` in `deny.toml`.
 
-Without further setup the workflow pushes the update to the branch `deps/cargo-update` and
-its run fails with a link that opens the pull request; CI starts when you open it. (A pull
-request opened with the workflow's own token would not get a CI run.) With a GitHub App the
-workflow opens and refreshes the pull request itself: an App with the repository
-permissions Contents and Pull requests set to "Read and write", installed on this
+CI does not start by itself on this pull request, because the workflow opens it with its own
+token: select **Approve workflows to run** in the merge box, each time the workflow has
+opened or updated it. To open it, the workflow needs the repository setting "Allow GitHub
+Actions to create and approve pull requests" (Settings > Actions > General). While that is
+off, the workflow pushes the update to `deps/cargo-update` and its run fails with a link that
+opens the pull request; CI starts when you open it.
+
+With a GitHub App CI starts by itself, and the setting is not needed: an App with the
+repository permissions Contents and Pull requests set to "Read and write", installed on this
 repository, its client ID in the repository variable `DEPENDENCIES_APP_CLIENT_ID` and a
 private key in the secret `DEPENDENCIES_APP_PRIVATE_KEY`.
 

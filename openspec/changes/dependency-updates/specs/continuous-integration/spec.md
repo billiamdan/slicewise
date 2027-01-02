@@ -48,15 +48,16 @@ advisory or a yanked crate.
 ### Requirement: Dependency update pull requests
 Every week, and on the day the daily advisory check fails, a workflow SHALL update every
 crate in `Cargo.lock`, direct or indirect, to the newest version its requirement and the
-workspace's `rust-version` allow, regenerate `THIRD-PARTY-NOTICES.txt`, and put both files
-on the branch `deps/cargo-update` for a single pull request, also when its advisory check
-failed. The pull request SHALL list the crates updated, added and removed, and the newer
-versions of direct dependencies that would need a change to `Cargo.toml`; CI SHALL run on
-it like on any other pull request. With a GitHub App configured the workflow SHALL open
-and update the pull request itself; without one it SHALL push the branch and fail with a
-link that opens the pull request. Code from the updated
-crates SHALL not run in a job whose token can write to the repository. Dependabot SHALL
-update GitHub Actions only.
+workspace's `rust-version` allow, regenerate `THIRD-PARTY-NOTICES.txt`, put both files on
+the branch `deps/cargo-update`, and open a single pull request from it or update the open
+one, also when its advisory check failed. The pull request SHALL list the crates updated,
+added and removed, and the newer versions of direct dependencies that would need a change to
+`Cargo.toml`. With a GitHub App configured, CI SHALL run on it like on any other pull
+request; without one, CI SHALL run once someone with write access approves it, and the pull
+request and the run summary SHALL say so. When GitHub refuses to create the pull request, the
+run SHALL fail with a link that opens it and the name of the repository setting that is
+needed. Code from the updated crates SHALL not run in a job whose token can write to the
+repository. Dependabot SHALL update GitHub Actions only.
 
 #### Scenario: Update that removes crates from the release graph
 - **WHEN** the weekly run updates zip and muda, which no longer depend on `defmt`, `defmt-macros` and `defmt-parser`
@@ -67,8 +68,24 @@ update GitHub Actions only.
 - **THEN** the same run, although its advisory check failed, puts serde_json 1.0.157 on `deps/cargo-update`, and the `Advisories` job of its pull request passes without a warning
 
 #### Scenario: No GitHub App configured
-- **WHEN** the update is ready and the repository has no `DEPENDENCIES_APP_CLIENT_ID`
-- **THEN** the branch `deps/cargo-update` is pushed with the list of updates in its commit message, the run fails with a link that opens the pull request, and CI starts when the maintainer opens it
+- **WHEN** the update is ready, the repository has no `DEPENDENCIES_APP_CLIENT_ID`, and no pull request from `deps/cargo-update` is open
+- **THEN** the `pull-request` job opens one titled `chore(deps): update Cargo.lock` and passes, and CI on it starts when the maintainer selects "Approve workflows to run"
+
+#### Scenario: Newer update while the pull request is open
+- **WHEN** a later run without a GitHub App finds newer versions than the open pull request has
+- **THEN** the `pull-request` job pushes them to `deps/cargo-update`, updates the text of the pull request and passes, and CI on the new commit waits for an approval of its own
+
+#### Scenario: Same update while the pull request is open
+- **WHEN** a later run produces the update that the open pull request already has, and `main` has not changed
+- **THEN** nothing is pushed, so a CI run that was approved stays valid, and the `pull-request` job passes
+
+#### Scenario: Workflows are not allowed to create pull requests
+- **WHEN** the update is ready, there is no GitHub App, and the repository setting "Allow GitHub Actions to create and approve pull requests" is off
+- **THEN** the branch `deps/cargo-update` is pushed with the list of updates in its commit message, the run fails with a link that opens the pull request and the name of the setting, and CI starts when the maintainer opens it
+
+#### Scenario: Pull request from a fork with the same branch name
+- **WHEN** the only open pull request from a branch named `deps/cargo-update` comes from a fork
+- **THEN** the workflow leaves it unchanged and opens its own
 
 #### Scenario: Breaking update available
 - **WHEN** egui 0.38.0 is published while `Cargo.toml` requires egui 0.37

@@ -12,18 +12,20 @@ name: Dependencies
 # and both come as one pull request from the branch deps/cargo-update. Newer versions that need
 # a change to Cargo.toml are listed in it, not made. Dependabot updates GitHub Actions only.
 #
-# Opening the pull request. A pull request opened, or a branch pushed, with the workflow's own
-# token does not start CI, and a manual CI run started from here would not show on the pull
-# request (GitHub leaves workflow_dispatch runs out of a commit's status). So:
+# Opening the pull request. The `pull-request` job opens it, or updates the open one:
 #
-# - Without further setup, the `pull-request` job pushes the update to deps/cargo-update and
-#   fails with a link that opens the pull request. Opening it yourself starts CI as usual. The
-#   commit message carries the list of updates, so the pull request text is filled in.
-# - With a GitHub App, the job opens and updates the pull request itself, and CI runs on it:
-#   create an App (Settings > Developer settings > GitHub Apps; no webhook) with the repository
-#   permissions Contents and Pull requests set to "Read and write", install it on this
-#   repository only, then add its client ID as the repository variable
-#   DEPENDENCIES_APP_CLIENT_ID and a private key as the secret DEPENDENCIES_APP_PRIVATE_KEY.
+# - With the workflow's own token, CI waits for an approval: each time the job opens or updates
+#   the pull request, someone with write access has to select "Approve workflows to run" in its
+#   merge box. To open it, the job needs the repository setting "Allow GitHub Actions to create
+#   and approve pull requests" (Settings > Actions > General). While that is off, the job pushes
+#   the update to deps/cargo-update and fails with a link that opens the pull request. Opening it
+#   yourself starts CI as usual, and the commit message, which lists the updates, fills in its
+#   text.
+# - With a GitHub App, CI starts by itself, and the setting is not needed: create an App
+#   (Settings > Developer settings > GitHub Apps; no webhook) with the repository permissions
+#   Contents and Pull requests set to "Read and write", install it on this repository only, then
+#   add its client ID as the repository variable DEPENDENCIES_APP_CLIENT_ID and a private key as
+#   the secret DEPENDENCIES_APP_PRIVATE_KEY.
 #
 # The updated crates' build scripts run in `update` (cargo xtask compiles them), whose token can
 # only read. `pull-request`, which can push, compiles nothing: it commits two files from the
@@ -181,9 +183,10 @@ jobs:
       !cancelled() && needs.update.result == 'success'
       && needs.update.outputs.changed == 'true' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
+    # For the path without a GitHub App: push deps/cargo-update, open or update the pull request.
     permissions:
-      contents: write # push deps/cargo-update when there is no GitHub App
-      pull-requests: write # update the text of an open pull request
+      contents: write
+      pull-requests: write
     steps:
       - id: app
         if: vars.DEPENDENCIES_APP_CLIENT_ID != ''
@@ -223,28 +226,36 @@ jobs:
           git commit -q -F "$update/commit.txt" -- Cargo.lock THIRD-PARTY-NOTICES.txt
 
           # Push only a change, so that CI does not run again for the same update.
-          pushed=false
           if git fetch -q --depth=1 origin "$BRANCH" 2> /dev/null && git diff --quiet FETCH_HEAD HEAD; then
             echo "$BRANCH already has this update."
           else
             git push -q --force origin "HEAD:refs/heads/$BRANCH"
-            pushed=true
           fi
 
-          number="$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number // empty')"
+          # GitHub holds the CI runs of what the workflow's own token opens or pushes until someone
+          # approves them: say so in the pull request and in the run summary.
+          approve="CI does not start by itself when this workflow opens or updates the pull request: select **Approve workflows to run** in its merge box each time."
+          if [ -z "$APP_SLUG" ]; then
+            { echo "> [!NOTE]"; echo "> $approve"; echo; cat "$update/body.md"; } > "$update/text.md"
+            mv "$update/text.md" "$update/body.md"
+          fi
+
+          # Not one from a fork, where anyone can name a branch deps/cargo-update.
+          number="$(gh pr list --head "$BRANCH" --base main --state open --json number,isCrossRepository \
+            --jq 'map(select(.isCrossRepository | not))[0].number // empty')"
           if [ -n "$number" ]; then
             gh pr edit "$number" --body-file "$update/body.md"
             echo "Updated pull request #$number." >> "$GITHUB_STEP_SUMMARY"
-            if [ -z "$APP_SLUG" ] && [ "$pushed" = true ]; then
-              echo "::error title=Pull request #$number has a newer update, and CI has not run on it::Close and reopen $REPO_URL/pull/$number to run CI on it: a push made with the workflow's own token does not start CI. With a GitHub App (see the top of dependencies.yml) this is not needed."
-              exit 1
-            fi
           elif [ -n "$APP_SLUG" ]; then
             gh pr create --base main --head "$BRANCH" --title "chore(deps): update Cargo.lock" \
               --body-file "$update/body.md" >> "$GITHUB_STEP_SUMMARY"
-          else
+          elif ! gh pr create --base main --head "$BRANCH" --title "chore(deps): update Cargo.lock" \
+            --body-file "$update/body.md" >> "$GITHUB_STEP_SUMMARY"; then
             link="$REPO_URL/compare/main...$BRANCH?expand=1"
             echo "**The update is on \`$BRANCH\`. [Open the pull request]($link); CI starts when you do.**" >> "$GITHUB_STEP_SUMMARY"
-            echo "::error title=Dependency update ready - open the pull request::$link (CI starts when you open it). The workflow's own token cannot open a pull request that CI runs on; with a GitHub App (see the top of dependencies.yml) it is opened automatically."
+            echo "::error title=Dependency update ready - open the pull request::$link (CI starts when you open it). The workflow could not open it itself (the log of this step says why). That needs the repository setting 'Allow GitHub Actions to create and approve pull requests' (Settings > Actions > General) or a GitHub App (see the top of dependencies.yml)."
             exit 1
+          fi
+          if [ -z "$APP_SLUG" ]; then
+            printf '\n%s\n' "$approve" >> "$GITHUB_STEP_SUMMARY"
           fi
